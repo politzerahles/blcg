@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Steve Politzer-Ahles's blɔg
+title: blɔg
 email: politzerahless@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.
@@ -27,6 +27,7 @@ baseurl: "/blcg" # the subpath of your site, e.g. /blog
 url: "https://politzerahles.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  politzerahles
 permalink: /:categories/:year/:month/:day/:title:output_ext
+author: <a href="{{ site.url }}">Steve Politzer-Ahles</a>
 
 # Build settings
 theme: minima
@@ -39,6 +40,7 @@ defaults:
       path: "" # an empty string here means all files in the project
     values:
       layout: "default"
+      author: "Steve"
 
 # Exclude from processing.
 # The following items will not be processed, by default.
