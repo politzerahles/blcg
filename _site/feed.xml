@@ -1,4 +1,52 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-13T18:40:52-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">Steve Politzer-Ahles’s blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><entry><title type="html">Welcome to Jekyll!</title><link href="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html" rel="alternate" type="text/html" title="Welcome to Jekyll!" /><published>2026-12-13T18:31:28-06:00</published><updated>2026-12-13T18:31:28-06:00</updated><id>http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll</id><content type="html" xml:base="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html"><![CDATA[<p>You’ll find this post in your <code class="language-plaintext highlighter-rouge">_posts</code> directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run <code class="language-plaintext highlighter-rouge">jekyll serve</code>, which launches a web server and auto-regenerates your site when a file is updated.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-13T21:17:57-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">Steve Politzer-Ahles’s blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><entry><title type="html">The shoes I always wear tomorrow (or: fun with Late Closure)</title><link href="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html" rel="alternate" type="text/html" title="The shoes I always wear tomorrow (or: fun with Late Closure)" /><published>2026-12-13T20:05:00-06:00</published><updated>2026-12-13T20:05:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html"><![CDATA[<h1>The shoes I always wear tomorrow (or: fun with Late Closure)</h1>
+
+<p>In a conversation the other day, my colleague uttered a sentence that at first glance sounds pretty wacky:</p>
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left;"><ol><li><em>I'm wearing the same pair of shoes I always wear tomorrow.</em></li></ol></div>
+
+<p>How can there be a pair of shoes that "you always wear tomorrow"? Doesn't "always wearing" certain shoes kind of mean across many days&mdash;not just tomorrow?</p>
+
+<p>When I heard that sentence, I did a bit of a double take: I was surprised to hear it, and I had to stop and think for a while to realize what it meant.</p>
+
+<p>Providing a bit more context will make the sentence make more sense. We were talking about a particular other person who my colleagues noticed always wore a certain pair of fancy shoes,<a href="#fn1" id="fn1top">*</a> and from there we got to talking about what we were going to wear to a particular meeting coming up on the following day, and so then my colleague pointed out that at that meeting she too will wear the same pair of shoes she always wears.</p>
+
+<p>The ambiguity here is shown below (with trees drawn using jsSyntaxTree, with notation that's oversimplified but should be sufficient for illustrating the important difference between the structures in question). When I first heard my colleague's sentence, I interpreted in the way shown in (1a): I thought she was saying she's wearing something, and that thing is "the same pair of shoes she always wears tomorrow". Hence why the sentence sounded so weird: how can you "always wear" something "tomorrow"? But the actual way the sentence should have been understood&mdash;the way she intended it&mdash;was as shown in (1b): she's saying that she's going to do a thing (wear the same pair of shoes she always wears), and the time that she will do that thing is tomorrow.<a href="#fn2" id="fn2top">**</a>
+
+<figure>
+	<img src="http://localhost:4000/blcg/_site/assets/shoes-sentence.png" alt="Two syntax trees.">
+	<figcaption>Syntax trees for two different interpretations of sentence (1)</figcaption>
+</figure>
+
+<img src="http://localhost:4000/blcg/_images/shoes-sentence.png" alt="Two syntax trees.2">
+<img src="shoes-sentence.png" alt="Two syntax trees.3">
+<img src="../../../../../_site/assets/shoes-sentence.png" alt="Two syntax trees.4">
+
+
+<p>As you can see, the intended interpretation (1b) is structurally a bit more complicated than the unintended interpretation that I nevertheless got (1a). (1b) requires inserting some extra structure to accommodate the adverbial tomorrow, whereas (1a) just inserts it into a big noun phrase (specifically, into a relative clause) that was already being built.</p>
+
+<p>As a psycholinguist, I kind of love this sentence. I love it because it (and, particularly, my confused reaction to it) illustrates a famous proposed principle of sentence parsing. Specifically, Late Closure, one of the principles of Lyn Frazier's (1979) influential model of human sentence processing (see also Frazier, 1987).</p>
+
+<p>The principle of Late Closure (which itself is a combination of a few closely related principles described by Kimball [1973], such as Right Association and Closure; it is also related to, but slightly different than, Frazier and Fodor's [1978] principle of Minimal Attachment<a href="#fn3" id="fn3top">***</a>) says that when a new word could potentially be attached at different parts of the sentence, people prefer to attach it to the most recent one. In (1a), the word tomorrow is attached into the phrase my mind had most recently been working on ("always wear..."). On the other hand, in (1b), it's attaching to a much "higher" verb phrase (albeit one that is still "open"), "wearing the same pair of shoes I always wear".</p>
+
+<p>In the decades following the proposal of these principles, there was a lot of debate over whether Late Closure (and its cousin Minimal Attachment) was really a thing, how strongly it constrained people's processing preferences and heuristics, how widely attested it was across languages, etc.; see Altmann and colleagues (1998) for discussion. But my reaction to my colleague's wacky sentence about the shoes she always wears seems to me like a pretty striking example of Late Closure, or something like it, affecting how I understood an utterance.</p>
+
+
+<h2>Footnotes</h2>
+
+<p id="fn1">*Is always wearing the same pair of shoes weird? I think I only even own one pair of everyday shoes.<a href="#fn1top"> ↑ </a></p>
+
+<p id="fn2">**The sentence is actually extra-ambiguous because in English we often use the morphosyntactic present progressive ("I'm wearing") to talk about events in the future (i.e., to mean "I will wear" or "I'm going to wear"). But the structural ambiguity of the sentence still remains even if we get rid of that: "I will wear the same pair of shoes I always wear tomorrow" still has the same ambiguity shown in (1).<a href="#fn2top"> ↑ </a></p>
+
+<p id="fn3">***Frazier & Fodor called their sentence processing model "the sausage machine", kicking off a delightful (delicious?) era of punnery in the seminal psycholinguistics literature. My favourite is Wanner's (1980) "The ATN and the sausage machine: Which one is baloney?", which features section headings the likes of "Can the Sausage Machine cut the mustard?" and "Is the ATN in the same pickle?".<a href="#fn3top"> ↑ </a></p>
+
+<h2>References</h2>
+<ul>
+	<li>Altmann, G., van Nice, K., Garnham, A., & Henstra, J. (1998). Late closure in context. <em>Journal of Memory and Language, 38</em>, 459&ndash;484.</li>
+	<li>Frazier, L. (1979). <em>On comprehending sentences: syntactic parsing strategies</em>. Ph.D. dissertation, University of Connecticut.</li>
+	<li>Frazier, L. (1987). Sentence processing: A tutorial review. In M. Coltheart (Ed.), <em>Attention and performance 12: The psychology of reading</em> (pp. 559&ndash;586). Lawrence Erlbaum Associates, Inc.</li>
+	<li>Frazier, L., & Fodor, J. (1978). The sausage machine: a new two-stage parsing model. <em>Cognition, 6</em>, 291&ndash;325.</li>
+	<li>Kimball, J. (1973). Seven principles of surface structure parsing in natural language. <em>Cognition, 2</em>, 15&ndash;47.</li>
+</ul>]]></content><author><name></name></author><category term="Linguistics" /><category term="Syntax" /><category term="Psycholinguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[The shoes I always wear tomorrow (or: fun with Late Closure)]]></summary></entry><entry><title type="html">Welcome to Jekyll!</title><link href="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html" rel="alternate" type="text/html" title="Welcome to Jekyll!" /><published>2026-12-13T18:31:28-06:00</published><updated>2026-12-13T18:31:28-06:00</updated><id>http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll</id><content type="html" xml:base="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html"><![CDATA[<p>You’ll find this post in your <code class="language-plaintext highlighter-rouge">_posts</code> directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run <code class="language-plaintext highlighter-rouge">jekyll serve</code>, which launches a web server and auto-regenerates your site when a file is updated.</p>
 
 <p>Jekyll requires blog post files to be named according to the following format:</p>
 
