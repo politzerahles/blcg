@@ -1,4 +1,163 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-14T08:08:22-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><author><name>Steve Politzer-Ahles</name></author><entry><title type="html">Ron DeSantis on international faculty</title><link href="http://localhost:4000/blcg/2026/12/14/ron-desantis-international.html" rel="alternate" type="text/html" title="Ron DeSantis on international faculty" /><published>2026-12-14T08:00:00-06:00</published><updated>2026-12-14T08:00:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/ron-desantis-international</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/ron-desantis-international.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 31 October 2025; reposted here on 14 December 2026.</em></small></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-14T12:25:13-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><author><name>Steve Politzer-Ahles</name></author><entry><title type="html">Predictions: not what you think</title><link href="http://localhost:4000/blcg/2026/12/14/predictions-not-what-you-think.html" rel="alternate" type="text/html" title="Predictions: not what you think" /><published>2026-12-14T10:03:00-06:00</published><updated>2026-12-14T10:03:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/predictions-not-what-you-think</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/predictions-not-what-you-think.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 12 December 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>PSA: "Predictions" in a scholarly paper or presentation are not supposed to be what <em>you</em> think will happen. They're what <em>a theory</em> thinks will happen.</p>
+
+<p>In the context of a paper or presentation, the audience doesn't care about what <em>you</em> predict, because the paper/presentation isn't about you. You did some experiment to test some theory or model or idea [hopefully], so the predictions that matter are what the theory predicts: here's what should happen if this theory is right, here's what should happen if this theory is wrong.</p>
+
+<p>Predictions should always come with an "if", an "according to", or a subject that is not you. Predictions should not say things like "I predict..." or "we predict...".</p>
+
+<ul>
+	<li><strong>Good:</strong> "If the brain really works in this way, then here's what should happen in this experiment."</li>
+	<li><strong>Good:</strong> "According to this theory, here's what should happen in this experiment."</li>
+	<li><strong>Good:</strong> "So-and-so's account predicts that this will be bigger than that."</li>
+	<li><strong>Boring:</strong> "Because of X, I predict that Y will happen."</li>
+</ul>]]></content><author><name>Steve</name></author><category term="Statistics" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 12 December 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">D-prime for poisson?</title><link href="http://localhost:4000/blcg/2026/12/14/d-prime-poisson.html" rel="alternate" type="text/html" title="D-prime for poisson?" /><published>2026-12-14T10:02:00-06:00</published><updated>2026-12-14T10:02:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/d-prime-poisson</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/d-prime-poisson.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 2 December 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>random statistics thoughts: In signal detection theory, is there something like d-prime but for poisson sort of data?</p>
+
+<p>For example, when our newborn is having "diaper-free time" (yes, this is a thing!), we are constantly trying to guess when she's about to pee. Another example: when I was in high school, I had a teacher who would say "gesundheit" right <em>before</em> someone sneezed: he could often predict when someone was about to sneeze.</p>
+
+<p>These are both examples of the sorts of data where there can be hits (when you thought someone was about to pee/sneeze, and they did), false alarms (when you thought someone was about to pee/sneeze, and they didn't), and misses (someone peed/sneezed when you hadn't predicted it). In short, it looks similar to a d-prime analysis.</p>
+
+<p>But d-prime analysis works on discrete, binomially distributed events. e.g., someone answers 100 questions, so for each question they could have said "yes" or "no", and each of their responses can be right or wrong, but they can only have had 100 responses.</p>
+
+<p>On the other hand, predicting when someone is going to pee or sneeze isn't discrete like that; there's no set number of times within some time period that it might or might not happen. (That's why analysis of count data like this uses the poisson distribution instead of the binomial distribution. If you flip a coin a certain amount of times and count how many were heads, you can model that with a binomial distribution; but if you track how many times someone sneezes in a day, you need a poisson distribution.) You can see this difference if you think about the fourth cell of a d-prime analysis that I didn't mention here: the "correct rejections". I guess every moment that you're not predicting the baby will pee and the baby is not peeing, you're doing "correct rejection"; but no event is happening there, so it isn't a discrete "correct rejection" in the way that seeing an experiment stimulus and correctly saying "no" to it is.</p>
+
+<p>So for instance, say my spouse and I want to calculate who is better at predicting the baby's peeing? In other circumstances, you calculate d-prime scores to see who does better. But d-prime doesn't work for this, for the abovementioned reason. Is there a version of d-prime that works for count data like this?</p>]]></content><author><name>Steve</name></author><category term="Statistics" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 2 December 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">A gloriously bad AI-generated ERP graph</title><link href="http://localhost:4000/blcg/2026/12/14/gloriously-bad-ai-erp.html" rel="alternate" type="text/html" title="A gloriously bad AI-generated ERP graph" /><published>2026-12-14T10:00:00-06:00</published><updated>2026-12-14T10:00:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/gloriously-bad-ai-erp</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/gloriously-bad-ai-erp.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 29 November 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>Found this gloriously bad, clearly AI-generated graph of ERP components (on the blog of a person who seems to just post several things' worth of AI dreck every day).</p>
+
+<p>I found at least eleven things wrong (or, well, ten things wrong and one just cringe). Can you spot them all?</p>
+
+<figure>
+	<img src="http://localhost:4000/blcg/assets/bad-ai-erp-graph.jpg" alt="A graph showing a line with humps, with labels pointing to them.">
+	<figcaption>Gloriously bad ERP graph</figcaption>
+</figure>
+
+<p>(In case you're interested, here are the things:)</p>
+<ol>
+	<li>"microvolts" is misspelled</li>
+	<li>the mu character in &mu;V is weird</li>
+	<li>the y-axis tick labels are "ve"</li>
+	<li>0&mu;V is labeled as negative</li>
+	<li>N400 appears twice</li>
+	<li>The first "N400" isn't even a peak</li>
+	<li>Positive and negative components are going the same direction</li>
+	<li>200ms is 100ms</li>
+	<li>The P600 has a short duration</li>
+	<li>Peaks aren't necessarily components; you  identify components from a difference wave, not from bumps in a single-condition ERP (to be fair, this isn't an AI-specific problem; many [most?] human researchers also make this mistake)</li>
+	<li>All these components are elicited in the same ERP; not necessarily wrong per se, but implausible AF</li>
+	<li>Not necessarily wrong but just cringe: the little AI logo in the bottom right</li>
+</ol>]]></content><author><name>Steve</name></author><category term="ERP" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 29 November 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">Are open data badges just a joke?</title><link href="http://localhost:4000/blcg/2026/12/14/open-data-badges-joke.html" rel="alternate" type="text/html" title="Are open data badges just a joke?" /><published>2026-12-14T09:45:00-06:00</published><updated>2026-12-14T09:45:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/open-data-badges-joke</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/open-data-badges-joke.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 12 November 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>Are open data badges just becoming a joke?</p>
+
+<p>Recently I saw a paper that had earned one of these badges for open data. But its data availability statement says the data are available upon request to the corresponding author.</p>
+
+<figure>
+	<img src="http://localhost:4000/blcg/assets/open-data-badge.jpg" alt="Screenshot of an open data badge and data accessibility statement.">
+	<figcaption>Screenshot of an article with an Open Data badge alongside a decidedly non-open Data Availability Statement.</figcaption>
+</figure>
+
+<p>As anyone who's ever thought about open data or tried to ask for data knows, "data are available upon request" (or its more insidious cousin, "data are available upon <em>reasonable</em> request") is <strong>not</strong> open data.</p>
+
+<p>Requests can get missed. E-mails can go to spam, or get lost or forgotten under the massive pile of e-mails many academics are inundated with. And, particularly with early-career scholars, the author may change institutions or leave the field, after which it can be hard to find them. Data can be lost over the years ("they were on a hard drive that I lost in a move"). And even if none of these things happens, the author might get your e-mail and just decide they don't want to give you the data (maybe your request wasn't "reasonable" enough for their tastes).</p>
+
+<p>If papers can get open data badges when they blatantly are not doing open data practices, what do these badges even mean anymore? Or are they just yet another part of the creeping checklistification and bibliometrification of academia?</p>]]></content><author><name>Steve</name></author><category term="Research" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 12 November 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">Clausal implicatures and alternatives in Frieren: Beyond Journey’s End</title><link href="http://localhost:4000/blcg/2026/12/14/frieren-clausal-implicatures.html" rel="alternate" type="text/html" title="Clausal implicatures and alternatives in Frieren: Beyond Journey’s End" /><published>2026-12-14T09:00:00-06:00</published><updated>2026-12-14T09:00:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/frieren-clausal-implicatures</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/frieren-clausal-implicatures.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 7 November 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>One of the problems with studying pragmatics: you can no longer enjoy a book/movie/show without constantly getting drawn into days-long rabbit holes thinking about why things mean what they do.</p>
+
+<p>In episode 4 of <em>Frieren: Beyond Journey's End</em> (great manga/show, by the way), the mage Frieren is talking to her apprentice Fern about a particularly famous sunrise that's going to happen soon in the village where they are staying. Frieren says, "They say it's quite beautiful". Fern replies, "You mean you've never gotten to see it before?"</p>
+
+<p>Frieren never actually said she hadn't seen this sunrise before, but Fern understood her to mean that anyway. In other words, saying "they say this sunrise is beautiful" seems to also mean "I don't <em>personally</em> know that this sunrise is beautiful [because I haven't seen it myself]".</p>
+
+<p>Why do people tend to interpret "they say X" as meaning "I don't personally know X"? This is actually an interesting phenomenon in the field of pragmatics! When I saw this scene I tried to think through what sort of reasoning a person has to do to arrive at this interpretation, and thinking through this ended up leading to a surprisingly deep dive into obscure pragmatics theory.</p>
+
+<h2>Pragmatics and alternatives</h2>
+
+<p> The field of pragmatics is all about how we "read between the lines" to figure out what people mean that they didn't literally say. For example, if you ask someone how their class is going and they say it's fine, you might infer that they mean it's not amazing&mdash;even though they didn't literally say that.</p>
+
+<p>Much of this reasoning comes from thinking about what a person <em>could have said</em>, but didn't. In the example above, why does "my class is fine" seem to mean that the class is not amazing? Because if the class was amazing, the speaker could have said so. The fact that the person chose not to say that seems to suggest that they don't think it's amazing.</p>
+
+<p>In pragmatics, we call these things that people could have said <strong>alternatives</strong>. If you say something's fine and by that you mean to suggest it was fine-but-not-amazing, you do so because <em>amazing</em> was an alternative to <em>fine</em>: you could have said the thing was amazing, but you consciously chose not to. Likewise if you say something is "cool" to mean that it's cool but not cold; if you say you got "some of" something to mean that you got some but not all of them; etc.<a href="#fn1" id="fn1top">*</a></p>
+
+<p>A big part of the theory of pragmatics is an attempt to formalize exactly how this works: when we say something, which more informative alternatives do people think we are choosing not to say? For example, Geurts (2010) provides a lot of analysis about how alternatives might work, and van Tiel et al. (2016) gather all sorts of empirical data about which alternatives tend to arise and which don't.</p>
+
+<p>One explanation that's been proposed says that alternatives are expressions which <em>entail</em> what was said. One word (or expression) entails another when the second word being true guarantees that the first is true. For example, "black cat" entails "cat", because if something is a black cat then it must be a cat. "Ancient" entails "old", because if something is ancient then it must be old. Etc. So the proposal is that when someone says one word (or expression), the alternatives you think about are words that are more informative because they entail the thing that that person said.</p>
+
+<p>As we will see from the Frieren example, though, not all the alternatives entail what was said.</p>
+
+<h2>"They say it's quite beautiful"</h2>
+
+<p>Recall the example we began with: Frieren saying "<em>They say it's quite beautiful</em>" was taken to mean that Frieren herself hasn't seen the sunrise, so she herself doesn't know it's beautiful.</p>
+
+<p>What <em>alternatives</em> did Fern (and the viewer) have to think about to interpret Frieren's statement in that way?</p>
+
+<p>In this case, the alternative seems to just be "<em>It's quite beautiful</em>". If Frieren herself had seen the sunrise and knew it was beautiful, she could have just said that. So, the fact that she didn't say that&mdash;and chose instead to say that other people say the sunrise is beautiful&mdash;seems to imply that she was not in a position to say "<em>It's quite beautiful</em>" herself. Presumably she's not in a position to say that because she doesn't know it to be true.</p>
+
+<p>Here's where we run into a problem for our definition of alternatives. "<em>They say it's quite beautiful</em>" doesn't entail "<em>It's quite beautiful</em>"!</p>
+
+<p>This is different from the other examples of alternatives we saw. Every black cat is a cat: every time it would be true to say "<em>That's a black cat</em>", it would also be true to say "<em>That's a cat</em>". But this is not the case for "<em>They say it's quite beautiful</em>" and "<em>It's quite beautiful</em>". People might say something's beautiful but be wrong; thus, "<em>They say it's quite beautiful</em>" could be true when "<em>It's quite beautiful</em>" is false.</p>
+
+<p>So how does "<em>They say it's quite beautiful</em>" get interpreted to mean that Frieren doesn't know it's beautiful? What mental process do we go to get there?</p>
+
+<p>One possible explanation for this is that our definition of alternatives is wrong. Alternatives don't have to entail the utterance in order to lead to implicatures like this.</p>
+
+<p>Another explanation is that this interpretation doesn't come from the same kind of reasoning-about-alternatives that many others do. Interpretations that involve reasoning about unsaid alternatives (like interpreting <em>fine</em> as meaning "not amazing") are called <strong>scalar implicatures</strong>. But this one might be a different type of implicature, called a <strong>clausal implicature</strong>.</p>
+
+<h2>Clausal implicatures</h2>
+
+<p>"<a href="https://politzerahles.github.io/Classes/CBS3950/Clausal/">Clausal implicatures</a>" are a relic of 1970s-1980s pragmatics. While scalar implicatures are one of the most widely discussed phenomena in pragmatics (and research on them gave birth to the whole field of experimental pragmatics), clausal implicatures are a concept I never see talked about anymore, and that I myself never heard of until around 10 years into doing experimental pragmatics research. When I've seen recent literature in the field mention clausal implicatures, it was only to say that nobody considers them a thing anymore.</p>
+
+<p>In old-school pragmatics, clausal implicatures were said to occur when someone utters a sentence that has an embedded clause but doesn't entail<a href="#fn2" id="fn2top">**</a> what's in the embedded clause. In that situation, we tend to infer that the speaker doesn't believe what's in the embedded clause. For example, if I say "<em>John thinks you have the answers</em>", I've just said a sentence that includes an embedded clause "you have the answers", and people will often assume that I think you actually don't have the answers (i.e., I think John is mistaken).</p>
+
+<p>The logic by which people supposedly realize clausal implicatures is really similar to the logic by which people realize scalar implicatures, as shown below. But with clausal implicatures, we're not thinking (in step 2) about a more informative alternative that entails what the person said. Instead, we're thinking about the alternative that was already in the embedded clause. It's almost like utterances which trigger clausal implicatures come with their alternatives built in.</p>
+
+<ul>
+	<li><strong>Scalar implicature reasoning</strong></li>
+	<ol>
+		<li>A speaker said <em>p</em>. (e.g., <em>p</em>&equals;"this is fine")</li>
+		<li><em>p</em> is entailed by a stronger alternative, <em>q</em>. (e.g., <em>q</em>&equals;"this is amazing"</li>
+		<li>The speaker must have had some reason not to say <em>q</em>. We infer that the speaker doesn't believe <em>q</em>. (i.e., the speaker doesn't think this is amazing, or isn't sure.</li>
+	</ol>
+	<li><strong>Clausal implicature reasoning</strong></li>
+	<ol>
+		<li>A speaker said a complex sentence <em>p</em>, which has an embedded clause <em>q</em>. (e.g., <em>p</em>&equals;"I hear this tastes good", <em>q</em>&equals;"this tastes good")</li>
+		<li><em>p</em> doesn't entail <em>q</em>. (i.e., even if it's true that I heard something tastes good, it's not necessarily true that the thing actually tastes good.</li>
+		<li>The speaker must have had some reason not to say <em>q</em>, or some other sentence that would have entailed <em>q</em>. We infer that the speaker doesn't believe <em>q</em>. (i.e., the speaker doesn't think this tastes good, or isn't sure.</li>
+	</ol>
+</ul>
+
+<p> If clausal implicatures are really a thing, then we have a straightforward explanation for Fern's interpretation of what Frieren said: it was based on a clausal implicature.</p>
+
+<p>This is not a super satisfying explanation, because the whole concept of clausal implicatures seems pretty ad-hoc. The abovementioned recipe for scalar implicatures closely follows what seems to be a natural train of logic: we have an intuition that this is how we understand things (and if you ask non-linguists to explain why they interpret things they way they do, they will often say things like this&mdash;e.g., "if it was cold he would have said it's cold, not 'it's cool!'"). The recipe for clausal implicatures, on the other hand, seems pretty arbitrary, just made up to accommodate some pragmatics examples that didn't fit the other recipe. It's not at all clear that clausal implicatures and scalar implicatures are qualitatively different things that arise from different mechanisms. It seems more likely to me that they both work in pretty similar ways, and just that our explanation of what counts as an alternative (step 2 of the scalar implicature recipe) needs some tweaking.<a href="#fn3" id="fn3top">***</a></p>
+
+<h2>Footnotes</h2>
+
+<p id="fn1">*</a>You might object that <em>fine</em> just literally means "fine but not amazing", and thus the "the class is not amazing" reading actually is what the person literally said. But traditional (Gricean) pragmatics assumes that the literal meaning of a "scalar" expression like <em>fine</em> expresses a lower bound, and the upper bound comes from pragmatic reasoning. The literal meaning is something like "at least a little bit good (better than bad)" and the "not amazing" part of the meaning comes from a pragmatic inference rather than from what the word actually means. One piece of evidence for this view is that we can cancel the "not amazing" part of the meaning ("<em>Is your class fine?</em>" "<em>Yes, it is indeed fine! In fact, it's amazing!</em>") but we cannot cancel the literal "at least a little bit good (better than bad)" part of the meaning ("<em>Is your class fine?</em>" #"<em>Yes, it is indeed fine! In fact, it's bad!</em>").<a href="#fn1top"> ↑ </a></p>
+
+<p id="fn2">**</a>Or presuppose. But this is already getting long, so for simplicity I'm ignoring presuppositions here.<a href="#fn2top"> ↑ </a></p>
+
+<p id="fn3">***</a>And we haven't even gotten to the problem of why many possible alternatives don't seem to arise. (This whole discussion has been about why something that doesn't meet a certain definition of "alternative" arises anyway; not about why millions of things that <em>do</em> meet the definition don't arise.) See Geurts (2010), van Tiel (2016), and <a href="https://politzerahles.github.io/Classes/CBS3950/AlternativesContext/">this module from an old class of mine</a> for more information about that whole other problem. So-called <em>ad-hoc implicatures</em> (e.g., the interpretation of "open the box with a circle on it" as meaning "open the box with only a circle, not a circle and a square", in a context where there is one box with juts a circle and one box with just a circle and a square) are one of the big culprits of this problem. That one interpretation is easily amenable to an explanation based on formal alternatives, except that there are a ton of other interpretations that don't seem to usually arise, even though the scalar implicature recipe could come up with them. So, in addition to the Frieren example above, this is another situation that independently demands an account for where alternatives come from&mdash;which alternatives we reason about which which we don't.<a href="#fn3top"> ↑ </a></p>
+
+<h2>References</h2>
+<ul>
+	<li>Geurts, B. (2010). <em>Quantity Implicatures</em>. Cambridge University Press.</li>
+	<li>Levinson, S. (1983). <em>Pragmatics</em>. Cambridge University Press.</li>
+	<li>van Tiel, B., van Miltenburg, E., Zevakhina, N., & Geurts, B. (2016). Scalar diversity. <em>Journal of Semantics, 33</em>, 137&ndash;175.</li>
+</ul>]]></content><author><name>Steve</name></author><category term="Pragmatics" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 7 November 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">Sometimes here means there</title><link href="http://localhost:4000/blcg/2026/12/14/sometimes-here-means-there.html" rel="alternate" type="text/html" title="Sometimes here means there" /><published>2026-12-14T08:10:00-06:00</published><updated>2026-12-14T08:10:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/sometimes-here-means-there</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/sometimes-here-means-there.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 6 November 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>Did you know: sometimes "here" means "there"?</p>
+
+<p>For example. Recently I had to join a seminar via Zoom, and at the end of the seminar we were talking about our plans for the following week. The following week we were going to have a combined meeting with a different seminar, and so we needed to figure out which room it would be in. I (on Zoom) told the rest of the group (in the classroom), "I already told them to come here next week."</p>
+
+<p>I then had to clarify (to uproarious laughter&mdash;I am very funny) that by "here" I meant the classroom, not my house.</p>
+
+<p>This silliness is an example of what in pragmatics we call "spatial deixis", or things whose meaning is relative to some referent established in the context. We usually understand "here" and "there" to be relative to the speaker ("here" usually means "close to me, the speaker" and "there" usually means "far from me, the speaker") but, as this example shows, the referent can be something else. In this case, it seems like the referent relative to which "here" was used was the assumed shared location of everyone in the conversation (I was just talking as if I was in the same room as everyone else, rather than on Zoom).</p>
+
+<p>Spatial deixis is a wacky and interesting topic, because it gets way more complicated than one would have ever thought possible. Levinson's (1983) important book <em>Pragmatics</em> has a whole chapter on all the weirdness that goes on with deixis. (For example, someone crouching at the hood of a car can be "in front of the car" relative to the car's normal direction, but "behind the car" relative to me -- if I'm at the back of the car!) And my old classmate Joleen Chia-Ying Chu and current colleague Utako Minai have done cool research on how complicated it is for kids to learn how to use deictic words like "this" and "that" (<a href="https://link.springer.com/article/10.1007/s10936-018-9565-8">Chu & Minai, 2018</a>), while another old classmate I Nyoman Aryawiba did research on patterns of spatial deixis across several languages of Indonesia (<a href="https://kuscholarworks.ku.edu/handle/1808/6408">Aryawiba, 2010</a>).</p>
+
+<p>tl;dr: Linguistics is fun! One random offhand comment in a meeting can end up tying in to decades of cool research.</p>]]></content><author><name>Steve</name></author><category term="Pragmatics" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 6 November 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">Ron DeSantis on international faculty</title><link href="http://localhost:4000/blcg/2026/12/14/ron-desantis-international.html" rel="alternate" type="text/html" title="Ron DeSantis on international faculty" /><published>2026-12-14T08:00:00-06:00</published><updated>2026-12-14T08:00:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/ron-desantis-international</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/ron-desantis-international.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 31 October 2025; reposted here on 14 December 2026.</em></small></p>
 
 <p>Florida governor Ron DeSantis <a href="https://www.theguardian.com/us-news/2025/oct/29/desantis-florida-universities-visa-h1b">wants universities to stop hiring international faculty members</a> because he thinks Americans should get those jobs and be paid more.*</p>
 
@@ -14,7 +173,7 @@ Oh, <a href="https://www.npr.org/2024/02/28/1234412389/investigation-shows-the-s
 
 <h2>Footnotes</h2>
 
-*The whole idea that universities hire international faculty members for "lower-paid labor" is, of course, a [probably intentional] misunderstanding of how university hiring works. No university has ever hired a faculty member from overseas to save money. When we hire an international colleague, it's because they're the most qualified person in the world for the job. Faculty positions (particularly tenure-track ones) are often for someone who does cutting-edge, internationally-recognized research on an extremely particular topic, and there are often only a few people in the world who are really well qualified for that position. And if we want to hire someone who does, say, research on cancer cells in a particular kind of gut bacteria, and the person doing really exciting research (and teaching) about that happens to be from Turkey or something, that's who we want.</p>]]></content><author><name>Steve</name></author><category term="Hate" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 31 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">A better example of Mandarin tone</title><link href="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html" rel="alternate" type="text/html" title="A better example of Mandarin tone" /><published>2026-12-14T06:25:00-06:00</published><updated>2026-12-14T06:25:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.</em></small></p>
+*The whole idea that universities hire international faculty members for "lower-paid labor" is, of course, a [probably intentional] misunderstanding of how university hiring works. No university has ever hired a faculty member from overseas to save money. When we hire an international colleague, it's because they're the most qualified person in the world for the job. Faculty positions (particularly tenure-track ones) are often for someone who does cutting-edge, internationally-recognized research on an extremely particular topic, and there are often only a few people in the world who are really well qualified for that position. And if we want to hire someone who does, say, research on cancer cells in a particular kind of gut bacteria, and the person doing really exciting research (and teaching) about that happens to be from Turkey or something, that's who we want.</p>]]></content><author><name>Steve</name></author><category term="Hate" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 31 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">A better example of Mandarin tone</title><link href="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html" rel="alternate" type="text/html" title="A better example of Mandarin tone" /><published>2026-12-14T06:25:00-06:00</published><updated>2026-12-14T06:25:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.</em></small></p>
 
 <p>When people learn about Mandarin tone, the classic example is that 妈 (<em>mā</em>) means mother and 马 (<em>mǎ</em>) means horse.</p>
 
@@ -42,9 +201,7 @@ Oh, <a href="https://www.npr.org/2024/02/28/1234412389/investigation-shows-the-s
 		  <div style="display: inline-table; padding-right: 10px;">湿的！<br><em>shī-de</em><br>wet</div>
 		<div>"[no], it's wet!"</div></p>
 
-<p style="padding-top: 20px;">(cool kids may recall that the great Yuen Ren Chao wrote a whole poem using only 'shi'. But this example is a bit more contemporary [and comprehensible])</p>]]></content><author><name>Steve</name></author><category term="Mandarin" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">In defense of failed experiments</title><link href="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html" rel="alternate" type="text/html" title="In defense of failed experiments" /><published>2026-12-14T06:10:00-06:00</published><updated>2026-12-14T06:10:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/defense-failed-experiments</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html"><![CDATA[<h1>In defense of failed experiments</h1>
-
-<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 24 October 2025; reposted here on 14 December 2026.</em></small></p>
+<p style="padding-top: 20px;">(cool kids may recall that the great Yuen Ren Chao wrote a whole poem using only 'shi'. But this example is a bit more contemporary [and comprehensible])</p>]]></content><author><name>Steve</name></author><category term="Mandarin" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">In defense of failed experiments</title><link href="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html" rel="alternate" type="text/html" title="In defense of failed experiments" /><published>2026-12-14T06:10:00-06:00</published><updated>2026-12-14T06:10:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/defense-failed-experiments</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 24 October 2025; reposted here on 14 December 2026.</em></small></p>
 
 <p>Designing and running an experiment takes a ton of effort. If the results of the experiment are not what you expected&mdash;or maybe even don't make sense&mdash;it's normal to feel frustrated, or even despair. You may call it a "failed experiment".</p>
 
@@ -111,9 +268,7 @@ Oh, <a href="https://www.npr.org/2024/02/28/1234412389/investigation-shows-the-s
 
 <p>All that is to say: don't despair when your experiment results come out weird. It doesn't mean your hard work has gone to waste. Weird results may be a blessing in disguise.</p>
 
-<p>(This is, like, the 5-minute version of a story that I usually need a 40-minute talk to tell. So I have glossed over a lot of details about what the experiments actually did and found. Therefore, if anything sounds a bit sketchy, that's probably because it is; check the papers for the whole story!)</p>]]></content><author><name>Steve</name></author><category term="Research" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[In defense of failed experiments]]></summary></entry><entry><title type="html">AI won’t save scholarship from linguistic injustice</title><link href="http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship.html" rel="alternate" type="text/html" title="AI won’t save scholarship from linguistic injustice" /><published>2026-12-14T05:50:00-06:00</published><updated>2026-12-14T05:50:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship.html"><![CDATA[<h1>AI won't save scholarship from linguistic injustice</h1>
-
-<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 10 October 2025; reposted here on 14 December 2026.</em></small></p>
+<p>(This is, like, the 5-minute version of a story that I usually need a 40-minute talk to tell. So I have glossed over a lot of details about what the experiments actually did and found. Therefore, if anything sounds a bit sketchy, that's probably because it is; check the papers for the whole story!)</p>]]></content><author><name>Steve</name></author><category term="Research" /><category term="ERP" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 24 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">AI won’t save scholarship from linguistic injustice</title><link href="http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship.html" rel="alternate" type="text/html" title="AI won’t save scholarship from linguistic injustice" /><published>2026-12-14T05:50:00-06:00</published><updated>2026-12-14T05:50:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/ai-wont-save-scholarship.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 10 October 2025; reposted here on 14 December 2026.</em></small></p>
 
 <p>In the past few years there have been a lot of articles suggesting that AI will help us solve linguistic discrimination. I am not so sure.</p>
 
@@ -176,115 +331,4 @@ Burton-Jones, A., Tatsuya , A., Boyce, J., Chau, P., Feng, J., Guzman, I., ...  
 	<li>Lee, I., Pierre, Z., Sharma, R., Solis, R., Phillips, J., & Belcher, R. (in press). Cleft lip and palate publishing trends from authors in low- and middle-income countries in cleft and craniofacial Journals. <em>The Cleft Palate Craniofacial Journal</em>.</li>
 	<li>Politzer-Ahles, S., Girolamo, T., & Ghali, S. (2020). Preliminary evidence of linguistic bias in academic reviewing. <em>Journal of English for Academic Purposes, 47</em>, 100895.</li>
 	<li>Politzer-Ahles, S., Holliday, J., Girolamo, T., Spychalska, M., & Berkson, K. (2016). Is linguistic injustice a myth? A response to Hyland (2016). <em>Journal of Second Language Writing, 34</em>, 3&ndash;8.</li>
-</ul>]]></content><author><name>Steve</name></author><category term="Research" /><category term="Linguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[AI won't save scholarship from linguistic injustice]]></summary></entry><entry><title type="html">When never doesn’t mean never: cross-linguistic pragmatics</title><link href="http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never.html" rel="alternate" type="text/html" title="When never doesn’t mean never: cross-linguistic pragmatics" /><published>2026-12-13T21:45:00-06:00</published><updated>2026-12-13T21:45:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never.html"><![CDATA[<h1>When <em>never</em> doesn't mean <em>never</em>: cross-linguistic pragmatics</h1>
-
-<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 20 September 2025; reposted here on 13 December 2026.</em></small></p>
-
-<p>One day this summer my spouse and I were coming home from a walk. When we came in, I noticed that the fan was on, because we hadn't turned it off when we went out (we usually do turn things off before going out, because we're environmentally friendly af!). I said, "<em>Oh, we never turned off the fan!</em>"</p>
-
-<h2>Pragmatics of <em>never</em></h2>
-
-<p> In retrospect, this is a weird thing to say. It doesn't actually mean we never ever in our lives turned off that fan (if it did, it would be false; in reality we've turned the fan on and off many times over the years)! It actually seems to mean something more like: in the time relevant to the current discussion (like, right before leaving the house), in a situation where we were expected to turn off the fan, we actually didn't.</p>
-
-<p>I feel like this is actually a pretty common use of "<em>never</em>" in English. I can remember other scenarios using this. For instance, "<em>oh, we never ordered lunch</em>", in a meeting where we had been planning on ordering lunch but eventually realized that we hadn't done it yet. Again, that doesn't mean we've never ordered lunch in our lives; it means there was some period under discussion in which we should have (or were expected to) order lunch, but we didn't. And, recently when playing the video game <a href="https://www.youtube.com/playlist?list=PL6-bAI_UK_B3ewLktfsIxItjXhIUb9-4s"><em>XCOM 2</em></a> I was trying to send one of my soldiers to grapple up a building and I realized I hadn't had her equip the thing that lets her do that (a type of armor called the "spider suit"), and I caught myself saying "<em>Oh right, I never got the spider suit</em>". Actually it was like my 10th time playing <em>XCOM 2</em>, so I definitely have gotten tons of spider suits in the past, but not during that particular playthrough.</p>
-
-<h2>A comparison with Mandarin</h2>
-
-<p>What I find really interesting about this is that it doesn't seem to be cross-linguistically universal. It doesn't seem to work in Mandarin; in the exact same scenario where I said "we never turned off the fan", it doesn't sound very acceptable/felicitous (according to a few fluent speakers I've asked) to say "我们从来没关风扇".</p>
-
-<p>Why this difference? Why does this work in English but not in Mandarin? Off the top of my head I can't think of a principled pragmatic explanation for it.</p>
-
-<p>For comparison, there are some other pragmatic phenomena that differ cross-linguistically in ways that <em>can</em> be explained based on broader pragmatic principles. One example of this is how quantity implicatures are affected by what alternative words are available in the language. The inferences that people make when hearing one word depend on their reasoning about what other words the speaker <em>could have said but didn't</em>, and different languages sometimes have different words, so speakers of those languages may make different inferences. For example, Horn (2000) famously pointed out that in English, "<em>I hurt my finger</em>" usually means the speaker hurt a finger other than their thumb, but "<em>I hurt my toe</em>" doesn't tend to mean they hurt a finger other than their big toe. This asymmetry occurs because English has the word "<em>thumb</em>", and so we infer that someone who said "<em>I hurt my finger</em>" made a conscious choice not to say "<em>I hurt my thumb</em>"; whereas English doesn't have a casual word for big toe, so when someone says "<em>I hurt my big toe</em>" we don't make that kind of inference. Importantly, in a language that doesn't have a word for thumb, an expression like "I hurt my finger" wouldn't suggest that they hurt a non-thumb like it does in English; Dionne & Coppock (2022) actually showed this experimentally for Spanish, Russian, Persian, and Arabic.<a href="#fn1" id="fn1top">*</a> (But, this neat example notwithstanding, data from van Tiel and colleagues [2016] suggest that the notion of "availability", if it contributes to these kinds of inferences, is really hard to measure.) All that is to say, there are situations where we can come up with a principled explanation (such as the presence or absence of a "thumb" word) for why comparable expressions in two different languages have two different interpretations.</p>
-
-<p>As I mentioned above, though, I'm not sure if the difference in English vs. Mandarin "never" can be explained in such a way. (But if someone has an explanation, I'd love to hear it!)</p>
-
-<p><strong>Bonus:</strong> Another Mandarin-English pragmaticky difference that I can't explain is a difference in which verbs allow for neg-raising/negative-strengthening inferences. These are the sorts of interpretations that happen when someone says, e.g., "<em>I don't think St. Pauli will win</em>", and you take them to mean that they think St. Pauli won't win. They didn't literally say they think St. Pauli won't win ("<em>I don't think they'll win</em>" could mean that, but it could also mean that the speaker has no idea one way or the other), but we tend to interpret it that way&mdash;almost as if the speaker had actually meant "I think St. Pauli will not win" and just moved the <em>not</em> to earlier in the sentence. Most importantly for this example, different verbs differ in terms of how strongly they elicit this kind of interpretation (see An & White, 2020, for empirical data on this). For me, <em>hope</em> is a verb that is not very amenable to this: I find it very weird to say "<em>I don't hope St. Pauli will win</em>" if I mean "I hope St. Pauli won't win". (An & White also show that <em>hope</em> is a pretty bad trigger for neg-raising inferences in this particular context, although it can get much better in a different sentence frame or in past tense.) But, weirdly, in Mandarin this is really common (<a href="https://www.voachinese.com/a/4280572.html">here's</em></a> a newspaper headline which translates to "<em>The Indian government 'doesn't hope' its officials will participate in event commemorating the Dalai Lama</em>", where the intended reading is clearly that the government hopes its officials won't participate). Once again, I don't have a good explanation for why English and Mandarin differ on this one weird thing.</p>
-
-
-
-<h2>Footnotes</h2>
-
-<p id="fn1">*</a>There is an apparent exception to this pattern in Akan. Esther Acheampong, a graduate student at KU, informed me that Akan has a word for "big toe", separate from the other toes; but she doesn't have the intuition that [the Akan equivalent of] "I hurt my toe" means the speaker hurt a toe other than the big toe. This goes against what the account described above would predict – that in a language with a word for "big toe", saying "I hurt my toe" would implicate that the speaker hurt a toe other than their big toe. A possible complication in this example is that the Akan word for "big toe" is also the word for "thumb". So Akan seems to have three basic 'digit' terms: one for fingers, one for toes, and one for the thumb and big toe. My speculation (which I have not further explored at all) is that because this word doesn't uniquely refer to the big toe, but rather is ambiguous between big toe and big thumb, interlocutors don't think of it as a salient alternative to the word for "toe", and thus when someone says "toe" a listener doesn't infer that the speaker doesn't mean big toe.<a href="#fn1top"> ↑ </a></p>
-
-<h2>References</h2>
-<ul>
-	<li>An, H., & White, A. (2020). The lexical and grammatical sources of neg-raising inferences. <em>Proceedings of the Society for Computation in Linguistics, 3</em>, 220&ndash;233.</li>
-	<li>Dionne, D., & Coppock, E. (2022). Complexity vs. salience of alternatives in implicature: A cross-linguistic investigation. <em>Glossa Psycholinguistics, 1</em>(1).</li>
-	<li>Horn, R. (2000). From if to iff: conditional perfection as pragmatic strengthening. <em>Journal of Pragmatics, 32</em>, 289&ndash;326.</li>
-	<li>van Tiel, B., van Miltenburg, E., Zevakhina, N., & Geurts, B. (2016). Scalar diversity. <em>Journal of Semantics, 33</em>, 137&ndash;175.</li>
-</ul>]]></content><author><name>Steve</name></author><category term="Linguistics" /><category term="Pragmatics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[When never doesn't mean never: cross-linguistic pragmatics]]></summary></entry><entry><title type="html">Pronouncing speak as smoke</title><link href="http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke.html" rel="alternate" type="text/html" title="Pronouncing speak as smoke" /><published>2026-12-13T21:30:00-06:00</published><updated>2026-12-13T21:30:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke.html"><![CDATA[<h1>Pronouncing <em>speak</em> as <em>smoke</em></h1>
-
-<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 29 August 2025; reposted here on 13 December 2026.</em></small></p>
-
-<p>At a meeting where we were planning a symposium sort of thing and discussing which speaker we'd like to invite, in response to one name that got suggested my colleague said, "<em>She would be good at that, being able to smoke-- <strong>speak</strong> to people about smaller course environments.</em>" In other words, he meant to say speak, but accidentally said smoke (and quickly corrected himself).</p>
-
-<p>Seems like there are two things going on in this speech error.</p>
-
-<p>First of all, clearly <em>speak</em> was influenced by the upcoming word smaller, so this was some sort of anticipation error (similar to "<em>50 feet thick</em>" becoming "<em>50 theet thick</em>"<a href="#fn1" id="fn1top">*</a>). The speaker was already getting ready to produce the [sm] from smaller, and accidentally did it too early, when producing speak.</p>
-
-<p>But if that were the whole story, then this speaker would have said <em>smeak</em>. But they actually said <em>smoke</em>, not <em>smeak</em>. My [totally speculative] guess is: maybe for some reason there is some bias to produce real words (or more frequent sublexical sequences). So in essence the error was changing <em>speak</em> to <em>smeak</em> (an anticipation error), and then changing <em>smeak</em> to <em>smoke</em>, the most similar real word.</a>
-
-<p>I wonder how often errors like these are attested? I’m not an expert on speech errors, but I know of some studies reporting speech error corpora (Fromkin, 1971; Chen, 1999) which include errors that produced nonwords by blending together two words that both fit the context. For example, Fromkin (1971) reports errors like "<em>a tennis athler</em>", which clearly was a blend of <em>athlete</em> and <em>player</em>. But <em>speak&rarr;smoke</em> seems different (at least under my totally speculative explanation), because (a) it's turning a nonword into a real word [*<em>smeak&rarr;smoke</em>], not one or more real words into a nonword; and (b) it's an error triggered by a word totally unrelated to the sentence being said [<em>smoke</em>], whereas Fromkin's examples are blends of two words that both would have fit the context.</p>
-
-<p>There is, of course, also a well-known bias like this in <em>perception</em>, where people hearing an ambiguous sound will tend to judge it as a real word&mdash;this is the Ganong effect (Ganong, 1980). But that's something that happens in perception; who knows if this same mechanism occurs in speech production.</p>
-
-<p>Does anyone know of reports of other errors like this? Or a better explanation for this <em>speak&rarr;smoke</em> error, that doesn't assume a bias for producing words (or more frequent sublexical sequences)? I-m legitimately curious!</p>
-
-
-<h2>Footnotes</h2>
-
-<p id="fn1">*</a>This is a real error I heard Monty Martin say in some <em>Dungeon Dudes</em> video about designing castle floorplans for D&amp;D, or something like that. I can no longer find exactly which video it was.<a href="#fn1top"> ↑ </a></p>
-
-<h2>References</h2>
-<ul>
-	<li>Chen, J. (1999). The representation and processing of tone in Mandarin Chinese: evidence from slips of the tongue. <em>Applied Psycholinguistics, 20</em>, 289&ndash;301.</li>
-	<li>Fromkin, V. (1971). The non-anomalous nature of anomalous utterances. <em>Language, 47</em>, 27&ndash;52.</li>
-	<li>Ganong, W. (1980). Phonetic categorization in auditory word perception. <em>Journal of Experimental Psychology: Human Perception and Performance, 6</em>, 110&ndash;125.</li>
-</ul>]]></content><author><name>Steve</name></author><category term="Linguistics" /><category term="Phonology" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[Pronouncing speak as smoke]]></summary></entry><entry><title type="html">The shoes I always wear tomorrow (or: fun with Late Closure)</title><link href="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html" rel="alternate" type="text/html" title="The shoes I always wear tomorrow (or: fun with Late Closure)" /><published>2026-12-13T20:05:00-06:00</published><updated>2026-12-13T20:05:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html"><![CDATA[<h1>The shoes I always wear tomorrow (or: fun with Late Closure)</h1>
-
-<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 13 August 2025; reposted here on 13 December 2026.</em></small></p>
-
-<p>In a conversation the other day, my colleague uttered a sentence that at first glance sounds pretty wacky:</p>
-
-<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left;"><ol><li><em>I'm wearing the same pair of shoes I always wear tomorrow.</em></li></ol></div>
-
-<p>How can there be a pair of shoes that "you always wear tomorrow"? Doesn't "always wearing" certain shoes kind of mean across many days&mdash;not just tomorrow?</p>
-
-<p>When I heard that sentence, I did a bit of a double take: I was surprised to hear it, and I had to stop and think for a while to realize what it meant.</p>
-
-<p>Providing a bit more context will make the sentence make more sense. We were talking about a particular other person who my colleagues noticed always wore a certain pair of fancy shoes,<a href="#fn1" id="fn1top">*</a> and from there we got to talking about what we were going to wear to a particular meeting coming up on the following day, and so then my colleague pointed out that at that meeting she too will wear the same pair of shoes she always wears.</p>
-
-<p>The ambiguity here is shown below (with trees drawn using jsSyntaxTree, with notation that's oversimplified but should be sufficient for illustrating the important difference between the structures in question). When I first heard my colleague's sentence, I interpreted in the way shown in (1a): I thought she was saying she's wearing something, and that thing is "the same pair of shoes she always wears tomorrow". Hence why the sentence sounded so weird: how can you "always wear" something "tomorrow"? But the actual way the sentence should have been understood&mdash;the way she intended it&mdash;was as shown in (1b): she's saying that she's going to do a thing (wear the same pair of shoes she always wears), and the time that she will do that thing is tomorrow.<a href="#fn2" id="fn2top">**</a>
-
-<figure>
-	<img src="http://localhost:4000/blcg/assets/shoes-sentence.png" alt="Two syntax trees.4">
-	<figcaption>Syntax trees for two different interpretations of sentence (1)</figcaption>
-</figure>
-
-
-
-<p>As you can see, the intended interpretation (1b) is structurally a bit more complicated than the unintended interpretation that I nevertheless got (1a). (1b) requires inserting some extra structure to accommodate the adverbial tomorrow, whereas (1a) just inserts it into a big noun phrase (specifically, into a relative clause) that was already being built.</p>
-
-<p>As a psycholinguist, I kind of love this sentence. I love it because it (and, particularly, my confused reaction to it) illustrates a famous proposed principle of sentence parsing. Specifically, Late Closure, one of the principles of Lyn Frazier's (1979) influential model of human sentence processing (see also Frazier, 1987).</p>
-
-<p>The principle of Late Closure (which itself is a combination of a few closely related principles described by Kimball [1973], such as Right Association and Closure; it is also related to, but slightly different than, Frazier and Fodor's [1978] principle of Minimal Attachment<a href="#fn3" id="fn3top">***</a>) says that when a new word could potentially be attached at different parts of the sentence, people prefer to attach it to the most recent one. In (1a), the word tomorrow is attached into the phrase my mind had most recently been working on ("always wear..."). On the other hand, in (1b), it's attaching to a much "higher" verb phrase (albeit one that is still "open"), "wearing the same pair of shoes I always wear".</p>
-
-<p>In the decades following the proposal of these principles, there was a lot of debate over whether Late Closure (and its cousin Minimal Attachment) was really a thing, how strongly it constrained people's processing preferences and heuristics, how widely attested it was across languages, etc.; see Altmann and colleagues (1998) for discussion. But my reaction to my colleague's wacky sentence about the shoes she always wears seems to me like a pretty striking example of Late Closure, or something like it, affecting how I understood an utterance.</p>
-
-
-<h2>Footnotes</h2>
-
-<p id="fn1">*Is always wearing the same pair of shoes weird? I think I only even own one pair of everyday shoes.<a href="#fn1top"> ↑ </a></p>
-
-<p id="fn2">**The sentence is actually extra-ambiguous because in English we often use the morphosyntactic present progressive ("I'm wearing") to talk about events in the future (i.e., to mean "I will wear" or "I'm going to wear"). But the structural ambiguity of the sentence still remains even if we get rid of that: "I will wear the same pair of shoes I always wear tomorrow" still has the same ambiguity shown in (1).<a href="#fn2top"> ↑ </a></p>
-
-<p id="fn3">***Frazier & Fodor called their sentence processing model "the sausage machine", kicking off a delightful (delicious?) era of punnery in the seminal psycholinguistics literature. My favourite is Wanner's (1980) "The ATN and the sausage machine: Which one is baloney?", which features section headings the likes of "Can the Sausage Machine cut the mustard?" and "Is the ATN in the same pickle?".<a href="#fn3top"> ↑ </a></p>
-
-<h2>References</h2>
-<ul>
-	<li>Altmann, G., van Nice, K., Garnham, A., & Henstra, J. (1998). Late closure in context. <em>Journal of Memory and Language, 38</em>, 459&ndash;484.</li>
-	<li>Frazier, L. (1979). <em>On comprehending sentences: syntactic parsing strategies</em>. Ph.D. dissertation, University of Connecticut.</li>
-	<li>Frazier, L. (1987). Sentence processing: A tutorial review. In M. Coltheart (Ed.), <em>Attention and performance 12: The psychology of reading</em> (pp. 559&ndash;586). Lawrence Erlbaum Associates, Inc.</li>
-	<li>Frazier, L., & Fodor, J. (1978). The sausage machine: a new two-stage parsing model. <em>Cognition, 6</em>, 291&ndash;325.</li>
-	<li>Kimball, J. (1973). Seven principles of surface structure parsing in natural language. <em>Cognition, 2</em>, 15&ndash;47.</li>
-</ul>]]></content><author><name>Steve</name></author><category term="Linguistics" /><category term="Syntax" /><category term="Psycholinguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[The shoes I always wear tomorrow (or: fun with Late Closure)]]></summary></entry></feed>
+</ul>]]></content><author><name>Steve</name></author><category term="Research" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 10 October 2025; reposted here on 14 December 2026.]]></summary></entry></feed>

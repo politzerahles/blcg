@@ -15,7 +15,7 @@ layout: default
       {%- endif -%}
 {%- if page.tags -%}
     {% for tag in page.tags %}
-        • <a href="{{site.url}}{{site.baseurl}}/about#{{tag | slugize}}">
+        • <a href="{{site.url}}{{site.baseurl}}/archive#{{tag | slugize}}">
             #{{ tag }}
         </a>
     {% endfor %}
