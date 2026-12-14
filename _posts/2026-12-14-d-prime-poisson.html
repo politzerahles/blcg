@@ -1,0 +1,20 @@
+---
+title: "D-prime for poisson?"
+date:   2026-12-14 10:02:00 -0600
+tags: Statistics
+author: Steve
+---
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 2 December 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>random statistics thoughts: In signal detection theory, is there something like d-prime but for poisson sort of data?</p>
+
+<p>For example, when our newborn is having "diaper-free time" (yes, this is a thing!), we are constantly trying to guess when she's about to pee. Another example: when I was in high school, I had a teacher who would say "gesundheit" right <em>before</em> someone sneezed: he could often predict when someone was about to sneeze.</p>
+
+<p>These are both examples of the sorts of data where there can be hits (when you thought someone was about to pee/sneeze, and they did), false alarms (when you thought someone was about to pee/sneeze, and they didn't), and misses (someone peed/sneezed when you hadn't predicted it). In short, it looks similar to a d-prime analysis.</p>
+
+<p>But d-prime analysis works on discrete, binomially distributed events. e.g., someone answers 100 questions, so for each question they could have said "yes" or "no", and each of their responses can be right or wrong, but they can only have had 100 responses.</p>
+
+<p>On the other hand, predicting when someone is going to pee or sneeze isn't discrete like that; there's no set number of times within some time period that it might or might not happen. (That's why analysis of count data like this uses the poisson distribution instead of the binomial distribution. If you flip a coin a certain amount of times and count how many were heads, you can model that with a binomial distribution; but if you track how many times someone sneezes in a day, you need a poisson distribution.) You can see this difference if you think about the fourth cell of a d-prime analysis that I didn't mention here: the "correct rejections". I guess every moment that you're not predicting the baby will pee and the baby is not peeing, you're doing "correct rejection"; but no event is happening there, so it isn't a discrete "correct rejection" in the way that seeing an experiment stimulus and correctly saying "no" to it is.</p>
+
+<p>So for instance, say my spouse and I want to calculate who is better at predicting the baby's peeing? In other circumstances, you calculate d-prime scores to see who does better. But d-prime doesn't work for this, for the abovementioned reason. Is there a version of d-prime that works for count data like this?</p>
