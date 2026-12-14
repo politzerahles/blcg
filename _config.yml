@@ -23,7 +23,7 @@ email: politzerahless@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.
 domain: politzerahles.github.io
-baseurl: "/blcg/" # the subpath of your site, e.g. /blog
+baseurl: "/blcg" # the subpath of your site, e.g. /blog
 url: "https://politzerahles.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username:  politzerahles
 permalink: /:categories/:year/:month/:day/:title:output_ext
