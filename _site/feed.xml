@@ -1,4 +1,167 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-13T21:17:57-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">Steve Politzer-Ahles’s blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><entry><title type="html">The shoes I always wear tomorrow (or: fun with Late Closure)</title><link href="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html" rel="alternate" type="text/html" title="The shoes I always wear tomorrow (or: fun with Late Closure)" /><published>2026-12-13T20:05:00-06:00</published><updated>2026-12-13T20:05:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html"><![CDATA[<h1>The shoes I always wear tomorrow (or: fun with Late Closure)</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/blcg/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/blcg/" rel="alternate" type="text/html" /><updated>2026-12-14T06:53:13-06:00</updated><id>http://localhost:4000/blcg/feed.xml</id><title type="html">Steve Politzer-Ahles’s blɔg</title><subtitle>A blɔg about linguistics, statistics, education, syndicalism, and whatever else pops into my head.</subtitle><entry><title type="html">A better example of Mandarin tone</title><link href="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html" rel="alternate" type="text/html" title="A better example of Mandarin tone" /><published>2026-12-14T06:25:00-06:00</published><updated>2026-12-14T06:25:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/mandarin-diaper-example.html"><![CDATA[<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>When people learn about Mandarin tone, the classic example is that 妈 (<em>mā</em>) means mother and 马 (<em>mǎ</em>) means horse.</p>
+
+<p>I've never liked that example too much because context usually disambiguates between these even without tone. That is to say, there are few situations (I hope) in which you could use mother or horse interchangeably; thus, even if you don't hear the tone, you could probably tell which word the speaker meant. So if you want to demonstrate that people *need* tone to understand the language, this example doesn't cut it.</p>
+
+<p>But there are better examples out there! For instance...</p>
+
+<p>(Some context you need to know to understand this example: when you have a newborn baby, you're supposed to keep track of how many wet diapers and how many dirty diapers they have per day.)</p>
+
+<p><strong>Question:</strong>
+<div>
+  <div style="display: inline-table; padding-right: 10px;">她的<br><em>tā-de</em><br>her</div>
+  <div style="display: inline-table; padding-right: 10px;">尿片<br><em>niàopiàn</em><br>diaper</div>
+  <div style="display: inline-table; padding-right: 10px;">脏的<br><em>zāng-de</em><br>dirty</div>
+  <div style="display: inline-table; padding-right: 10px;">吗？<br><em>ma</em><br>question.marker</div>
+<div>"Is her diaper dirty?"</div></p>
+
+<p style="padding-top: 20px;"><strong>Response A:</strong>
+		<div>
+		  <div style="display: inline-table; padding-right: 10px;">是的！<br><em>shì-de</em><br>yes</div>
+		<div>"Yes!"</div></p>
+
+<p style="padding-top: 20px;"><strong>Response B:</strong>
+		<div>
+		  <div style="display: inline-table; padding-right: 10px;">湿的！<br><em>shī-de</em><br>wet</div>
+		<div>"[no], it's wet!"</div></p>
+
+<p style="padding-top: 20px;">(cool kids may recall that the great Yuen Ren Chao wrote a whole poem using only 'shi'. But this example is a bit more contemporary [and comprehensible])</p>]]></content><author><name></name></author><category term="Mandarin" /><summary type="html"><![CDATA[Originally posted to the LinkedIn ragebait cesspool on 30 October 2025; reposted here on 14 December 2026.]]></summary></entry><entry><title type="html">In defense of failed experiments</title><link href="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html" rel="alternate" type="text/html" title="In defense of failed experiments" /><published>2026-12-14T06:10:00-06:00</published><updated>2026-12-14T06:10:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/14/defense-failed-experiments</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/14/defense-failed-experiments.html"><![CDATA[<h1>In defense of failed experiments</h1>
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 24 October 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p>Designing and running an experiment takes a ton of effort. If the results of the experiment are not what you expected&mdash;or maybe even don't make sense&mdash;it's normal to feel frustrated, or even despair. You may call it a "failed experiment".</p>
+
+<p>But a piece of advice I try to give my students is: embrace failed experiments. A failed experiment can sometimes be very exciting. It can breathe life into your research program and lead the way to new research questions you had never even considered before.</p>
+
+<p>Here's an example of how that happened to me. Buckle up! </p>
+
+<h2>Background: the question I was trying to investigate</h2>
+
+<p>My series of failed experiments started when, as a post-doc, I tried to figure out whether Mandarin speakers' brains process <em>ká</em> like a real word or like a made-up word.</em>
+
+<p><em>ká (and similar Mandarin syllables like <em>biáo</em>, <em>jián</em>, <em>kái</em>, <em>géi</em>, <em>nuán</em>, and <em>nǘ</em>), is a tricky little git, because in some ways it seems like a real word and in some ways it doesn't. On the not-a-word side, there is the simple fact that there is no word in the language that is normally pronounced that way. If you look at a Mandarin dictionary, you won't find any word listed there whose pronunciation is <em>ká</em> (or any of those other syllables that I listed). So it seems obvious that people hearing <em>ká</em> should say that's not a real word, right?</p>
+
+<p>But! Mandarin has a system of sound changes, where a word normally pronounced with one tone can end up being pronounced in another tone in certain contexts. There are other words that are pronounced as <em>kǎ</em> ("ka" with a Low tone -- different than <em>ká</em>, which has a Rising tone). And if you say those words in certain contexts, you actually pronounce them as <em>ká</em> (if you know Mandarin). So, even though there is no word that's listed in the dictionary as being pronounced <em>ká</em>, in real life words do actually get pronounced this way.</p>
+
+<p>People who know Mandarin seem to have some awareness of this tension, because if you go up to someone and ask if <em>ká</em> is a word, it's hard for people to answer; they have to think about it a while. (<a href="https://www.lsadc.org/files/LSA2013Handbook_2.pdf#page=218">Wiener and Turnbull, 2013</a>, demonstrated this empirically in a controlled experiment.)</p>
+
+<p>There are theoretical reasons why the answer to this question is interesting. It can tell us something about how words are or are not represented in the human mind. But for our purposes here, this is just the innocuous question that led me down a rabbit hole of failed experiments. Spoiler alert: by the end of this story you will see that I still haven't been able to answer this simple little question. But in the process of trying and failing to answer it, I learned a lot, and made some discoveries that were new to the field of neurolinguistics as well.</p>
+
+<h2>First failed experiment</h2>
+
+<p>Lucky for me, there is a particular brain response (called the Mismatch Negativity) which was known to be sensitive to wordhood: people's brains produce a big Mismatch Negativity when they hear real words, and not so much when they hear nonwords.</p>
+
+<p>So, taking that, I set up an experiment to try to answer my question. I had people hear things that were unambiguously real words, like <em>kǎ</em>, and also hear various things that were unambiguously fake words. And finally, I also had them hear these tricky syllables like <em>ká</em>, which may or may not be processed like real words. My goal was just to see whether the brain activity elicited by <em>ká</em> would look like the brain activity elicited by real words, or that elicited by fake words. (Of course, there were a bunch of other control conditions as well, which were necessary for the experiment to work. Glossing over a lot of details here!)</p>
+
+<p>I ran the experiment and awaited my results with bated breath. (Not really, because with brain experiments there's not a whole lot of waiting; analyzing the data is a lot of work, so it's more like I frantically analyzed the data as the experiments were going.) Once I had enough data to be able to make a firm conclusion, I graphed the results and found that...</p>
+
+<p>...there was a big confound that prevented the experiment from being able to answer my question. It turned out that syllables with Low tones elicited reliably bigger Mismatch Negativity brain responses than syllables with Rising tones. This happened regardless of whether they were real words or not. For example, even though <em>kǎ</em> is a real word and <em>pǎ</em> is not, they both elicited big Mismatch Negativities, presumably because they both have Low tone. In other words, the experiment couldn't tell me anything about brain responses to words vs. nonwords, because any differences between them seemed to be washed out by this bigger difference between Rising tones and Low tones. If things like <em>ká</em> elicited only a small Mismatch Negativity, I couldn't tell whether that was because the brain processes them like nonwords, or just because they happen to have a Rising tone, which apparently always gets a small Mismatch Negativity.</p>
+
+<h2>Lessons from the first failed experiment</h2>
+
+<p>That dissociation between Low and Rising tones was unexpected, so I worked with some colleagues (Kevin Schluter, Fisher Wu, and Diogo Almeida) to do some follow-up studies to make sure it was a real difference. We replicated it, we added new controls, and we did new experiments to rule out potential alternative explanations. This all led to <a href="https://psycnet.apa.org/fulltext/2016-24934-001.html">a paper we published in 2016 paper</a> showing that, indeed, in Mandarin-speaking listeners there is an asymmetry in the brain responses to Low tones vs. all other tones.
+
+<p>Thanks to certain properties of Mandarin, we were able to do something extra-special with this series of experiments, that previous research has not done. We were able to show that this brain dissociation was really due to knowledge of the rules of the language (i.e., the fact that tones change in certain context, that I mentioned way up above) and not to the physical, acoustic properties of the stimuli. If the difference between Low tones and other tones was just because of the brain's processing of the acoustic signal, then anyone should show that brain difference when hearing these different sounds. But we tested both people who know Mandarin and people who don't, and we found that only people who know Mandarin show this dissociation. So this is really a reflection of the brain's sensitivity to sound categories that have a different status in the grammar of the language (which people who don't know Mandarin are not sensitive to)!</p>
+
+<p>That's what our study found that was new to the field in general. But I also learned a lot personally through the process of doing this study. In the quest to rule out acoustic and other non-linguistic explanations for what might cause these brain responses to be different, I had to read a lot of Mismatch Negativity literature and learn about all sorts of other experiments that wouldn't have been on my radar otherwise. I read <a href="https://journals.lww.com/neuroreport/abstract/1996/11250/mismatch_response_of_the_human_brain_to_changes_in.41.aspx">Schröger &amp; Wolff (1996)</a>, an awesome paper which taught me that a lot of things that look like differences in the Mismatch Negativity are actually differences in the N1 (a whole other brainwave), because the standard method used to measure the Mismatch Negativity actually does not do a great job separating the Mismatch Negativity from the N1. And that paper taught me a better method for measuring Mismatch Negativity, a method which frankly still is not very widely used in neurolinguistics, and I probably would never have learned about it if my failed experiment had not sent me down this particular rabbit hole!</p>
+
+<h2>Second failed experiment</h2>
+
+<p>So I made a [admittedly niche] new discovery for the field, and I learned a lot myself. That's all heartwarming and all, but I still hadn't answered the question I set out to answer! So, armed with my newfound knowledge of the fact that Low tones elicit different Mismatch Negativity responses than other tones, I returned to my original question (some years later by now, mind you&mdash;brain research takes a long time!) and set up a better-controlled experiment to test it.</p>
+
+<p>This time, I made sure that tone was controlled across all my conditions. I had conditions where the real words were Rising tone, I had conditions where the nonwords were Rising tone, and I of course I had the not-quite-word-not-quite-nonword <em>ká</em> condition, which is Rising tone. So I could make the nice, clean comparison I had always wanted to make.</p>
+
+<p>I ran that new experiment and...</em>
+
+<p>...failure again. Real words and nonwords didn't show different brain responses (even though they're supposed to!). So since the experiment didn't distinguish real words from nonwords, I couldn't use it to see which one <em>ká</em> was more like.</p>
+
+
+<h2>Lessons from the second failed experiment</h2>
+
+<p>Remember how, way up at the beginning of the first experiment, I said that the Mismatch Negativity is a brain response sensitive to wordhood&mdash;that words elicit a big Mismatch Negativity and nonwords don't?</p>
+
+<p>Well, these experiences were making me start to doubt that! So at this point I teamed up with Sue Im and we did another series of experiments to really test whether words elicit a bigger Mismatch Negativity than nonwords. We also reviewed a bunch of more recent Mismatch Negativity studies that included both words and nonwords. We eventually reported all this in <a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2020.556457/full">a 2020 paper</a>. What did we find? Not only did words not elicit a bigger Mismatch Negativity than nonwords in our study, but also most studies since 2004 did not that difference, either.</p>
+
+<p>So, while people have long been citing the same set of studies (from around 2001-2003) as evidence that words elicit a bigger Mismatch Negativity than nonwords, it turns out that the evidence for that effect is actually quite flimsy: the effect was shown in a bunch of studies at that time, but studies since then (including ours) have mostly not replicated it.</p>
+
+<p>In short, we found that the Mismatch Negativity actually is probably not sensitive to something that the field had long thought it was sensitive to. And, again, we would not have discovered that if a failed experiment hadn't given us the idea to look into this.</p>
+
+
+
+<h2>Conclusion: learn to stop worrying and love the failed experiment</h2>
+
+<p>The foregoing long story is one particular example of a time where my failed experiment led to new experiments and discoveries, but it's just one example. I've had others like it. In general, I think my failed experiments have often been the most interesting ones, because they lead to new questions. Sometimes after a "successful" experiment all I really have to say is something like, "Huh, so that thing that I thought would happen, happened. Neat." But after a failed experiment there are all kinds of new and interesting questions.</p>
+
+<p>All that is to say: don't despair when your experiment results come out weird. It doesn't mean your hard work has gone to waste. Weird results may be a blessing in disguise.</p>
+
+<p>(This is, like, the 5-minute version of a story that I usually need a 40-minute talk to tell. So I have glossed over a lot of details about what the experiments actually did and found. Therefore, if anything sounds a bit sketchy, that's probably because it is; check the papers for the whole story!)</p>]]></content><author><name></name></author><category term="Research" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[In defense of failed experiments]]></summary></entry><entry><title type="html">When never doesn’t mean never: cross-linguistic pragmatics</title><link href="http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never.html" rel="alternate" type="text/html" title="When never doesn’t mean never: cross-linguistic pragmatics" /><published>2026-12-13T21:45:00-06:00</published><updated>2026-12-13T21:45:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/when-never-doesnt-mean-never.html"><![CDATA[<h1>When <em>never</em> doesn't mean <em>never</em>: cross-linguistic pragmatics</h1>
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 20 September 2025; reposted here on 13 December 2026.</em></small></p>
+
+<p>One day this summer my spouse and I were coming home from a walk. When we came in, I noticed that the fan was on, because we hadn't turned it off when we went out (we usually do turn things off before going out, because we're environmentally friendly af!). I said, "<em>Oh, we never turned off the fan!</em>"</p>
+
+<h2>Pragmatics of <em>never</em></h2>
+
+<p> In retrospect, this is a weird thing to say. It doesn't actually mean we never ever in our lives turned off that fan (if it did, it would be false; in reality we've turned the fan on and off many times over the years)! It actually seems to mean something more like: in the time relevant to the current discussion (like, right before leaving the house), in a situation where we were expected to turn off the fan, we actually didn't.</p>
+
+<p>I feel like this is actually a pretty common use of "<em>never</em>" in English. I can remember other scenarios using this. For instance, "<em>oh, we never ordered lunch</em>", in a meeting where we had been planning on ordering lunch but eventually realized that we hadn't done it yet. Again, that doesn't mean we've never ordered lunch in our lives; it means there was some period under discussion in which we should have (or were expected to) order lunch, but we didn't. And, recently when playing the video game <a href="https://www.youtube.com/playlist?list=PL6-bAI_UK_B3ewLktfsIxItjXhIUb9-4s"><em>XCOM 2</em></a> I was trying to send one of my soldiers to grapple up a building and I realized I hadn't had her equip the thing that lets her do that (a type of armor called the "spider suit"), and I caught myself saying "<em>Oh right, I never got the spider suit</em>". Actually it was like my 10th time playing <em>XCOM 2</em>, so I definitely have gotten tons of spider suits in the past, but not during that particular playthrough.</p>
+
+<h2>A comparison with Mandarin</h2>
+
+<p>What I find really interesting about this is that it doesn't seem to be cross-linguistically universal. It doesn't seem to work in Mandarin; in the exact same scenario where I said "we never turned off the fan", it doesn't sound very acceptable/felicitous (according to a few fluent speakers I've asked) to say "我们从来没关风扇".</p>
+
+<p>Why this difference? Why does this work in English but not in Mandarin? Off the top of my head I can't think of a principled pragmatic explanation for it.</p>
+
+<p>For comparison, there are some other pragmatic phenomena that differ cross-linguistically in ways that <em>can</em> be explained based on broader pragmatic principles. One example of this is how quantity implicatures are affected by what alternative words are available in the language. The inferences that people make when hearing one word depend on their reasoning about what other words the speaker <em>could have said but didn't</em>, and different languages sometimes have different words, so speakers of those languages may make different inferences. For example, Horn (2000) famously pointed out that in English, "<em>I hurt my finger</em>" usually means the speaker hurt a finger other than their thumb, but "<em>I hurt my toe</em>" doesn't tend to mean they hurt a finger other than their big toe. This asymmetry occurs because English has the word "<em>thumb</em>", and so we infer that someone who said "<em>I hurt my finger</em>" made a conscious choice not to say "<em>I hurt my thumb</em>"; whereas English doesn't have a casual word for big toe, so when someone says "<em>I hurt my big toe</em>" we don't make that kind of inference. Importantly, in a language that doesn't have a word for thumb, an expression like "I hurt my finger" wouldn't suggest that they hurt a non-thumb like it does in English; Dionne & Coppock (2022) actually showed this experimentally for Spanish, Russian, Persian, and Arabic.<a href="#fn1" id="fn1top">*</a> (But, this neat example notwithstanding, data from van Tiel and colleagues [2016] suggest that the notion of "availability", if it contributes to these kinds of inferences, is really hard to measure.) All that is to say, there are situations where we can come up with a principled explanation (such as the presence or absence of a "thumb" word) for why comparable expressions in two different languages have two different interpretations.</p>
+
+<p>As I mentioned above, though, I'm not sure if the difference in English vs. Mandarin "never" can be explained in such a way. (But if someone has an explanation, I'd love to hear it!)</p>
+
+<p><strong>Bonus:</strong> Another Mandarin-English pragmaticky difference that I can't explain is a difference in which verbs allow for neg-raising/negative-strengthening inferences. These are the sorts of interpretations that happen when someone says, e.g., "<em>I don't think St. Pauli will win</em>", and you take them to mean that they think St. Pauli won't win. They didn't literally say they think St. Pauli won't win ("<em>I don't think they'll win</em>" could mean that, but it could also mean that the speaker has no idea one way or the other), but we tend to interpret it that way&mdash;almost as if the speaker had actually meant "I think St. Pauli will not win" and just moved the <em>not</em> to earlier in the sentence. Most importantly for this example, different verbs differ in terms of how strongly they elicit this kind of interpretation (see An & White, 2020, for empirical data on this). For me, <em>hope</em> is a verb that is not very amenable to this: I find it very weird to say "<em>I don't hope St. Pauli will win</em>" if I mean "I hope St. Pauli won't win". (An & White also show that <em>hope</em> is a pretty bad trigger for neg-raising inferences in this particular context, although it can get much better in a different sentence frame or in past tense.) But, weirdly, in Mandarin this is really common (<a href="https://www.voachinese.com/a/4280572.html">here's</em></a> a newspaper headline which translates to "<em>The Indian government 'doesn't hope' its officials will participate in event commemorating the Dalai Lama</em>", where the intended reading is clearly that the government hopes its officials won't participate). Once again, I don't have a good explanation for why English and Mandarin differ on this one weird thing.</p>
+
+
+
+<h2>Footnotes</h2>
+
+<p id="fn1">*</a>There is an apparent exception to this pattern in Akan. Esther Acheampong, a graduate student at KU, informed me that Akan has a word for "big toe", separate from the other toes; but she doesn't have the intuition that [the Akan equivalent of] "I hurt my toe" means the speaker hurt a toe other than the big toe. This goes against what the account described above would predict – that in a language with a word for "big toe", saying "I hurt my toe" would implicate that the speaker hurt a toe other than their big toe. A possible complication in this example is that the Akan word for "big toe" is also the word for "thumb". So Akan seems to have three basic 'digit' terms: one for fingers, one for toes, and one for the thumb and big toe. My speculation (which I have not further explored at all) is that because this word doesn't uniquely refer to the big toe, but rather is ambiguous between big toe and big thumb, interlocutors don't think of it as a salient alternative to the word for "toe", and thus when someone says "toe" a listener doesn't infer that the speaker doesn't mean big toe.<a href="#fn1top"> ↑ </a></p>
+
+<h2>References</h2>
+<ul>
+	<li>An, H., & White, A. (2020). The lexical and grammatical sources of neg-raising inferences. <em>Proceedings of the Society for Computation in Linguistics, 3</em>, 220&ndash;233.</li>
+	<li>Dionne, D., & Coppock, E. (2022). Complexity vs. salience of alternatives in implicature: A cross-linguistic investigation. <em>Glossa Psycholinguistics, 1</em>(1).</li>
+	<li>Horn, R. (2000). From if to iff: conditional perfection as pragmatic strengthening. <em>Journal of Pragmatics, 32</em>, 289&ndash;326.</li>
+	<li>van Tiel, B., van Miltenburg, E., Zevakhina, N., & Geurts, B. (2016). Scalar diversity. <em>Journal of Semantics, 33</em>, 137&ndash;175.</li>
+</ul>]]></content><author><name></name></author><category term="Linguistics" /><category term="Pragmatics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[When never doesn't mean never: cross-linguistic pragmatics]]></summary></entry><entry><title type="html">Pronouncing speak as smoke</title><link href="http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke.html" rel="alternate" type="text/html" title="Pronouncing speak as smoke" /><published>2026-12-13T21:30:00-06:00</published><updated>2026-12-13T21:30:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/pronouncing-speak-as-smoke.html"><![CDATA[<h1>Pronouncing <em>speak</em> as <em>smoke</em></h1>
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 29 August 2025; reposted here on 13 December 2026.</em></small></p>
+
+<p>At a meeting where we were planning a symposium sort of thing and discussing which speaker we'd like to invite, in response to one name that got suggested my colleague said, "<em>She would be good at that, being able to smoke-- <strong>speak</strong> to people about smaller course environments.</em>" In other words, he meant to say speak, but accidentally said smoke (and quickly corrected himself).</p>
+
+<p>Seems like there are two things going on in this speech error.</p>
+
+<p>First of all, clearly <em>speak</em> was influenced by the upcoming word smaller, so this was some sort of anticipation error (similar to "<em>50 feet thick</em>" becoming "<em>50 theet thick</em>"<a href="#fn1" id="fn1top">*</a>). The speaker was already getting ready to produce the [sm] from smaller, and accidentally did it too early, when producing speak.</p>
+
+<p>But if that were the whole story, then this speaker would have said <em>smeak</em>. But they actually said <em>smoke</em>, not <em>smeak</em>. My [totally speculative] guess is: maybe for some reason there is some bias to produce real words (or more frequent sublexical sequences). So in essence the error was changing <em>speak</em> to <em>smeak</em> (an anticipation error), and then changing <em>smeak</em> to <em>smoke</em>, the most similar real word.</a>
+
+<p>I wonder how often errors like these are attested? I’m not an expert on speech errors, but I know of some studies reporting speech error corpora (Fromkin, 1971; Chen, 1999) which include errors that produced nonwords by blending together two words that both fit the context. For example, Fromkin (1971) reports errors like "<em>a tennis athler</em>", which clearly was a blend of <em>athlete</em> and <em>player</em>. But <em>speak&rarr;smoke</em> seems different (at least under my totally speculative explanation), because (a) it's turning a nonword into a real word [*<em>smeak&rarr;smoke</em>], not one or more real words into a nonword; and (b) it's an error triggered by a word totally unrelated to the sentence being said [<em>smoke</em>], whereas Fromkin's examples are blends of two words that both would have fit the context.</p>
+
+<p>There is, of course, also a well-known bias like this in <em>perception</em>, where people hearing an ambiguous sound will tend to judge it as a real word&mdash;this is the Ganong effect (Ganong, 1980). But that's something that happens in perception; who knows if this same mechanism occurs in speech production.</p>
+
+<p>Does anyone know of reports of other errors like this? Or a better explanation for this <em>speak&rarr;smoke</em> error, that doesn't assume a bias for producing words (or more frequent sublexical sequences)? I-m legitimately curious!</p>
+
+
+<h2>Footnotes</h2>
+
+<p id="fn1">*</a>This is a real error I heard Monty Martin say in some <em>Dungeon Dudes</em> video about designing castle floorplans for D&amp;D, or something like that. I can no longer find exactly which video it was.<a href="#fn1top"> ↑ </a></p>
+
+<h2>References</h2>
+<ul>
+	<li>Chen, J. (1999). The representation and processing of tone in Mandarin Chinese: evidence from slips of the tongue. <em>Applied Psycholinguistics, 20</em>, 289&ndash;301.</li>
+	<li>Fromkin, V. (1971). The non-anomalous nature of anomalous utterances. <em>Language, 47</em>, 27&ndash;52.</li>
+	<li>Ganong, W. (1980). Phonetic categorization in auditory word perception. <em>Journal of Experimental Psychology: Human Perception and Performance, 6</em>, 110&ndash;125.</li>
+</ul>]]></content><author><name></name></author><category term="Linguistics" /><category term="Phonology" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[Pronouncing speak as smoke]]></summary></entry><entry><title type="html">The shoes I always wear tomorrow (or: fun with Late Closure)</title><link href="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html" rel="alternate" type="text/html" title="The shoes I always wear tomorrow (or: fun with Late Closure)" /><published>2026-12-13T20:05:00-06:00</published><updated>2026-12-13T20:05:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/13/shoes-i-always-wear-tomorrow.html"><![CDATA[<h1>The shoes I always wear tomorrow (or: fun with Late Closure)</h1>
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 13 August 2025; reposted here on 13 December 2026.</em></small></p>
 
 <p>In a conversation the other day, my colleague uttered a sentence that at first glance sounds pretty wacky:</p>
 
@@ -13,13 +176,10 @@
 <p>The ambiguity here is shown below (with trees drawn using jsSyntaxTree, with notation that's oversimplified but should be sufficient for illustrating the important difference between the structures in question). When I first heard my colleague's sentence, I interpreted in the way shown in (1a): I thought she was saying she's wearing something, and that thing is "the same pair of shoes she always wears tomorrow". Hence why the sentence sounded so weird: how can you "always wear" something "tomorrow"? But the actual way the sentence should have been understood&mdash;the way she intended it&mdash;was as shown in (1b): she's saying that she's going to do a thing (wear the same pair of shoes she always wears), and the time that she will do that thing is tomorrow.<a href="#fn2" id="fn2top">**</a>
 
 <figure>
-	<img src="http://localhost:4000/blcg/_site/assets/shoes-sentence.png" alt="Two syntax trees.">
+	<img src="http://localhost:4000/blcg/assets/shoes-sentence.png" alt="Two syntax trees.4">
 	<figcaption>Syntax trees for two different interpretations of sentence (1)</figcaption>
 </figure>
 
-<img src="http://localhost:4000/blcg/_images/shoes-sentence.png" alt="Two syntax trees.2">
-<img src="shoes-sentence.png" alt="Two syntax trees.3">
-<img src="../../../../../_site/assets/shoes-sentence.png" alt="Two syntax trees.4">
 
 
 <p>As you can see, the intended interpretation (1b) is structurally a bit more complicated than the unintended interpretation that I nevertheless got (1a). (1b) requires inserting some extra structure to accommodate the adverbial tomorrow, whereas (1a) just inserts it into a big noun phrase (specifically, into a relative clause) that was already being built.</p>
@@ -46,20 +206,69 @@
 	<li>Frazier, L. (1987). Sentence processing: A tutorial review. In M. Coltheart (Ed.), <em>Attention and performance 12: The psychology of reading</em> (pp. 559&ndash;586). Lawrence Erlbaum Associates, Inc.</li>
 	<li>Frazier, L., & Fodor, J. (1978). The sausage machine: a new two-stage parsing model. <em>Cognition, 6</em>, 291&ndash;325.</li>
 	<li>Kimball, J. (1973). Seven principles of surface structure parsing in natural language. <em>Cognition, 2</em>, 15&ndash;47.</li>
-</ul>]]></content><author><name></name></author><category term="Linguistics" /><category term="Syntax" /><category term="Psycholinguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[The shoes I always wear tomorrow (or: fun with Late Closure)]]></summary></entry><entry><title type="html">Welcome to Jekyll!</title><link href="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html" rel="alternate" type="text/html" title="Welcome to Jekyll!" /><published>2026-12-13T18:31:28-06:00</published><updated>2026-12-13T18:31:28-06:00</updated><id>http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll</id><content type="html" xml:base="http://localhost:4000/blcg/jekyll/update/2026/12/13/welcome-to-jekyll.html"><![CDATA[<p>You’ll find this post in your <code class="language-plaintext highlighter-rouge">_posts</code> directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run <code class="language-plaintext highlighter-rouge">jekyll serve</code>, which launches a web server and auto-regenerates your site when a file is updated.</p>
+</ul>]]></content><author><name></name></author><category term="Linguistics" /><category term="Syntax" /><category term="Psycholinguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[The shoes I always wear tomorrow (or: fun with Late Closure)]]></summary></entry><entry><title type="html">AI won’t save scholarship from linguistic injustice</title><link href="http://localhost:4000/blcg/2026/12/04/ai-wont-save-scholarship.html" rel="alternate" type="text/html" title="AI won’t save scholarship from linguistic injustice" /><published>2026-12-04T05:50:00-06:00</published><updated>2026-12-04T05:50:00-06:00</updated><id>http://localhost:4000/blcg/2026/12/04/ai-wont-save-scholarship</id><content type="html" xml:base="http://localhost:4000/blcg/2026/12/04/ai-wont-save-scholarship.html"><![CDATA[<h1>AI won't save scholarship from linguistic injustice</h1>
 
-<p>Jekyll requires blog post files to be named according to the following format:</p>
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 10 October 2025; reposted here on 14 December 2026.</em></small></p>
 
-<p><code class="language-plaintext highlighter-rouge">YEAR-MONTH-DAY-title.MARKUP</code></p>
+<p>In the past few years there have been a lot of articles suggesting that AI will help us solve linguistic discrimination. I am not so sure.</p>
 
-<p>Where <code class="language-plaintext highlighter-rouge">YEAR</code> is a four-digit number, <code class="language-plaintext highlighter-rouge">MONTH</code> and <code class="language-plaintext highlighter-rouge">DAY</code> are both two-digit numbers, and <code class="language-plaintext highlighter-rouge">MARKUP</code> is the file extension representing the format used in the file. After that, include the necessary front matter. Take a look at the source for this post to get an idea about how it works.</p>
+<h2>Background: linguistic injustice</h2>
 
-<p>Jekyll also offers powerful support for code snippets:</p>
+<p>A few years ago, some colleagues and I wrote a few papers discussing linguistic injustice in academic publishing. Linguistic injustice is the idea that scholars whose first language is a language other than English face more challenges in getting their research published, compared to scholars whose first language is English (all else being equal). Hyland (2016) and Politzer-Ahles et al. (2016) provide a good background to the debate over this issue.</p>
 
-<figure class="highlight"><pre><code class="language-ruby" data-lang="ruby"><span class="k">def</span> <span class="nf">print_hi</span><span class="p">(</span><span class="nb">name</span><span class="p">)</span>
-  <span class="nb">puts</span> <span class="s2">"Hi, </span><span class="si">#{</span><span class="nb">name</span><span class="si">}</span><span class="s2">"</span>
-<span class="k">end</span>
-<span class="n">print_hi</span><span class="p">(</span><span class="s1">'Tom'</span><span class="p">)</span>
-<span class="c1">#=&gt; prints 'Hi, Tom' to STDOUT.</span></code></pre></figure>
+<p>One of the things we found was that reviewers may actually discriminate against research based on its writing style (Politzer-Ahles et al., 2020). Specifically, we collected evaluations of research abstracts with identical scientific content, which only differed in that one was written in what people perceive as "native-like"<a href="#fn1" id="fn1top">*</a> English (i.e., the kind of English that people usually expect to see in scholarly journals) and the other written in what people perceive as "non-native-like" English. Evaluators reliably judged the "non-native-like" research abstracts to have weaker scientific content, compared to the "native-like" ones with the exact same scientific content.</p>
 
-<p>Check out the <a href="https://jekyllrb.com/docs/home">Jekyll docs</a> for more info on how to get the most out of Jekyll. File all bugs/feature requests at <a href="https://github.com/jekyll/jekyll">Jekyll’s GitHub repo</a>. If you have questions, you can ask them on <a href="https://talk.jekyllrb.com/">Jekyll Talk</a>.</p>]]></content><author><name></name></author><category term="jekyll" /><category term="update" /><summary type="html"><![CDATA[You’ll find this post in your _posts directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run jekyll serve, which launches a web server and auto-regenerates your site when a file is updated.]]></summary></entry></feed>
+<p>That study was one of the first [we argued] to provide hard evidence that a particular kind of linguistic injustice really exists. Since then, research and debate have still raged on about how pervasive linguistic injustice is, who it affects, etc. So far so good; this sort of debate is how we collectively figure out, through the scholarly process, what is and isn't true. </p>
+
+<h2>Enter AI hype</h2>
+
+<p>Now fast-forward to 2022/2023 with the widespread emergence of generative AI chatbots and all the hype that has come along with that. Since then there have been more and more papers claiming that generative AI can help reduce linguistic injustice by helping people proofread their papers. Some of these papers cite our abovementioned research. For instance, Berdejo-Espinola and Amano (2023) and Lee and colleagues (in press) both cite our paper when arguing that journals should offer low-cost proofreading help, including proofreading by AI. In a similar vein, Burton-Jones and colleagues (2025) cite our paper and go on to propose that papers and reviews should be machine-translated by AI so that the peer review process isn't limited to English. There are many more such papers, so I am not trying to specifically single these out; these are just some recent and representative examples (specifically, seeing these pop up in my Google Scholar alerts was the straw that broke the camel's back and made me think, "wow, that's a few years now of seeing this stuff, I'd better write something about it").</p>
+
+<p>While I think we probably all share the goal of reducing linguistic injustice, I do not share the view that hyped-up AI tools will do the work for us. (For more about how overhyped AI is in general, see Emily Bender & Alex Hanna's <a href="https://thecon.ai"><em>The AI Con</em></a>.) Below I describe two reasons that I don't buy the hype.</p>
+
+<h3>Problem 1: Linguistic injustice should be challenged, not accommodated</h3>
+
+<p>Many of these proposals put the onus for solving linguistic injustice on the part of authors themselves, by proposing AI tools that authors should use to make their writing better conform to a certain variety of English. But this approach is just entrenching the existing linguistic hierarchy (by accepting its existence and helping authors avoid its consequences), rather than working to dismantle it.</p>
+
+<p>While our 2020 paper didn't say much in the way of concrete recommendations, what little we did say was squarely focused on how linguistic injustice should be reduced by reducing reviewers' biases, since reviewer bias is what the paper was actually about. (Credit where credit is due: Alexander, in press, is an example of a paper that gets this right.) I don't believe we ever suggested that the solution would be in tools that help authors write in a certain way, and I regret that we didn't make that clearer.</p>
+
+<p>What would a better solution look like? If I had a great answer to that then I would be writing a paper instead of a crappy blog post, but I have to think the solution starts with more people just being more exposed to more varieties of English (and any other languages). People who have more experience reading language that's different from theirs will be better at separating the content of the argument from grammar and style issues. (This is not something that comes automatically, it takes work. There are lots of smart people with PhDs, even in English, who aren't good at telling the difference between an incoherent argument vs. nonstandard writing. It's hard!) In addition to that, maybe reviewers and editors need more explicit training in all kinds of implicit bias, including implicit bias about language. Although that training would have to be something better than the milquetoast corporate HR-style CYA-focused diversity trainings we all get (or, in the USA, used to get, before state legislatures started banning them), which I suspect are not super useful.</p>
+
+<h3>Problem 2: AI is error-ridden</h3>
+
+<p>Burton-Jones and colleagues' (2025) proposal is a bit different, and a bit more interesting, because it's not just proposing a tool for authors to use, it's proposing that "AI translation" be used by all parties in the review process: authors could write a paper in any language, have it machine-translated and sent to reviewers who can review it in any language, have their reviews machine-translated and sent back to authors, etc.</p>
+
+<p>This is indeed better than the sorts of proposals I mentioned above, which offer tools for authors to operate within a system of linguistic discrimination rather than attempting to dismantle that system. But I still have serious concerns about what Burton-Jones and colleagues are proposing. Particularly, I don't trust machine translation to do a good job, particularly when it comes to something as nuanced as scholarly writing, where changing a word here or there can have a big impact on what is being argued.</p>
+
+<p>I tried translating a recent article of my own into Mandarin with Google Translate just now; while it did a much better job than it would have done around 20 years ago, it still made a number of errors, including errors that changed technical terms into different or meaningless terms, changed the argument being made, and just some hilarious sloppy errors (the stimuli in the paper included nonce syllables such as "va", which Google Translate turned into "弗吉尼亚州", or Virginia).</p>
+
+<p>(A potential counterargument to my criticism is that human work is error-ridden, too. Sure, but that doesn't mean we should switch to a different error-ridden thing, especially one that is accountable to no one.)</p>
+
+<p>This, of course, isn't a novel point; how crappy a job AIs do is something that we AI haters already all know, and the AI pushers seem like they will never get. The bottom line is, AIs sometimes do a passable job at creating outputs that look like very rote things that they've seen a million times, but are fail utterly at creating outputs that are supposed to do anything novel. And research articles (good ones, at least) communicate novel things, so AIs suck at them.</p>
+
+<p>The goal of making the process and outputs of scholarship accessible in more languages than just English is a noble one, but machine translation is not a magic solution for it. Machine translation can help, but it's going to leave gaps. Really broadening multilingual access to scholarship would require a substantial investment in <em>people</em> (e.g., people with expertise in the academic topic in question and with high proficiency in multiple languages, who can accurately translate scholarly work). And, again, much of the issue needs to be fixed by addressing the underlying linguistic biases. While being able to do papers and reviews in any language would be great, scholars should also feel (and be) welcome to do their work in English, no matter what their English is like, without their work being judged unfairly based on its adherence to a particular English standard rather than being judged based on its scholarly content.</p>
+
+
+<h2>Conclusion</h2>
+
+<p>In a position paper written around the same time as this post, Guest and colleagues (2025) suggest that we should take with a massive grain of salt any "arguments that wrongly position LLMs as making education more democratic, accessible, and equitable by removing language barriers...". They go on to argue that "LLMs are neither a real nor just solution to these issues." While their paper focuses on education, the same kinds of problems arise in scholarly publishing, as I've argued above. Either way, generative AI is not the panacea that some make it out to be. Lots of companies are spending lots of effort trying to get academics to believe and AI is some magic solution that will let us effortlessly fix all of our problems. (And those companies are, ultimately, trying to get us to financially invest in their stuff.) But there are no magic solutions. Fixing linguistic injustice&mdash;whether in scholarly publishing, or in education more generally&mdash;is going to require hard work, and it's going to require real people.</p>
+
+
+
+<h2>Footnotes</h2>
+
+<p id="fn1">*</a>"Native"-like is a problematic term for a bunch of reasons, including the fact that it's not clear what a "native speaker" is (Cheng et al., 2021). But in this study we were examining people's biases, and people do have biases which are problematic. The point here is that some of the abstracts were written in a way that conforms to the writing of what many people [problematically] think of as "native speakers", and some of the abstracts were not. For ease of exposition I use the terms "native-like" and "non-native like" in the description above, just keep in mind that this is talking about mental biases people have, not any real category of people that actually exists in the real world.<a href="#fn1top"> ↑ </a></p>
+
+<h2>References</h2>
+<ul>
+	<li>Alexander, E. (in press). Linguistic stratification in academic publishing: a corpus-based analysis of lexicogrammatical variation across journal tiers. <em>Applied Corpus Linguistics</em>.</li>
+	<li>Bender, E., & Hanna, A. (2025). <em>The AI Con. HarperCollins</em>.</li>
+	<li>Berdejo-Espinola, V., Amano, T., 2023. AI tools can improve equity in science. <em>Science, 379, 991&ndash;991.
+Burton-Jones, A., Tatsuya , A., Boyce, J., Chau, P., Feng, J., Guzman, I., ...  & Yoon, V. . (2025). This Article is Not Just in English: Making science more inclusive and impactful with artificial intelligence translation. <em>Australasian Journal of Information Systems, 29</em>.</li>
+	<li>Cheng, L., Burgess, D., Vernooij, N., Solís-Barroso, C., McDermott, A., & Namboodiripad, S. (2021). The problematic concept of native speaker in psycholinguistics: replacing vague and harmful terminology with inclusive and accurate measures. <em>Frontiers in Psychology, 12</em>.</li>
+	<li>Guest, O., Suarez, M., Müller, B., van Meerkerk, E., Oude Groote Beverborg, A. de Haan, R., ..., & van Rooij, I. (2025). Against the uncritical adoption of 'AI' technologies in academia. Unpublished preprint on Zenodo.</li>
+	<li>Hyland, K. (2016). Academic publishing and the myth of linguistic injustice. <em>Journal of Second Language Writing, 31</em>, 58&ndash;69.</li>
+	<li>Lee, I., Pierre, Z., Sharma, R., Solis, R., Phillips, J., & Belcher, R. (in press). Cleft lip and palate publishing trends from authors in low- and middle-income countries in cleft and craniofacial Journals. <em>The Cleft Palate Craniofacial Journal</em>.</li>
+	<li>Politzer-Ahles, S., Girolamo, T., & Ghali, S. (2020). Preliminary evidence of linguistic bias in academic reviewing. <em>Journal of English for Academic Purposes, 47</em>, 100895.</li>
+	<li>Politzer-Ahles, S., Holliday, J., Girolamo, T., Spychalska, M., & Berkson, K. (2016). Is linguistic injustice a myth? A response to Hyland (2016). <em>Journal of Second Language Writing, 34</em>, 3&ndash;8.</li>
+</ul>]]></content><author><name></name></author><category term="Research" /><category term="Linguistics" /><category term="old-linkedin-posts" /><summary type="html"><![CDATA[AI won't save scholarship from linguistic injustice]]></summary></entry></feed>
