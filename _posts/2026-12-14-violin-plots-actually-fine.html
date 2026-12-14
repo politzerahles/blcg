@@ -1,0 +1,135 @@
+---
+title: "Violin plots are actually fine"
+date:   2026-12-14 15:45:00 -0600
+tags: Statistics
+author: Steve
+---
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 5 December 2025; reposted here on 14 December 2026.</em></small></p>
+
+<p><a href="https://en.wikipedia.org/w/index.php?title=Violin_plot&oldid=1317029491">Violin plots</a> get a lot of hate in the data visualization community, but mostly for bad reasons. I recently saw a long video criticizing them, and its criticisms were based on pretty weaksauce arguments. So here I will argue that violin plots are actually fine: they don't have all the problems that this video claims they did.</p>
+
+<h2>Background</h2>
+
+<p>The anti-violinplot video I mentioned is from Dr. Angela Collier, a public science communicator and content creator with a Ph.D. in physics. At some point I came across something of hers on YouTube and I enjoyed some of her videos; I particularly appreciated how she breaks down stuff about science and academia from a leftist perspective. I think the video that got me started was her video on <a href="https://youtu.be/GmJI6qIqURA?si=aKdn6nOOqf9s41T9">how billionaires care a lot about cultivating a persona of themselves as people who could have done physics if they had wanted to</a>.</p>
+
+<p>She also has, however, <a href="https://www.youtube.com/watch?v=_0QMKFzW9fw">a video arguing that violin plots are bad</a>, and in the process of making that argument she just makes a lot of incoherent or misleading arguments about data visualization and its goals. As someone who's published <a href="https://www.sciencedirect.com/science/article/pii/S0095447017301407">a couple papers</a> <a href="https://www.tqmp.org/RegularArticles/vol13-1/p075/index.html">about data visualization</a>, I want to respond to her arguments.</p>
+
+<p>I'm not trying to beat up on a fellow scholar, particularly one who [maybe] has less job security than me (I'm actually not sure; nowadays content creators might make more money and have more job security than faculty members, for all I know). I'm focusing on this because these internet things get way further reach than university teaching does. There are thousands of people liking and commenting on this video, thinking they've learned something important about data visualization, but the things they were hearing are wrong. This is especially concerning as higher ed is under attack in the United States and there are more and more people (sometimes even university administrators themselves) questioning why students should have to have classes with experienced professors when they can instead just "learn" from YouTube. This is why. There's stuff like this on YouTube that's just wrong, and an audience that's eating it up rather than interrogating it, thinking they have learned something. Granted, far fewer people are ever going to see this blog post than see her video, but a drop in the bucket is better than nothing. </p>
+
+<h2>Collier's arguments against violin plots</h2>
+
+<p> Before I respond to them, let's begin with a brief summary of Dr. Collier's arguments for why violin plots are bad. These are what I take to be her main criticisms, and the ones I will respond to in the most detail:</p>
+
+<ul>
+	<li>Violin plots combine two incompatible types of information. Specifically, they combine a density plot which shows the overall shape of the distribution (and is usually used to indicate that measures of central tendency are not useful), with a boxplot, which shows summary statistics (including a measure of central tendency, the median).</li>
+	<li>Violin plots make it hard to compare two different distributions.</li>
+</ul>
+
+<p>She makes other arguments&mdash;like that a histogram can do what a violin plot does and do it better&mdash;but these are just corollaries of the above two arguments. (E.g., the reason she says a histogram is better is because the histogram makes it easier to compare different distributions.)</p>
+
+<p>Other than these, she makes a few other arguments against violin plots, which I won't have further responses to below but will acknowledge here.</p>
+
+<ul>
+	<li>She has an extended discussion of how violin plots can lead to uncomfortable situations for women. I found her points on that convincing (I'm not really the person to judge that argument either way, but I believe her)</li>
+	<li>She points out that violin plots obfuscate the actual math that goes into the plot. In other words, people can just copy-paste other people’s code and run it and get plots without understanding how the plot was made, and not understanding decisions like what smoothing was used to create the plot. Thus, they don't understand what they're actually showing. This is a real problem across many areas of statistics and data visualization; I don't think it's limited to violin plots. For example, people often make graphs with error bars on them (thanks, ggplot!) without knowing what their error bars mean. Even with histograms, people are often not thoughtful about what bin widths to use, or aware of how a different choice of bin widths could make the plot look a bit different.</li>
+	<li>Finally, she points out that violin plots are really ugly. But she acknowledges that this is subjective and is the least important reason to reject violin plots.</li>
+</ul>
+
+<h2>Response: why violin plots are actually fine</h2>
+
+<p>Now let's get into the meat: why violin plots are actually nowhere near as bad as Collier says they are.</p>
+
+<h3>Combining two types of information: actually not a bad idea</h3>
+
+<p>Collier claims that people who want to show measures of central tendency should just show a boxplot. She argues that people should only show a full distribution (like a histogram, kernel density plot, or violin plot) if they are trying to illustrate that the data are so non-normal that measures of central tendency are meaningless (for instance, if the data are bimodal).</p>
+
+<p>But if you show a boxplot, you are just asking readers to trust you that your data are distributed in a way such that boxplot information (median, etc.) is meaningful. On the other hand, if you show a violin plot (or some other representation of the full distribution) you are bringing the receipts: you're able to show the measure of central tendency <em>and</em> show that it's a meaningful summary for those data.</p>
+
+<p>More generally, Collier's argument here is incoherent. She criticizes violin plots for combining information about central tendency and information about distribution, but she praises boxplots, which do <em>the exact same thing</em>. Boxplots combine central tendency information (median) with distribution information (quartiles, IQR, sometimes outliers&mdash;depending on which kind of boxplot you make). They just do it in a more abstract way than violin plots do. So what exactly is the thing that violin plots are bad about but boxplots are good about? My guess, based on a charitable understanding of her argument, is that the level of abstraction in a boxplot makes it easier to grok that distribution information, whereas violin plots present it in a way that makes it hard to read what the distribution looks like. This leads us into the Collier's next criticism: that violin plots are hard to read and make it difficult to compare distributions.</p>
+
+<h3>Distributions are still easy to compare</h3>
+
+<p>Most of Collier's argument is devoted to this point. Her complaint is that the arrangement of a violin plot makes it difficult to compare how tall one density function is to another one.</p>
+
+<p>Since this is the crux of her argument (and also the thing that she's second-most wrong about; we'll get to the most wrong thing in the next section), it's worthwhile for us to take a pretty close look at what she means by it. Here's a screengrab from her video (at 19:37), showing a violin plot and what she says would be better. Her criticism of the violin plot is that it's hard to tell that the peak of the green distribution ("Third") is taller than the peak of the blue distribution ("First"). In her edited plot, on the other hand, it's easy to see that green has the tallest peak.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier1.png" alt="Screenshot from Angela Collier's video, showing a violin plot and the same plot edited into overlain kernel density plots.">
+	<figcaption>A screenshot from Dr. Angela Collier's video "violin plots should not exist"</figcaption>
+</figure>
+
+<p>The problem here is that comparing the heights of these peaks is not useful. It's useful to compare the shapes (does one condition have one peak and another condition has two peaks? does one condition have a pretty narrow or focal peak, whereas another condition is pretty fat? is one condition's peak way to the left of another's?). I can't tell other fields their business, but at least in every kind of research I've been involved in, I've never had a reason to compare whether one density function's peak is taller than another. (In fact, with a probability density function, it's redundant/meaningless information. Since the PDF sums to 1, the height of the peak gives the same information as the skinniness of the peak; distributions with less variance will have a skinnier <em>and</em> taller peak. You could do this differently: you could plot counts/frequencies rather than probability, such that a distribution with more data points will tend to have a taller peak. This is more commonly done in histograms than in kernel density plots.)</em>
+
+<p>Here's another example (from 16:45) of a plot that Collier criticizes. She argues that it's difficult to compare conditions here. But her preferred plot is to have all these plotted as histograms and overlain. I fail to see how that would make things easier to compare. In the current plot it’s already very easy to compare these. For example, we see that Eclipse (the fourth one from the top, sort of olive green) is very right-skewed here; most of it is low on whatever the scale here is, but there are a few that are high. HeidiSQL (fourth from the bottom), on the other hand, is pretty left-skewed; most of it is high but a few are low. Outlook (third from the top) is pretty uniform, EXCEL.EXE is bimodal, etc. I'm not sure what else one would want to see from this.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier2.png" alt="Screenshot from Angela Collier's video, showing a violin plot.">
+	<figcaption>A screenshot from Dr. Angela Collier's video "violin plots should not exist"</figcaption>
+</figure>
+
+<p>While criticizing violin plots for making it hard to compare the heights of peaks in different distributions, Collier simultaneously praises ridgeline plots (also called joyplots); see her example from 21:14 below. She praises these for making distributions easy to compare. But these <em>don't</em> make peaks any easier to compare than violin plots do. The heights of the distribution aren't comparable because they're not all starting from the same horizontal line. (The fact that they overlap does make it a bit easier to compare <em>where</em> the peaks are, but not <em>how high</em> the peaks are. And Collier's criticism of violin plots is all about the inability to compare how high peaks are. Ridgeline plots also don't let you do do this.) They're really just half-violin plots which overlap. What they have different from violin plots is (1) they don't have a mini-boxplot inside them, and (2) they don't mirror the distribution. Those two things are also things she criticizes elsewhere in the video, but fixing those things isn't what she claims makes these plots better; she claims they are better because of the one violin plot "problem" that they <em>don't</em> fix. She's not keeping straight what her criticisms are. For someone who [early in the video] criticizes violin plots for being "not data, just vibes", a lot of the arguments she presents are just vibes.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier3.png" alt="Screenshot from Angela Collier's video, showing a ridgeline plot.">
+	<figcaption>A screenshot from Dr. Angela Collier's video "violin plots should not exist"</figcaption>
+</figure>
+
+<p>A related criticism she makes is that violin plots "don't have units". This is another version of the criticism that it's hard to see how tall the peaks are. But it's wrong, because violin plots do have the units that matter. For example, the first screenshotted example above has an x-axis showing "age"; those are the units. The second example has an x-axis showing numbers (there's no axis label to show what those numbers mean, but that's not a violin plot problem; that would be a no-no on any type of plot).</p>
+
+<p>What Collier is really trying to criticize here is that violin plots don't show units for the height of the peaks. But, as discussed above, those kinds of units are not useful anyway (because there's no reason to care about the heights of the peaks). And in fact, many of the plots that Collier praises as alternatives to violin plots <em>also</em> don't show those units. The ridgeline plot above, for instance. Below is a comparison of two plots that Collier points to as examples of better alternatives to violin plots. She praises both for "having units". But only the one on the left has y-axis units (which the violin plot examples we've looked at so far don't have); the one on the right does not. They both have x-axis units&mdash;which violin plots also have. (I'm talking, of course, about violin plots where the violin plot is horizontal. When a violin plot is vertical, it has y-axis units and not x-axis units. But that's the same thing as the x-axis units in these plots.)</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier4.png" alt="Two plots highlighted in Collier's video.">
+	<figcaption>Comparison of two different plots highlighted in Collier's video. The text added above the plots is my own.</figcaption>
+</figure>
+
+<p>So Collier is not keeping straight here what kind of "units" plots should have. She criticizes plots for "not having units", when plots she praises also don't have those same units. And she praises plots for "having units" that they don't have.</p>
+
+<p>Unfortunately this is emblematic of a broader trend within the video, which is that Collier gets some basics of plots objectively wrong. So far all my my criticisms of her criticisms have been about things on which reasonable minds might differ&mdash;e.g., I think the height of a peak in a density plot is useless information, but maybe you think it's useful. But now we are moving into the realm of stuff that's just plain wrong.</p>
+
+<h3>Objectively wrong comparisons</h3>
+
+<p>Collier spends a lot of the video talking about how histograms are better than violin plots. I've responded above to some of her arguments about that. But even worse, she doesn't correctly identify what a histogram is. A lot of her "histogram" examples are bar plots.</p>
+
+<p>One instance of this problem starts around 13:27. She pulls up a paper that includes violin plots, and goes on to argue that the paper has "the exact same info in histograms". But the plots she shows (below) are not histograms. A histogram shows the distribution of data for a single group or condition (of course, you can overlay multiple histograms on top of one another in one graph, but each of these histograms is one data distribution). A barplot shows a summary statistic (often a mean) for one group or condition (and, again, a barplot can have many bars in it, but each bar is showing one summary statistic). The bars below are not indicating bins within the same distribution; each bar is showing MARD (whatever that is&mdash;I'm not a physicist!) for a single thing. A video making such a stink about the differences between visualizations of distributions versus visualizations of central tendency (Collier's first big argument against violin plots) should know the difference between these.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier5.png" alt="A screenshot of Collier's video showing two barplots while calling them histograms.">
+	<figcaption>Pictured: not histograms.</figcaption>
+</figure>
+
+<p>I should emphasize that this is not just a terminology nitpick. If my whole point here were "zing, you called something a histogram but it's actually a barplot", I would be a tiresome pedant. But my point is that these graphs are showing completely different information than what she claims they're showing. A violin plot shows information about a distribution, and she is saying that these plots do that better. But they don't, because they aren't showing distributions; they're showing single statistics (in this case, percentages; but they could just as well show a series of means).</p>
+
+<p>That is not the only spot where this happens. Starting around 18:00, Collier has an extended example of a "violin plot" that is bad and she can make better by turning it into a different plot. But this entire example (shown below) is irrelevant because it's not a violin plot. It's a bar plot that someone smoothed over to look like a violin (i.e., it's a bar plot with <a href="https://en.wikipedia.org/w/index.php?title=Chartjunk&oldid=1303295453">chartjunk</a>). A violin plot, like a histogram, shows a distribution of continuous data. This plot, on the other hand, is just a graph showing four counts (percentages). So turning this bad graph better doesn't prove that violin plots are bad, because it never was a violin plot to begin with, and the problems with it were not the problems she has argued that violin plots have.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier6.png" alt="A screenshot of Collier's video showing a screwed-up barplot while calling it a violin plot.">
+	<figcaption>Pictured: not a violin plot.</figcaption>
+</figure>
+
+<p>Not only does Collier not always know what kind of graph she's describing, but it appears that she doesn't always know how to read what's in the graph. Let's return to the "histogram" (actually barplot) example just above. Collier's claim here is that the authors of the paper made a violin plot, recognized that it's bad, and therefore made another histogram of the same data to show it more clearly. As we've seen above, the graph she's talking about is not a histogram. But (perhaps more importantly), it's not a graph of the same data that were shown in the violin plot! It's an entirely different graph. Just look at the labels and the captions.</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier7.png" alt="Two graphs from Collier's video, which she claims are a histogram and violin plot of the same data.">
+	<figcaption>Pictured: not graphs of the same data.</figcaption>
+</figure>
+
+<p>These are not graphs of the same thing. The y-axis variable is different (one is plotting MARD, the other two are plotting delta-D and some complicated formula). The graph on the left is all positive values (because it's a percentage), whereas the ones on the right have a lot of values below zero. The graph on the left shows an interaction, where the different color groups are shown separately in hydrogen-bonded, diserpersion-bonded, and mixed conditions (as well as the total averaged across these). The graph on the right collapses across that.</p>
+
+<p>In short, it is simply not true that the authors made violin plots just because they look pretty and then had to go back and make histograms too. That's what Collier says and it makes for a pretty sick story, but it's not what happened. I don't know anything about physics but it was not hard for me to see the differences in these graphs. As far as I can tell, she just didn't bother to look at what these are graphs of (again: her arguments here are "just vibes").</p>
+
+<p>It's frustrating that so many people think they're "learning" from a video in which the examples are so profoundly and so obviously wrong. Thousands of people believe they're getting a lesson on data visualization, from a source that doesn't appear to understand data visualization basics (or at least couldn't be bothered think about them when making this video). I end up working with students (in classes and/or in research) who have learned these kinds of bad lessons from the interwebz and then need to unlearn them. And in the meantime, people teaching in university contexts who are really thoughtful about what they do have way less reach and impact that big content creators who are sometimes "teaching" stuff that's just plain wrong.</p>
+
+<h2>Conclusion: violin plots are fine<h2>
+
+<p>It took a lot of words to get here, but the upshot of all this is: most of Collier's arguments against violin plots do not make sense. If you like violin plots, go ahead and use them.</p>
+
+<p>While I'm defending violin plots, I should acknowledge that I haven't actually used one in about a decade. I tend to use a univariate scatter plot (strip chart) with mean and/or confidence interval overlain, and if I'm not connecting paired points across conditions then I let the points follow the rough shape of a density function in a way that sort of approximates a violin plot (I do this using the {beeswarm} package in R). Below is a recent example from <a href="https://politzerahles.github.io/pubs/Politzer-Ahles%20et%20al%20HSP%202025.pdf">a study of mine</a>. If you were to draw a line around one of the clouds of dots, it would look pretty much like a violin plot. So this is pretty much doing the same stuff she criticizes about violin plot; I just prefer it over violin plot because you're seeing the individual data points (and thus avoiding having to make a decision about what smoothing parameter to use&mdash;which Collier makes a good point about, as I mentioned at the beginning of this), but it’s not qualitatively different. I imagine Collier might say "but this is really hard to read", but that's because I dropped it here without any context; if this were in a paper or a talk, where I have introduced what it's showing, it's no harder to read than any other plot. (In fact it's easy to read even without that context. The dots and diamonds show priming effects for each person or item in the experiment, respectively; if a given experimental condition has priming then we expect most people and most items to show positive priming effects. You can see that the "irregular, high similarity" condition has a bit of priming [while there are a lot of people and items below zero, there are even more above zero], whereas the "regular" and "irregular, low similarity" conditions do not [their data are pretty evenly split between positive and negative]. You can also see that the distribution of priming effects in the "irregular, low similarity" condition is a bit wider than in the other two conditions.)</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/collier-myplot.png" alt="Example of univariate scatterplots with confidence interval overlain.">
+	<figcaption>Univariate scatterplot (with 95% credible intervals overlain for each priming effect) shaped kind of like a violin plot.</figcaption>
+</figure>
+
+<p>(Knowing how Internet culture works, if I get any responses to this at all I wouldn't be surprised if they are along the lines of "u mad bro", suggesting that because I spent so many words replying to a silly little video then I must be the one who's wrong, making mountains out of molehills, or whatever. But this seems to be a pattern on the Internets; it doesn't take long to say casually say wrong stuff that you don't really care about, but then when someone takes the time to correct it they're suddenly the jerk. [This is a corollary to the <a href="https://en.wikipedia.org/w/index.php?title=Brandolini%27s_law&oldid=1338329225">bullshit asymmetry principle</a>.] Oh well.)</p>
