@@ -39,7 +39,7 @@ defaults:
     scope:
       path: "" # an empty string here means all files in the project
     values:
-      layout: "default"
+      layout: "post"
       author: "Steve"
 
 # Exclude from processing.
