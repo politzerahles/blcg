@@ -1,0 +1,47 @@
+---
+title: "The shoes I always wear tomorrow (or: fun with Late Closure"
+date:   2026-12-13 20:05:00 -0600
+tags: linguistics syntax psycholinguistics
+---
+
+<p>In a conversation the other day, my colleague uttered a sentence that at first glance sounds pretty wacky:</p>
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left;"><ol><li><em>I'm wearing the same pair of shoes I always wear tomorrow.</em></li></ol></div>
+
+<p>How can there be a pair of shoes that "you always wear tomorrow"? Doesn't "always wearing" certain shoes kind of mean across many days&mdash;not just tomorrow?</p>
+
+<p>When I heard that sentence, I did a bit of a double take: I was surprised to hear it, and I had to stop and think for a while to realize what it meant.</p>
+
+<p>Providing a bit more context will make the sentence make more sense. We were talking about a particular other person who my colleagues noticed always wore a certain pair of fancy shoes,* and from there we got to talking about what we were going to wear to a particular meeting coming up on the following day, and so then my colleague pointed out that at that meeting she too will wear the same pair of shoes she always wears.</p>
+
+<p>The ambiguity here is shown below (with trees drawn using jsSyntaxTree, with notation that's oversimplified but should be sufficient for illustrating the important difference between the structures in question). When I first heard my colleague's sentence, I interpreted in the way shown in (1a): I thought she was saying she's wearing something, and that thing is "the same pair of shoes she always wears tomorrow". Hence why the sentence sounded so weird: how can you "always wear" something "tomorrow"? But the actual way the sentence should have been understood&mdash;the way she intended it&mdash;was as shown in (1b): she's saying that she's going to do a thing (wear the same pair of shoes she always wears), and the time that she will do that thing is tomorrow.**
+
+<figure>
+	<image src="../_site/_assets/shoes-sentence.png" alt="Two syntax trees.">
+	<figcaption>Syntax trees for two different interpretations of sentence (1)</figcaption</p>
+
+<p>As you can see, the intended interpretation (1b) is structurally a bit more complicated than the unintended interpretation that I nevertheless got (1a). (1b) requires inserting some extra structure to accommodate the adverbial tomorrow, whereas (1a) just inserts it into a big noun phrase (specifically, into a relative clause) that was already being built.</p>
+
+<p>As a psycholinguist, I kind of love this sentence. I love it because it (and, particularly, my confused reaction to it) illustrates a famous proposed principle of sentence parsing. Specifically, Late Closure, one of the principles of Lyn Frazier's (1979) influential model of human sentence processing (see also Frazier, 1987).</p>
+
+<p>The principle of Late Closure (which itself is a combination of a few closely related principles described by Kimball [1973], such as Right Association and Closure; it is also related to, but slightly different than, Frazier and Fodor's [1978] principle of Minimal Attachment***) says that when a new word could potentially be attached at different parts of the sentence, people prefer to attach it to the most recent one. In (1a), the word tomorrow is attached into the phrase my mind had most recently been working on ("always wear..."). On the other hand, in (1b), it's attaching to a much "higher" verb phrase (albeit one that is still "open"), "wearing the same pair of shoes I always wear".</p>
+
+<p>In the decades following the proposal of these principles, there was a lot of debate over whether Late Closure (and its cousin Minimal Attachment) was really a thing, how strongly it constrained people's processing preferences and heuristics, how widely attested it was across languages, etc.; see Altmann and colleagues (1998) for discussion. But my reaction to my colleague's wacky sentence about the shoes she always wears seems to me like a pretty striking example of Late Closure, or something like it, affecting how I understood an utterance.</p>
+
+
+<h2>Footnotes</h>
+
+<p>*Is always wearing the same pair of shoes weird? I think I only even own one pair of everyday shoes.</p>
+
+<p>**The sentence is actually extra-ambiguous because in English we often use the morphosyntactic present progressive ("I'm wearing") to talk about events in the future (i.e., to mean "I will wear" or "I'm going to wear"). But the structural ambiguity of the sentence still remains even if we get rid of that: "I will wear the same pair of shoes I always wear tomorrow" still has the same ambiguity shown in (1).</p>
+
+<p>***Frazier & Fodor called their sentence processing model "the sausage machine", kicking off a delightful (delicious?) era of punnery in the seminal psycholinguistics literature. My favourite is Wanner's (1980) "The ATN and the sausage machine: Which one is baloney?", which features section headings the likes of "Can the Sausage Machine cut the mustard?" and "Is the ATN in the same pickle?".</p>
+
+<h2>References</h2>
+<ul>
+	<li>Altmann, G., van Nice, K., Garnham, A., & Henstra, J. (1998). Late closure in context. <em>Journal of Memory and Language, 38</em>, 459&ndash;484.</li>
+	<li>Frazier, L. (1979). <em>On comprehending sentences: syntactic parsing strategies</em>. Ph.D. dissertation, University of Connecticut.</li>
+	<li>Frazier, L. (1987). Sentence processing: A tutorial review. In M. Coltheart (Ed.), <em>Attention and performance 12: The psychology of reading</em> (pp. 559&ndash;586). Lawrence Erlbaum Associates, Inc.</li>
+	<li>Frazier, L., & Fodor, J. (1978). The sausage machine: a new two-stage parsing model. <em>Cognition, 6</em>, 291&ndash;325.</li>
+	<li>Kimball, J. (1973). Seven principles of surface structure parsing in natural language. <em>Cognition, 2</em>, 15&ndash;47.</li>
+</ul>
