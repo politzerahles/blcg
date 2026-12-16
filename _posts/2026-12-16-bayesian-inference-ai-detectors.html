@@ -1,0 +1,68 @@
+---
+title: "Learn about Bayesian inference by reflecting on how &quot;AI detectors&quot; are garbage"
+date:   2026-12-16 09:30:00 -0600
+tags: Statistics
+
+---
+
+<p><small><em>Originally posted to the LinkedIn ragebait cesspool on 8 May 2026; reposted here on 16 December 2026.</em></small></p>
+
+<p>This is not actually an essay about AI detectors, even though I use them as an example. It's actually an essay about what it means to make any kind of statement that sounds like "there's an X% chance of Thing". Let's get into it!</p>
+
+<p>Apparently some "AI detectors" report results in terms of probability. I.e., "The tool thinks there's a 30% chance this paper was AI-generated", or something. (I don't know exactly how they're worded, because I don't use these tools&mdash;and neither should you, they are reprehensible junk and should be shot into the sun&mdash;but that's how I've heard them described. I got thinking about this recently when someone was saying "an AI detector flagged my paper as 30% likely to be AI-generated", which is why I ended up writing this.)</p>
+
+<p>Setting aside the fact that people shouldn't use these tools anyway (see "reprehensible junk", above), this is also a meaningless way to report results.</p>
+
+<p>What would be meaningful would be to <strong>describe things in a Bayesian way</strong>.</p>
+
+<p>(Again, this would not be meaningful for AI detectors, because AI detectors are inherently a worthless tool. Remember, people shouldn't be trying to make AI detectors better, they should be shooting them into the sun. But this is still useful as a more general lesson about making Bayesian conclusions, and the analogy applies to other domains which are actually good. And AI detectors happen to be a useful analogy for it because they're something that everyone already understands to be utter shit.)</p>
+
+<p>Saying there's a 30% chance that a paper was AI-generated actually tells you nothing whatsoever about the paper itself, because <strong>what that statement means depends on the tool's prior</strong>.</p>
+
+<h2>Prior? What's that?</h2>
+
+<p>Bayesian analysis is all about prior and posterior probabilities.</p>
+
+<p>The <em>prior</em> probability is how likely you already believed a thing was. A "thing" can be anything: maybe you're trying to decide whether a blood sample has a particular antibody in it, maybe you're trying to decide whether people read one word faster than another word, maybe you're trying to decide whether a paper was written with AI (please don't), or whatever.</p>
+
+<p>Then you go collect some data, or make some observation: you test the blood sample, or do an experiment where you measure people's reading times, or run a paper through an AI detector (please don't).</p>
+
+<p>Then you compare your observations to your prior (using a magical math formula called <a href="https://en.wikipedia.org/w/index.php?title=Bayes%27_theorem&oldid=1340880683">Bayes' Theorem</a>). Math stuff happens, and spits out a posterior probability, which is your new belief about the thing.</p>
+
+<p>(I see you there trying to come up with a good joke about Bayesian posteriors. Just stop. It's all been done to death; there is no joke about posteriors that statistics people haven't already heard. Just say no!)</p>
+
+<p>The observations you collected might change your belief a lot: maybe you used to think it was unlikely that this blood sample would have this antibody in it, but now you looked in a microscope and you're really confident that the antibody is in there. Maybe you used to be unsure, but the observations made you pretty sure. Or, on the flip side, maybe you used to be really confident that the antibody would be there, but now the microscope shows stuff so confusing that you really don't know anymore. These are all examples of when the observations cause there to be a big change from your prior to your posterior.</p>
+
+<p>On the other hand, the data might not change your beliefs much at all. Maybe you were very sure and now you're still sure. Or maybe the data are just so inconclusive or useless that they don't shift your beliefs. These are situations where there is little change between your prior or posterior.</p>
+
+<p>The figure below shows examples of these, from <a href="https://elifesciences.org/articles/33468">a brainwave experiment Mante Nieuwland did with me and a bunch of other researchers in 2018</a>. The green line is a prior distribution (representing, before having done the experiment, how much we believed this brain response was going to be 1 microvolt bigger than that other one, how much we believed it was going to be 1.1 microvolts bigger than that other one, how much we believed it was going to be 1.2 microvolts bigger than that other one, and so on and so forth). The black line is a posterior distribution (how much we believed those things after doing the experiment). And the connected dots show how much our belief about a particular prediction (specifically, the prediction that two brain responses would be the same) changed as a result of the experiment (in this case, the experiment made us much more confident that there's actually no difference between these two brain responses, compared to how [un]confident we were before).</p>
+
+<figure>
+	<img src="{{site.url}}{{site.baseurl}}/assets/nieuwland-prior-posterior.png" alt="Graph of prior and posterior distributions">
+	<figcaption>Prior and posterior distributions from Nieuwland et al. (2018)</figcaption>
+</figure>
+
+<p>(I don't know why I choose green on a red background when I made that graph, though. It was a different time.)</p>
+
+<h2>Ok so now we know everything there is to know about Bayesian inference. What does that have to do with AI detectors, again?</h2>
+
+<p>Suppose for argument's sake that I am the human personification of an AI detector (keeping in mind that AI detectors are actually trash and I'm just using them as an example here, but you should never actually use one in real life, you should shoot them into the sun).</p>
+
+<p>If I start out believing that people use AI 30% of the time already, then I could say "there's a 30% chance that this paper was AI-generated" without even looking at the paper; that's just my prior belief in the world.</p>
+
+<p>On the other hand, if I start out believing that almost everyone is using AI, then saying I now think <em>this</em> paper has a 30% chance of having been AI-generated means there are some things about the paper which really make me think it looks less AI-generated than I expect papers to look. In other words, 30% actually means the properties of this paper look pretty non-AI-ish to me. I still think it might be an AI because I'm just a jerk who thinks everyone uses AI; but this paper actually looks <em>less</em> AI-like than I expect most to.</p>
+
+<p>On the other other hand, if I start out with faith in humanity and believe very few people use AI, then saying I'm 30% sure <em>this</em> paper is AI-generated means that it has particularly AI-ish characteristics.</p>
+
+<p>(For an analogy: I [here we're going back to talking about real-life me, not hypothetical-personification-of-an-AI-detector me] don't believe most people in the world are actually pink cats wearing especially convincing human costumes. So if I point out a particular person and say "I'm 30% sure that guy is a pink cat in a human costume", that actually means there are things about him which strike me as much more pink-cat-like than I normally notice in people.)</p>
+
+<p>(A similar analogy: If I point out someone and say "There's like a 30% chance that person slept last night", that means something about them really suggests they didn't sleep&mdash;maybe they look really tired, maybe they just submitted a huge grant application, whatever. The point is, 30% is a lot less the prior probability I usually assign to someone having slept last night. On the other hand, if I point out someone and say "There's like a 30% chance that person killed a dude using only his mind last night", that means the opposite: something about that person really suggests that they <em>did</em> kill a dude with their mind last night. This is because my normal prior for people killing dudes with their mind is well below 30% [it's a thing that I don't think happens very often], so if I say <em>this</em> particular person has a 30% chance of having just killed a dude with their mind, that means this person is giving off some serious I-kill-dudes-with-my-brain vibes.)</p>
+
+<p>What I'm talking about here is what the Bayesian cool kids call a Bayes factor: the amount by which some evidence shifts your prior to a new posterior. (NB: Bayes factor is more often described as the ratio of one hypothesis to another. Apparently these definitions actually turn out to be equivalent, for reasons I don't fully understand. In the rare times that I use Bayes factors, I'm using them in the prior-to-posterior sense.)</p>
+
+
+<h2>This essay is a mini Bayes lesson, not advice for AI engineers</h2>
+
+<p>Remember, I am not writing this as advice for AI-detector engineers on how to make their product better. Their product (just like the "plagiarism detectors" that preceded them) is irredeemable junk which will never be good because the thing it's trying to do is not a desirable thing. If you make AI detectors, my best advice for you is to work on something else, ideally that actually benefits the world!</p>
+
+<p>But for everyone else, hopefully this has helped you think a bit about the nature of conclusions, and what it really means to say "there's an X chance that Y thing is Z". Looking at one percentage is not the whole story.</p>
