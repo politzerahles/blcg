@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Archive
+title: Archive by topic
 permalink: /archive/
 ---
 
