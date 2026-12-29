@@ -1,0 +1,94 @@
+---
+title: "When &quot;chance level&quot; is not 50%"
+date:   2027-01-28 00:00:00 -0600
+tags: Statistics Throwback-Thursday
+---
+
+
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left; border-style: 2px dotted; border-radius: 5px;"><strong>Throwback Thursday</strong>: This post is something I wrote in 2015 or 2016 but never got around to sharing. I have a few of these sitting around, and for the next few Thursdays I will be excavating them from an old hard drive and sharing them here for fun. Some will be wildly out-of date or be about analyses that I don't think are useful anymore, but it might still just be fun to see the thought process. (Although, for what it's worth, today's post is one that I think is still useful.)</div>
+
+
+
+
+		<p>Sometimes you want to see if performance on some task is better than chance, but "chance" is not 50%. For example, imagine you're
+			doing an experiment on speech perception in Hindi, where people hear a sound and then they press one of four buttons to indicate whether they
+			think the sound was &#x0915; [ka], &#x0916; [k&#x02B0;a], &#x0917; [ga], or &#x0918; [g&#x02B0;a]. Assuming you analyze the responses in terms
+			of whether or not they were correct (rather than in terms of what button was pressed), then there are only two possible outcomes: correct or
+			incorrect. However, the level of chance performance (i.e., the proportion of correct responses that would be expected if the speakers were
+			unplugged so the person never heard the sounds, but was asked to still press random buttons anyway), is \(1/4=25\%\). How do you test whether
+			or not people could identify the sounds at least somewhat accurately, i.e., whether or not they performed higher than chance level?</p>
+
+		<p>Let's just assume we all agree that converting the yes/no responses into percentages and doing a one-sample <em>t</em>-test against
+			25% is a no-go; let's not even go there. (See <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2613284/">Jaeger, 2008</a>, for justification.)
+			What we should do instead is use logistic regression&mdash;or, in this case, its mixed-effects equivalent (assuming each participant is responding
+			to multiple tokens), the binomial generalized linear mixed model. This can take data where the dependent variable has two levels (e.g. correct
+			and incorrect) and return the predicted likelihood (in log odds) of a given outcome. In this case, since we aren't interested in comparing different
+			conditions, we can just make a model with only an intercept, which will give the overall likelihood of a correct response (i.e., the overall accuracy).
+			Let's try it with some fake data:</p>
+
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl str">&quot;C:\\Users\\Steve\\Desktop\\blog\\stuff\\logistic_sample.RData&quot;</span> <span class="hl std">)</span>
+
+<span class="hl com"># Show the overall accuracy (proportion of correct responses divided by total</span>
+<span class="hl com"># number of responses; FALSE is the baseline level for IsCorrect)</span>
+<span class="hl kwd">xtabs</span><span class="hl std">(</span> <span class="hl opt">~</span> <span class="hl std">IsCorrect, newdata )</span> <span class="hl opt">/</span> <span class="hl kwd">nrow</span><span class="hl std">(newdata)</span>
+</pre></div>
+<div class="output"><pre class="knitr r">## IsCorrect
+##     FALSE      TRUE 
+## 0.5220228 0.4779772 
+</pre></div>
+<div class="source"><pre class="knitr r"><span class="hl com"># Fit a glmer model</span>
+<span class="hl kwd">library</span><span class="hl std">(lme4)</span>
+<span class="hl kwd">summary</span><span class="hl std">( mod</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">glmer</span><span class="hl std">( IsCorrect</span> <span class="hl opt">~</span> <span class="hl num">1</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject), newdata,</span> <span class="hl kwc">family</span><span class="hl std">=</span><span class="hl str">&quot;binomial&quot;</span> <span class="hl std">) )</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
+</pre></div>
+<div class="output"><pre class="knitr r">##                Estimate Std. Error   z value  Pr(&gt;|z|)
+## (Intercept) -0.08814839 0.08085761 -1.090168 0.2756391
+</pre></div>
+</div></div>
+
+
+		<p>This model tells us that the log-odds likelihood of a correct response is -0.08815, which corresponds to a percentage accuracy of \(\frac{e^{-0.08815}}{1+e^{-0.08815}}=0.4779768\)
+			(see <a href="{{site.url}}/logisticregression.html">here</a> for a refresher on what logistic regression coefficients and log-odds mean). But it's not significant (\(p=.276\))!
+			Oh no!</p>
+
+		<p>But remember that the p-values you see for regression coefficients are telling you whether that coefficient is significantly different from <em>zero</em>.
+			In this case, the p-value is telling you whether the log odds of a correct response are significantly different from zero. What do log odds of zero mean? As we can
+			see from our handy inverse logit function (see <a href="{{site.url}}/logisticregression.html">here</a> again), log odds of zero mean
+			\(\frac{e^0}{1+e^0}=\frac{1}{1+1}=0.5\), or 50% accuracy. (The fact that the actual accuracy was about 48%, which is ever so slightly lower than 50%, explains why the intercept term is ever so slightly negative.)
+			As we described above, you might not actually want to be comparing against 50% accuracy, if chance
+			level is not truly 50%. What we want to know for this fake data (which we can pretend came from the fake Hindi experiment described above) is,
+			were people significantly more than 25% accurate?</p>
+
+		<p>Lucky for us, this is actually really easy. Note that the p-value we get for a logistic regression (or glmer) coefficient is based
+			on a Wald test, which is really just a z-score. The z-score for any given coefficient is the coefficient itself minus whatever it is being compared
+			against (usually zero), all divided by the standard error: \(\frac{-0.08815-0}{0.08086}=-1.09\). So all we need to do is, instead of subtracting
+			zero (50% accuracy), instead subtract whatever value corresponds to 25% accuracy. How do we know what the log odds of 25% accuracy are? Well, we
+			can figure it out conceptually by realizing that 25% accuracy means three wrong answers for every right answer, which translates into \(log(\frac{1}{3})\).
+			Or we can use the handy dandy logit function (see <a href="{{site.url}}/logisticregression.html">here</a> again), which tells us that the log odds of 25% is
+			\(log( \frac{.25}{1-.25} )\) (notice that this is the same thing). Either way, we get -1.098612. <em>This</em>, not zero, is the value we want to compare our intercept coefficient against. From here
+			we can straigthforwardly get a z-score, and grab its p-value from the normal distribution:</p>
+
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># Get model coefficient</span>
+<span class="hl std">b</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl std">(mod)</span><span class="hl opt">$</span><span class="hl std">coefficients[</span><span class="hl num">1</span><span 
+class="hl std">,</span><span class="hl num">1</span><span class="hl std">]</span>
+
+<span class="hl com"># Get coefficient SE</span>
+<span class="hl std">SE</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl std">(mod)</span><span class="hl opt">$</span><span class="hl std">coefficients[</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">2</span><span class="hl std">]</span>
+
+<span class="hl com"># Get z-score</span>
+<span class="hl std">( z</span> <span class="hl kwb">&lt;-</span> <span class="hl std">(b</span> <span class="hl opt">-</span> <span class="hl kwd">log</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">/</span><span class="hl num">3</span><span class="hl std">))</span> <span class="hl opt">/</span> <span class="hl std">SE )</span>
+</pre></div>
+<div class="output"><pre class="knitr r">## 12.49683
+</pre></div>
+<div class="source"><pre class="knitr r"><span class="hl com"># [Get two-tailed] p-value</span>
+<span class="hl num">2</span> <span class="hl opt">*</span> <span class="hl std">( </span><span class="hl num">1</span> <span class="hl opt">-</span> <span class="hl kwd">pnorm</span><span class="hl std">(</span><span class="hl kwd">abs</span><span class="hl std">(z)) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r">## 0
+</pre></div>
+</div></div>
+
+		<p>Voil&#x00E0;! The participants might not have been more accurate than 50%, but they were significantly more accurate than <em>chance</em>. Have a non-alcoholic beverage and go publish that result!
+			(Just kidding; we all know that <a href="http://andrewgelman.com/2011/09/10/the-statistical-significance-filter/">statistical significance should not be the main determiner of whether something gets disseminated or file-drawered</a>.)</p>
+
+
