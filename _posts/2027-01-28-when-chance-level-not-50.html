@@ -2,6 +2,7 @@
 title: "When &quot;chance level&quot; is not 50%"
 date:   2026-12-28 00:00:00 -0600
 tags: Statistics Throwback-Thursday
+published: false
 ---
 
 
@@ -23,7 +24,7 @@ tags: Statistics Throwback-Thursday
 			to multiple tokens), the binomial generalized linear mixed model. This can take data where the dependent variable has two levels (e.g. correct
 			and incorrect) and return the predicted likelihood (in log odds) of a given outcome. In this case, since we aren't interested in comparing different
 			conditions, we can just make a model with only an intercept, which will give the overall likelihood of a correct response (i.e., the overall accuracy).
-			Let's try it with <a href="{{site.url}}{{site.baseurl}}/assets/logistic_sample.RData">some fake data [.RData]</a>:</p>
+			Let's try it with some fake data:</p>
 
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
 <span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span> <span class="hl std">(</span> <span class="hl str">&quot;https://politzerahles.github.io/blcg/assets/logistic_sample.RData&quot;</span> <span class="hl std">)</span> <span class="hl std">)</span>
