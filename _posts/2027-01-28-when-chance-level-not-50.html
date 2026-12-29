@@ -2,13 +2,11 @@
 title: "When &quot;chance level&quot; is not 50%"
 date:   2026-12-28 00:00:00 -0600
 tags: Statistics Throwback-Thursday
-published: false
+
 ---
 
 
-
 <style type="text/css">
-
 .inline {
   background-color: #f7f7f7;
   border:solid 1px #B0B0B0;
@@ -93,26 +91,29 @@ published: false
 			conditions, we can just make a model with only an intercept, which will give the overall probability of a correct response (i.e., the overall accuracy).
 			Let's try it with some fake data:</p>
 
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
-<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span> <span class="hl std">(</span> <span class="hl str">&quot;https://politzerahles.github.io/blcg/assets/logistic_sample.RData&quot;</span> <span class="hl std">)</span> <span class="hl std">)</span>
+<div class="chunk" id="auto-report"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
+<span class="hl kwd">load</span><span class="hl def">(</span> <span class="hl kwd">url</span> <span class="hl def">(</span> <span class="hl sng">&quot;https://politzerahles.github.io/blcg/assets/logistic_sample.RData&quot;</span> <span class="hl def">) )</span>
 
 <span class="hl com"># Show the overall accuracy (proportion of correct responses divided by total</span>
 <span class="hl com"># number of responses; FALSE is the baseline level for IsCorrect)</span>
-<span class="hl kwd">xtabs</span><span class="hl std">(</span> <span class="hl opt">~</span> <span class="hl std">IsCorrect, newdata )</span> <span class="hl opt">/</span> <span class="hl kwd">nrow</span><span class="hl std">(newdata)</span>
+<span class="hl kwd">xtabs</span><span class="hl def">(</span> <span class="hl opt">~</span> <span class="hl def">IsCorrect, newdata )</span> <span class="hl opt">/</span> <span class="hl kwd">nrow</span><span class="hl def">(newdata)</span>
 </pre></div>
 <div class="output"><pre class="knitr r">## IsCorrect
 ##     FALSE      TRUE 
-## 0.5220228 0.4779772 
+## 0.5220228 0.4779772
 </pre></div>
 <div class="source"><pre class="knitr r"><span class="hl com"># Fit a glmer model</span>
-<span class="hl kwd">library</span><span class="hl std">(lme4)</span>
-<span class="hl kwd">summary</span><span class="hl std">( mod</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">glmer</span><span class="hl std">( IsCorrect</span> <span class="hl opt">~</span> <span class="hl num">1</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject), newdata,</span> <span class="hl kwc">family</span><span class="hl std">=</span><span class="hl str">&quot;binomial&quot;</span> <span class="hl std">) )</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
+<span class="hl kwd">library</span><span class="hl def">(lme4)</span>
+</pre></div>
+<div class="message"><pre class="knitr r">## Loading required package: Matrix
+</pre></div>
+<div class="source"><pre class="knitr r"><span class="hl kwd">summary</span><span class="hl def">( mod</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">glmer</span><span class="hl def">( IsCorrect</span> <span class="hl opt">~</span> <span class="hl num">1</span> <span class="hl opt">+</span> <span class="hl def">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl def">Subject), newdata,</span> <span class="hl kwc">family</span><span class="hl def">=</span><span class="hl sng">&quot;binomial&quot;</span> <span class="hl def">) )</span><span class="hl opt">$</span><span class="hl def">coefficients</span>
+</pre></div>
+<div class="message"><pre class="knitr r">## boundary (singular) fit: see help('isSingular')
 </pre></div>
 <div class="output"><pre class="knitr r">##                Estimate Std. Error   z value  Pr(&gt;|z|)
-## (Intercept) -0.08814839 0.08085761 -1.090168 0.2756391
-</pre></div>
-</div></div>
-
+## (Intercept) -0.08814839 0.08085771 -1.090167 0.2756397
+</pre></div></div></div>
 
 		<p>This model tells us that the log-odds likelihood of a correct response is -0.08815, which corresponds to a percentage accuracy of \(\frac{e^{-0.08815}}{1+e^{-0.08815}}=0.4779768\)
 			(see <a href="{{site.url}}/logisticregression.html">here</a> for a refresher on what logistic regression coefficients and log-odds mean). But it's not significant (\(p=.276\))!
@@ -137,22 +138,22 @@ published: false
 
 
 <div class="source"><pre class="knitr r"><span class="hl com"># Get model coefficient</span>
-<span class="hl std">b</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl std">(mod)</span><span class="hl opt">$</span><span class="hl std">coefficients[</span><span class="hl num">1</span><span 
-class="hl std">,</span><span class="hl num">1</span><span class="hl std">]</span>
+<span class="hl def">b</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl def">(mod)</span><span class="hl opt">$</span><span class="hl def">coefficients[</span><span class="hl num">1</span><span class="hl def">,</span><span class="hl num">1</span><span class="hl def">]</span>
 
 <span class="hl com"># Get coefficient SE</span>
-<span class="hl std">SE</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl std">(mod)</span><span class="hl opt">$</span><span class="hl std">coefficients[</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">2</span><span class="hl std">]</span>
+<span class="hl def">SE</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl def">(mod)</span><span class="hl opt">$</span><span class="hl def">coefficients[</span><span class="hl num">1</span><span class="hl def">,</span><span class="hl num">2</span><span class="hl def">]</span>
 
 <span class="hl com"># Get z-score</span>
-<span class="hl std">( z</span> <span class="hl kwb">&lt;-</span> <span class="hl std">(b</span> <span class="hl opt">-</span> <span class="hl kwd">log</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">/</span><span class="hl num">3</span><span class="hl std">))</span> <span class="hl opt">/</span> <span class="hl std">SE )</span>
+<span class="hl def">( z</span> <span class="hl kwb">&lt;-</span> <span class="hl def">(b</span> <span class="hl opt">-</span> <span class="hl kwd">log</span><span class="hl def">(</span><span class="hl num">1</span><span class="hl opt">/</span><span class="hl num">3</span><span class="hl def">))</span> <span class="hl opt">/</span> <span class="hl def">SE )</span>
 </pre></div>
-<div class="output"><pre class="knitr r">## 12.49683
+<div class="output"><pre class="knitr r">## [1] 12.49682
 </pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># Get [two-tailed] p-value</span>
-<span class="hl num">2</span> <span class="hl opt">*</span> <span class="hl std">( </span><span class="hl num">1</span> <span class="hl opt">-</span> <span class="hl kwd">pnorm</span><span class="hl std">(</span><span class="hl kwd">abs</span><span class="hl std">(z)) )</span>
+<div class="source"><pre class="knitr r"><span class="hl com"># [Get two-tailed] p-value</span>
+<span class="hl num">2</span> <span class="hl opt">*</span> <span class="hl def">(</span> <span class="hl num">1</span> <span class="hl opt">-</span> <span class="hl kwd">pnorm</span><span class="hl def">(</span><span class="hl kwd">abs</span><span class="hl def">(z)) )</span>
 </pre></div>
-<div class="output"><pre class="knitr r">## 0
+<div class="output"><pre class="knitr r">## [1] 0
 </pre></div>
+</div></div>
 
 
 		<p>Voil&#x00E0;! The participants might not have been more accurate than 50%, but they were mega-significantly more accurate than <em>chance</em>. Have a non-alcoholic beverage and go publish that result!
