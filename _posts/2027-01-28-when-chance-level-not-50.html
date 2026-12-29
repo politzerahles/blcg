@@ -95,7 +95,7 @@ tags: Statistics Throwback-Thursday
 			conditions, we can just make a model with only an intercept, which will give the overall probability of a correct response (i.e., the overall accuracy).
 			Let's try it with some fake data:</p>
 
-<div class="chunk" id="auto-report"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
+<div class="chunk" id="auto-report"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: background-color: #f5f5f5;"><span class="hl com"># load sample data</span>
 <span class="hl kwd">load</span><span class="hl def">(</span> <span class="hl kwd">url</span> <span class="hl def">(</span> <span class="hl sng">&quot;https://politzerahles.github.io/blcg/assets/logistic_sample.RData&quot;</span> <span class="hl def">) )</span>
 
 <span class="hl com"># Show the overall accuracy (proportion of correct responses divided by total</span>
@@ -108,8 +108,8 @@ tags: Statistics Throwback-Thursday
 </pre></div>
 <div class="source"><pre class="knitr r"><span class="hl com"># Fit a glmer model</span>
 <span class="hl kwd">library</span><span class="hl def">(lme4)</span>
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl kwd">summary</span><span class="hl def">( mod</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">glmer</span><span class="hl def">( IsCorrect</span> <span class="hl opt">~</span> <span class="hl num">1</span> <span class="hl opt">+</span> <span class="hl def">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl def">Subject), newdata,</span> <span class="hl kwc">family</span><span class="hl def">=</span><span class="hl sng">&quot;binomial&quot;</span> <span class="hl def">) )</span><span class="hl opt">$</span><span class="hl def">coefficients</span>
+
+<span class="hl kwd">summary</span><span class="hl def">( mod</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">glmer</span><span class="hl def">( IsCorrect</span> <span class="hl opt">~</span> <span class="hl num">1</span> <span class="hl opt">+</span> <span class="hl def">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl def">Subject), newdata,</span> <span class="hl kwc">family</span><span class="hl def">=</span><span class="hl sng">&quot;binomial&quot;</span> <span class="hl def">) )</span><span class="hl opt">$</span><span class="hl def">coefficients</span>
 </pre></div>
 <div class="output"><pre class="knitr r">##                Estimate Std. Error   z value  Pr(&gt;|z|)
 ## (Intercept) -0.08814839 0.08085771 -1.090167 0.2756397
