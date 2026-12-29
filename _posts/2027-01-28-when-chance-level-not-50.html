@@ -2,12 +2,12 @@
 title: "When &quot;chance level&quot; is not 50%"
 date:   2026-12-28 00:00:00 -0600
 tags: Statistics Throwback-Thursday
-published: false
 ---
 
 
 
-<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left; border: 2px dotted; border-radius: 5px; padding: .5%"><small><em><strong>Throwback Thursday</strong>: This post is something I wrote in 2015 or 2016 but never got around to sharing. I have a few of these sitting around, and for the next few Thursdays I will be excavating them from an old hard drive and sharing them here for fun. Some will be wildly out-of date or be about analyses that I don't think are useful anymore, but it might still just be fun to see the thought process. (Although, for what it's worth, today's post is one that I think is still useful.)</em></small></div>
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left; border: 2px dotted; border-radius: 5px; padding: .5em"><small><em><strong>Throwback Thursday</strong>: This post is something I wrote in 2015 or 2016 but never got around to sharing. I have a few of these sitting around, and for the next few Thursdays I will be excavating them from an old hard drive and sharing them here for fun. Some will be wildly out-of date or be about analyses that I don't think are useful anymore, but it might still just be fun to see the thought process. (Although, for what it's worth, today's post is one that I think is still useful.)</em></small></div>
 
 
 		<p>Sometimes you want to see if performance on some task is better than chance, but "chance" is not 50%. For example, imagine you're
@@ -22,8 +22,8 @@ published: false
 			25% is a no-go; let's not even go there. (See <a href="http://www.ncbi.nlm.nih.gov/pmc/articles/PMC2613284/">Jaeger, 2008</a>, for justification.)
 			What we should do instead is use logistic regression&mdash;or, in this case, its mixed-effects equivalent (assuming each participant is responding
 			to multiple tokens), the binomial generalized linear mixed model. This can take data where the dependent variable has two levels (e.g. correct
-			and incorrect) and return the predicted likelihood (in log odds) of a given outcome. In this case, since we aren't interested in comparing different
-			conditions, we can just make a model with only an intercept, which will give the overall likelihood of a correct response (i.e., the overall accuracy).
+			and incorrect) and return the predicted probability (in log odds) of a given outcome. In this case, since we aren't interested in comparing different
+			conditions, we can just make a model with only an intercept, which will give the overall probability of a correct response (i.e., the overall accuracy).
 			Let's try it with some fake data:</p>
 
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># load sample data</span>
@@ -56,12 +56,12 @@ published: false
 			see from our handy inverse logit function (see <a href="{{site.url}}/logisticregression.html">here</a> again), log odds of zero mean
 			\(\frac{e^0}{1+e^0}=\frac{1}{1+1}=0.5\), or 50% accuracy. (The fact that the actual accuracy was about 48%, which is ever so slightly lower than 50%, explains why the intercept term is ever so slightly negative.)
 			As we described above, you might not actually want to be comparing against 50% accuracy, if chance
-			level is not truly 50%. What we want to know for this fake data (which we can pretend came from the fake Hindi experiment described above) is,
+			level is not truly 50%. What we want to know for these fake data (which we can pretend came from the fake Hindi experiment described above) is,
 			were people significantly more than 25% accurate?</p>
 
 		<p>Lucky for us, this is actually really easy. Note that the p-value we get for a logistic regression (or glmer) coefficient is based
 			on a Wald test, which is really just a z-score. The z-score for any given coefficient is the coefficient itself minus whatever it is being compared
-			against (usually zero), all divided by the standard error: \(\frac{-0.08815-0}{0.08086}=-1.09\). So all we need to do is, instead of subtracting
+			against. all divided by the standard error. Usually we are comparing the coefficient to zero (seeing if it's significantly different from zero), so the z-score is just the coefficient itself divided by standard error: \(\frac{-0.08815-0}{0.08086}=-1.09\). So all we need to do is, instead of subtracting
 			zero (50% accuracy), instead subtract whatever value corresponds to 25% accuracy. How do we know what the log odds of 25% accuracy are? Well, we
 			can figure it out conceptually by realizing that 25% accuracy means three wrong answers for every right answer, which translates into \(log(\frac{1}{3})\).
 			Or we can use the handy dandy logit function (see <a href="{{site.url}}/logisticregression.html">here</a> again), which tells us that the log odds of 25% is
@@ -80,14 +80,14 @@ class="hl std">,</span><span class="hl num">1</span><span class="hl std">]</span
 </pre></div>
 <div class="output"><pre class="knitr r">## 12.49683
 </pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># [Get two-tailed] p-value</span>
+<div class="source"><pre class="knitr r"><span class="hl com"># Get [two-tailed] p-value</span>
 <span class="hl num">2</span> <span class="hl opt">*</span> <span class="hl std">( </span><span class="hl num">1</span> <span class="hl opt">-</span> <span class="hl kwd">pnorm</span><span class="hl std">(</span><span class="hl kwd">abs</span><span class="hl std">(z)) )</span>
 </pre></div>
 <div class="output"><pre class="knitr r">## 0
 </pre></div>
 </div></div>
 
-		<p>Voil&#x00E0;! The participants might not have been more accurate than 50%, but they were significantly more accurate than <em>chance</em>. Have a non-alcoholic beverage and go publish that result!
+		<p>Voil&#x00E0;! The participants might not have been more accurate than 50%, but they were mega-significantly more accurate than <em>chance</em>. Have a non-alcoholic beverage and go publish that result!
 			(Just kidding; we all know that <a href="http://andrewgelman.com/2011/09/10/the-statistical-significance-filter/">statistical significance should not be the main determiner of whether something gets disseminated or file-drawered</a>.)</p>
 
 
