@@ -95,14 +95,14 @@ tags: Statistics Throwback-Thursday
 			conditions, we can just make a model with only an intercept, which will give the overall probability of a correct response (i.e., the overall accuracy).
 			Let's try it with some fake data:</p>
 
-<div class="chunk" id="auto-report"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: background-color: #f5f5f5;"><span class="hl com"># load sample data</span>
+<div class="chunk" id="auto-report"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># load sample data</span>
 <span class="hl kwd">load</span><span class="hl def">(</span> <span class="hl kwd">url</span> <span class="hl def">(</span> <span class="hl sng">&quot;https://politzerahles.github.io/blcg/assets/logistic_sample.RData&quot;</span> <span class="hl def">) )</span>
 
 <span class="hl com"># Show the overall accuracy (proportion of correct responses divided by total</span>
 <span class="hl com"># number of responses; FALSE is the baseline level for IsCorrect)</span>
 <span class="hl kwd">xtabs</span><span class="hl def">(</span> <span class="hl opt">~</span> <span class="hl def">IsCorrect, newdata )</span> <span class="hl opt">/</span> <span class="hl kwd">nrow</span><span class="hl def">(newdata)</span>
 </pre></div>
-<div class="output"><pre class="knitr r">## IsCorrect
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## IsCorrect
 ##     FALSE      TRUE 
 ## 0.5220228 0.4779772
 </pre></div>
