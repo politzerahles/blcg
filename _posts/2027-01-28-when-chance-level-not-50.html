@@ -135,7 +135,8 @@ tags: Statistics Throwback-Thursday
 			\(log( \frac{.25}{1-.25} )\) (notice that this is the same thing). Either way, we get -1.098612. <em>This</em>, not zero, is the value we want to compare our intercept coefficient against. From here
 			we can straigthforwardly get a z-score, and grab its p-value from the normal distribution:</p>
 
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># Get model coefficient</span>
+
+<div class="source"><pre class="knitr r"><span class="hl com"># Get model coefficient</span>
 <span class="hl std">b</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">summary</span><span class="hl std">(mod)</span><span class="hl opt">$</span><span class="hl std">coefficients[</span><span class="hl num">1</span><span 
 class="hl std">,</span><span class="hl num">1</span><span class="hl std">]</span>
 
@@ -152,7 +153,7 @@ class="hl std">,</span><span class="hl num">1</span><span class="hl std">]</span
 </pre></div>
 <div class="output"><pre class="knitr r">## 0
 </pre></div>
-</div></div>
+
 
 		<p>Voil&#x00E0;! The participants might not have been more accurate than 50%, but they were mega-significantly more accurate than <em>chance</em>. Have a non-alcoholic beverage and go publish that result!
 			(Just kidding; we all know that <a href="http://andrewgelman.com/2011/09/10/the-statistical-significance-filter/">statistical significance should not be the main determiner of whether something gets disseminated or file-drawered</a>.)</p>
