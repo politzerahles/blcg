@@ -1,0 +1,403 @@
+---
+title: "Are higher digits bigger?"
+date:   2026-12-30 00:00:00 -0600
+tags: Statistics Throwback-Thursday
+
+---
+
+
+<style type="text/css">
+.inline {
+  background-color: #f7f7f7;
+  border:solid 1px #B0B0B0;
+}
+.error {
+	font-weight: bold;
+	color: #FF0000;
+}
+.warning {
+	font-weight: bold;
+}
+.message {
+	font-style: italic;
+}
+.source, .output, .warning, .error, .message {
+	padding: 0 1em;
+  border:solid 1px #F7F7F7;
+}
+.source {
+  background-color: #f5f5f5;
+}
+.left {
+  text-align: left;
+}
+.right {
+  text-align: right;
+}
+.center {
+  text-align: center;
+}
+.hl.num {
+  color: #AF0F91;
+}
+.hl.sng {
+  color: #317ECC;
+}
+.hl.com {
+  color: #AD95AF;
+  font-style: italic;
+}
+.hl.opt {
+  color: #000000;
+}
+.hl.def {
+  color: #585858;
+}
+.hl.kwa {
+  color: #295F94;
+  font-weight: bold;
+}
+.hl.kwb {
+  color: #B05A65;
+}
+.hl.kwc {
+  color: #55aa55;
+}
+.hl.kwd {
+  color: #BC5A65;
+  font-weight: bold;
+}
+.knitr.r {
+	padding: 0 1em;
+  border:solid 1px #F7F7F7;
+}
+</style>
+
+
+
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left; border: 2px dotted; border-radius: 5px; padding: .5em"><small><em><strong>Throwback Thursday</strong>: This post is something I wrote in 2015 or 2016 but never got around to sharing. I have a few of these sitting around, and for the next few Thursdays I will be excavating them from an old hard drive and sharing them here for fun. Some will be wildly out-of date or be about analyses that I don't think are useful anymore, but it might still just be fun to see the thought process.</em></small></div>
+
+
+
+		<p><a href="http://www.stat.columbia.edu/~gelman/research/published/ramanujan.pdf">Gelman (2011)</a> points out an interesting pattern:
+			digits representing higher numbers also tend to be "larger" on the page, in that they take up more "ink", as shown his figure reproduced below:</p>
+		
+<figure style="margin: auto; width: 50%">
+	<img src="{{site.url}}{{site.baseurl}}/assets/digits-gelman.png" alt="A figure illustrating the correlation between digit size and numerosity in 'calculator'-font Arabic numerals, from Gelman (2011)">
+	<figcaption>Size of digits 1-9, from Gelman (2011)</figcaption>
+</figure>
+
+
+		<p>He only considers Arabic numerals, though. This is not necessarily a problem; it's possible that he only means to be pointing
+			out an interesting coincidence about Arabic numerals. But, based on the context in which he brings it up, I inferred (at the risk of putting words
+			in someone else's mouth) that he's meaning to imply some kind of cognitive or information-theoretic factors that actually cause this effect, and if that were the case, we might expect it to
+			generalize to other languages.<span class="footnote" title="The precise mechanism behind how this might work isn't spelled out. He attributes
+			this observation to Howard Wainer, and wherever Wainer observed this there might be more detail about what they think this correlation might mean; I
+			couldn't find whatever reference Gelman is referring to, though, so I can't be sure what they're actually claiming (if anything). If anyone can find
+			the original reference please pass it on!">*</span></p>
+
+		<p>This is actually not too hard to test. All we need is an objective way to quantify digit size. Gelman did this by counting the number
+			of segments in a calculator-style font. Since not all scripts have calculator-style fonts, I elected instead to directly count the number of black
+			pixels in a given character. <a href="{{site.url}}{{site.baseurl}}/assets/getpixels.m">Here is a MATLAB script</a> that, for a given language (which you can set on line 17), reads in the sample images of digits 1-9 from
+			<a href="http://www.fileformat.info">fileformat.info</a> and counts the black pixels for each digit.<span class="footnote" title="I did this in MATLAB rather than in R because
+			the png-reading function for R, coupled with my code for finding the black pixels, was returning different and somewhat less plausible results for
+			some of the numeral systems I tested&mdash;i.e., some digits that didn't look all that big or small to my eye were massive outliers in terms of pixel count.">**</span> I then picked a [small] sample of writing systems by going to
+			<a href="https://en.wikipedia.org/wiki/Template:Numeral_systems">https://en.wikipedia.org/wiki/Template:Numeral_systems</a> and grabbing most of the
+			Hindu-Arabic and East Asian systems listed there. I did not use any of the "alphabetic systems" (which strictly speaking are arguably not numerical
+			systems per se, but are systems of representing digits using alphabetic characters&mdash;many of these appear to have phonological motivations, i.e.,
+			the character used to represent "1" is the character representing the first phoneme of the spoken word for "1"), nor did I use the "Former" systems,
+			almost all of which are strongly iconographic (for instance, the Aegean numerals [column 1011 <a href="http://www.unicode.org/charts/PDF/U10100.pdf">here</a>]
+			are basically tally marks), although of course both of these kinds of systems may also be quite relevant depending on the hypothesis we are interested
+			in.</p>
+
+		<p>Armed with a little sample of numeral systems, and pixel counts for their digits, we can take a look at whether this correlation shows up
+			in systems other than Arabic numerals. My code is below; note that, because of the small number of digits (nine) in each language, I opted not to use
+			standard regression/correlation, but instead to use bootstrapping for each system. (Because it uses bootstrapping, it may take a few minutes to run,
+			depending on how fast your computer is; also note that, depending on your fonts installed, some characters might show up as boxes instead.)</a>
+
+
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com">#####################</span>
+<span class="hl com">### Language info ###</span>
+<span class="hl com">#####################</span>
+
+<span class="hl com"># Hex values for 1-16. These will be useful below, where some</span>
+<span class="hl com">#	systems' Unicode hex values are above 9</span>
+<span class="hl std">hex</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">c</span><span class="hl std">(</span> <span class="hl kwd">as.character</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">),</span> <span class="hl kwd">toupper</span><span class="hl std">(letters[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">6</span><span class="hl std">]) )</span>
+
+<span class="hl com"># Create a list of languages. Each list element is a sublist with</span>
+<span class="hl com">#	the following keys:</span>
+<span class="hl com">#		codes: The Unicode hex codes for the 9 digits</span>
+<span class="hl com">#		pixels: The pixel counts from MATLAB</span>
+<span class="hl std">languages</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">list</span><span class="hl std">(</span>
+        <span class="hl kwc">Arabic</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;003&quot;</span><span class="hl std">,</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span> <span class="hl std">),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">356</span><span class="hl std">,</span> <span class="hl num">545</span><span class="hl std">,</span> <span class="hl num">502</span><span class="hl std">,</span> <span class="hl num">570</span><span class="hl std">,</span> <span class="hl num">565</span><span class="hl std">,</span> <span class="hl num">619</span><span class="hl std">,</span> <span class="hl num">398</span><span class="hl std">,</span> <span class="hl num">645</span><span class="hl std">,</span> <span class="hl num">608</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">ArabicIndic</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;066&quot;</span><span class="hl std">,</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span> <span class="hl std">),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">171</span><span class="hl std">,</span> <span class="hl num">291</span><span class="hl std">,</span> <span class="hl num">359</span><span class="hl std">,</span> <span class="hl num">377</span><span class="hl std">,</span> <span class="hl num">428</span><span class="hl std">,</span> <span class="hl num">337</span><span class="hl std">,</span> <span class="hl num">313</span><span class="hl std">,</span> <span class="hl num">311</span><span class="hl std">,</span> <span class="hl num">387</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Bengali</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;09E&quot;</span><span class="hl std">, hex[</span><span class="hl num">6</span><span class="hl opt">+</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">)] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">324</span><span class="hl std">,</span> <span class="hl num">323</span><span class="hl std">,</span> <span class="hl num">450</span><span class="hl std">,</span> <span class="hl num">389</span><span class="hl std">,</span> <span class="hl num">386</span><span class="hl std">,</span> <span class="hl num">380</span><span class="hl std">,</span> <span class="hl num">342</span><span class="hl std">,</span> <span class="hl num">403</span><span class="hl std">,</span> <span class="hl num">352</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Burmese</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;104&quot;</span><span class="hl std">, hex[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">331</span><span class="hl std">,</span> <span class="hl num">320</span><span class="hl std">,</span> <span class="hl num">442</span><span class="hl std">,</span> <span class="hl num">459</span><span class="hl std">,</span> <span class="hl num">589</span><span class="hl std">,</span> <span class="hl num">630</span><span class="hl std">,</span> <span class="hl num">379</span><span class="hl std">,</span> <span class="hl num">436</span><span class="hl std">,</span> <span class="hl num">633</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Chinese</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;4E00&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;4E8C&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;4E09&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;56DB&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;4E94&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;516D&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;4E03&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;516B&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;4E5D&quot;</span><span class="hl std">),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">280</span><span class="hl std">,</span> <span class="hl num">540</span><span class="hl std">,</span> <span class="hl num">750</span><span class="hl std">,</span> <span class="hl num">1434</span><span class="hl std">,</span> <span class="hl num">1078</span><span class="hl std">,</span> <span class="hl num">728</span><span class="hl std">,</span> <span class="hl num">662</span><span class="hl std">,</span> <span class="hl num">606</span><span class="hl std">,</span> <span class="hl num">785</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">DevanagariGurmukhi</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;096&quot;</span><span class="hl std">, hex[</span><span class="hl num">6</span><span class="hl opt">+</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">)] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">279</span><span class="hl std">,</span> <span class="hl num">250</span><span class="hl std">,</span> <span class="hl num">340</span><span class="hl std">,</span> <span class="hl num">239</span><span class="hl std">,</span> <span class="hl num">269</span><span class="hl std">,</span> <span class="hl num">339</span><span class="hl std">,</span> <span class="hl num">306</span><span class="hl std">,</span> <span class="hl num">246</span><span class="hl std">,</span> <span class="hl num">267</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Dzhongkha</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;0F2&quot;</span><span class="hl std">, hex[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">] ),</span>
+                <span class="hl com">#strokes=c(2, 5, 5, 4, 5, 6, 3, 7, 6),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">239</span><span class="hl std">,</span> <span class="hl num">357</span><span class="hl std">,</span> <span class="hl num">346</span><span class="hl std">,</span> <span class="hl num">362</span><span class="hl std">,</span> <span class="hl num">366</span><span class="hl std">,</span> <span class="hl num">352</span><span class="hl std">,</span> <span class="hl num">377</span><span class="hl std">,</span> <span class="hl num">179</span><span class="hl std">,</span> <span class="hl num">336</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Khmer</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;17E&quot;</span><span class="hl std">, hex[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">] ),</span>
+                <span class="hl com">#strokes=c(2, 5, 5, 4, 5, 6, 3, 7, 6),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">221</span><span class="hl std">,</span> <span class="hl num">352</span><span class="hl std">,</span> <span class="hl num">318</span><span class="hl std">,</span> <span class="hl num">263</span><span class="hl std">,</span> <span class="hl num">322</span><span class="hl std">,</span> <span class="hl num">262</span><span class="hl std">,</span> <span class="hl num">311</span><span class="hl std">,</span> <span class="hl num">269</span><span class="hl std">,</span> <span class="hl num">247</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Mongolian</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;181&quot;</span><span class="hl std">, hex[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">363</span><span class="hl std">,</span> <span class="hl num">387</span><span class="hl std">,</span> <span class="hl num">460</span><span class="hl std">,</span> <span class="hl num">292</span><span class="hl std">,</span> <span class="hl num">394</span><span class="hl std">,</span> <span class="hl num">387</span><span class="hl std">,</span> <span class="hl num">426</span><span class="hl std">,</span> <span class="hl num">347</span><span class="hl std">,</span> <span class="hl num">334</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+        <span class="hl kwc">Suzhou</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;302&quot;</span><span class="hl std">, hex[</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">288</span><span class="hl std">,</span> <span class="hl num">492</span><span class="hl std">,</span> <span class="hl num">720</span><span class="hl std">,</span> <span class="hl num">484</span><span class="hl std">,</span> <span class="hl num">562</span><span class="hl std">,</span> <span class="hl num">355</span><span class="hl std">,</span> <span class="hl num">512</span><span class="hl std">,</span> <span class="hl num">700</span><span class="hl std">,</span> <span class="hl num">604</span><span class="hl std">)</span>
+        <span class="hl std">),</span>
+                <span class="hl kwc">Tamil</span><span class="hl std">=</span><span class="hl kwd">list</span><span class="hl std">(</span>
+                <span class="hl kwc">codes</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(</span> <span class="hl str">&quot;0BE&quot;</span><span class="hl std">, hex[</span><span class="hl num">6</span><span class="hl opt">+</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">)] ),</span>
+                <span class="hl kwc">pixels</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">464</span><span class="hl std">,</span> <span class="hl num">447</span><span class="hl std">,</span> <span class="hl num">448</span><span class="hl std">,</span> <span class="hl num">447</span><span class="hl std">,</span> <span class="hl num">875</span><span class="hl std">,</span> <span class="hl num">557</span><span class="hl std">,</span> <span class="hl num">413</span><span class="hl std">,</span> <span class="hl num">738</span><span class="hl std">,</span> <span class="hl num">532</span><span class="hl std">)</span>
+        <span class="hl std">)</span>
+<span class="hl std">)</span>
+
+<span class="hl com">#################</span>
+<span class="hl com">### Functions ###</span>
+<span class="hl com">#################</span>
+
+<span class="hl com"># A function that does a bootstrap regression, returning the estimates</span>
+<span class="hl com">#	and CIs for the intercept, slope, and correlation coefficient, as</span>
+<span class="hl com">#	well as the CI for the regression line</span>
+<span class="hl std">bootreg</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">pixels</span><span class="hl std">,</span> <span class="hl kwc">digit</span><span class="hl std">){</span>
+        <span class="hl kwd">library</span><span class="hl std">(boot)</span>
+        <span class="hl std">x</span><span class="hl kwb">&lt;-</span><span class="hl kwd">as.data.frame</span><span class="hl std">(</span><span class="hl kwd">cbind</span><span class="hl std">(digit,pixels))</span>
+
+        <span class="hl com"># Functions that the intercept (coefficient 1) and slope (coefficient</span>
+        <span class="hl com">#	2) for a bootstrap sample</span>
+        <span class="hl std">regcoef1</span><span class="hl kwb">&lt;-</span><span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">,</span><span class="hl kwc">i</span><span class="hl std">) md</span><span class="hl kwb">&lt;-</span><span class="hl kwd">lm</span><span class="hl std">(x</span><span class="hl opt">$</span><span class="hl std">pixels[i]</span><span class="hl opt">~</span><span class="hl std">x</span><span class="hl opt">$</span><span class="hl std">digit[i])</span><span class="hl opt">$</span><span class="hl std">coef[</span><span class="hl num">1</span><span class="hl std">]</span>
+        <span class="hl std">regcoef2</span><span class="hl kwb">&lt;-</span><span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">,</span><span class="hl kwc">i</span><span class="hl std">) md</span><span class="hl kwb">&lt;-</span><span class="hl kwd">lm</span><span class="hl std">(x</span><span class="hl opt">$</span><span class="hl std">pixels[i]</span><span class="hl opt">~</span><span class="hl std">x</span><span class="hl opt">$</span><span class="hl std">digit[i])</span><span class="hl opt">$</span><span class="hl std">coef[</span><span class="hl num">2</span><span class="hl std">]</span>
+
+        <span class="hl com"># A function that gets the regression predicted values for a bootstrap sample</span>
+        <span class="hl std">regpred</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">,</span><span class="hl kwc">i</span><span class="hl std">){</span>
+                <span class="hl std">md</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lm</span><span class="hl std">(x</span><span class="hl opt">$</span><span class="hl std">pixels[i]</span><span class="hl opt">~</span><span class="hl std">x</span><span class="hl opt">$</span><span class="hl std">digit[i])</span>
+                <span class="hl kwd">return</span><span class="hl std">(</span> <span class="hl kwd">coef</span><span class="hl std">(md)[</span><span class="hl num">1</span><span class="hl std">]</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">)</span><span class="hl opt">*</span><span class="hl kwd">coef</span><span class="hl std">(md)[</span><span class="hl num">2</span><span class="hl std">] )</span>
+        <span class="hl std">}</span>
+
+        <span class="hl com"># A function that gets the correlation coefficient for a bootstrap sample</span>
+        <span class="hl std">bootcor</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">){</span>
+                <span class="hl std">bootsamp</span> <span class="hl kwb">&lt;-</span> <span class="hl std">x[</span> <span class="hl kwd">sample</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl kwd">nrow</span><span class="hl std">(x),</span><span class="hl kwd">nrow</span><span class="hl std">(x),</span><span class="hl kwc">replace</span><span class="hl std">=T), ]</span>
+                <span class="hl std">bootstat</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">cor</span><span class="hl std">( bootsamp</span><span class="hl opt">$</span><span class="hl std">digit, bootsamp</span><span class="hl opt">$</span><span class="hl std">pixels )</span>
+                <span class="hl kwd">return</span><span class="hl std">(bootstat)</span>
+        <span class="hl std">}</span>
+
+        <span class="hl com"># Get bootstrap samples of the intercept, slope, model predictions, and r</span>
+        <span class="hl std">regcoefboot1</span><span class="hl kwb">&lt;-</span><span class="hl kwd">boot</span><span class="hl std">(x,regcoef1,</span><span class="hl kwc">R</span><span class="hl std">=</span><span class="hl num">2000</span><span class="hl std">)</span>
+        <span class="hl std">regcoefboot2</span><span class="hl kwb">&lt;-</span><span class="hl kwd">boot</span><span class="hl std">(x,regcoef2,</span><span class="hl kwc">R</span><span class="hl std">=</span><span class="hl num">2000</span><span class="hl std">)</span>
+        <span class="hl std">regpredboot</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">boot</span><span class="hl std">( x, regpred,</span> <span class="hl kwc">R</span><span class="hl std">=</span><span class="hl num">2000</span> <span class="hl std">)</span>
+        <span class="hl std">cors</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">unlist</span><span class="hl std">(</span> <span class="hl kwd">lapply</span><span class="hl std">(</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">2000</span><span class="hl std">,</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">i</span><span class="hl std">){</span> <span class="hl kwd">bootcor</span><span class="hl std">(x) } ) )</span>
+
+        <span class="hl com"># Percentile CI of the model predictions--this corresponds to the confidence</span>
+        <span class="hl com">#	interval around the regression line</span>
+        <span class="hl std">lineCI</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">apply</span><span class="hl std">( regpredboot</span><span class="hl opt">$</span><span class="hl std">t,</span> <span class="hl num">2</span><span class="hl std">,</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">){</span> <span class="hl kwd">sort</span><span class="hl std">(x)[</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">.025</span><span class="hl opt">*</span><span class="hl num">2000</span><span class="hl opt">+</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl num">.975</span><span class="hl opt">*</span><span class="hl num">2000</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">)] } )</span>
+
+        <span class="hl com"># Organize all those results into a list and return it</span>
+        <span class="hl std">coefficients</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">list</span><span class="hl std">(</span> <span class="hl kwc">intercept</span><span class="hl std">=</span><span class="hl kwd">mean</span><span class="hl std">(regcoefboot1</span><span class="hl opt">$</span><span class="hl std">t),</span> <span class="hl kwc">intercept.ci</span><span class="hl std">=</span><span class="hl kwd">sort</span><span class="hl std">(regcoefboot1</span><span class="hl opt">$</span><span class="hl std">t)[</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">51</span><span class="hl std">,</span><span class="hl num">1949</span><span class="hl std">)],</span> <span class="hl kwc">slope</span><span class="hl std">=</span><span class="hl kwd">mean</span><span class="hl std">(regcoefboot2</span><span class="hl opt">$</span><span class="hl std">t),</span> <span class="hl kwc">slope.ci</span><span class="hl std">=</span><span class="hl kwd">sort</span><span class="hl std">(regcoefboot2</span><span class="hl opt">$</span><span class="hl std">t)[</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">51</span><span class="hl std">,</span><span class="hl num">1949</span><span class="hl std">)],</span> <span class="hl kwc">pearson</span><span class="hl std">=</span><span class="hl kwd">mean</span><span class="hl std">(cors,</span> <span class="hl kwc">na.rm</span><span class="hl std">=T),</span> <span class="hl kwc">pearcon.ci</span><span class="hl std">=cors[</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">51</span><span class="hl std">,</span><span class="hl num">1949</span><span class="hl std">)],</span> <span class="hl kwc">lineCI</span><span class="hl std">=lineCI )</span>
+        <span class="hl kwd">return</span><span class="hl std">(coefficients)</span>
+<span class="hl std">}</span>
+
+<span class="hl com"># A function for drawing a regression line with a CI around it</span>
+<span class="hl std">ribbonplot</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">coefs</span><span class="hl std">){</span>
+
+        <span class="hl com"># x-values to plot</span>
+        <span class="hl std">x</span> <span class="hl kwb">&lt;-</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span>
+
+        <span class="hl com"># Regression line</span>
+        <span class="hl std">regline</span> <span class="hl kwb">&lt;-</span> <span class="hl std">coefs</span><span class="hl opt">$</span><span class="hl std">intercept</span> <span class="hl opt">+</span> <span class="hl std">x</span><span class="hl opt">*</span><span class="hl std">coefs</span><span class="hl opt">$</span><span class="hl std">slope</span>
+
+        <span class="hl com"># Confidence ribbon</span>
+        <span class="hl kwd">polygon</span><span class="hl std">(</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">,</span><span class="hl num">9</span><span class="hl opt">:</span><span class="hl num">1</span><span class="hl std">),</span> <span class="hl kwd">c</span><span class="hl std">(coefs</span><span class="hl opt">$</span><span class="hl std">lineCI[</span><span class="hl num">2</span><span class="hl std">,],</span> <span class="hl kwd">rev</span><span class="hl std">(coefs</span><span class="hl opt">$</span><span class="hl std">lineCI[</span><span class="hl num">1</span><span class="hl std">,])),</span> <span class="hl kwc">border</span><span class="hl std">=</span><span class="hl num">NA</span><span class="hl std">,</span> <span class="hl kwc">col</span><span class="hl std">=</span><span class="hl kwd">rgb</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">.2</span><span class="hl std">) )</span>
+
+        <span class="hl com"># Actually plot the regression line</span>
+        <span class="hl kwd">lines</span><span class="hl std">(</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">, regline,</span> <span class="hl kwc">col</span><span class="hl std">=</span><span class="hl kwd">rgb</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl std">),</span> <span class="hl kwc">lwd</span><span class="hl std">=</span><span class="hl num">2</span> <span class="hl std">)</span>
+<span class="hl std">}</span>
+
+<span class="hl com">###############################################</span>
+<span class="hl com">### Here's where we actually make the plots ###</span>
+<span class="hl com">###############################################</span>
+
+<span class="hl com"># Arrange 12 subplots</span>
+<span class="hl kwd">par</span><span class="hl std">(</span> <span class="hl kwc">mfrow</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">3</span><span class="hl std">,</span><span class="hl num">4</span><span class="hl std">) )</span>
+
+<span class="hl com"># Iterate through each language</span>
+<span class="hl kwa">for</span><span class="hl std">( language</span> <span class="hl kwa">in</span> <span class="hl kwd">names</span><span class="hl std">(languages) ){</span>
+
+        <span class="hl com"># The pixel counts for this language</span>
+        <span class="hl std">pixels</span> <span class="hl kwb">&lt;-</span> <span class="hl std">languages[[language]]</span><span class="hl opt">$</span><span class="hl std">pixels</span>
+
+        <span class="hl com"># Do the bootstrap statistics</span>
+        <span class="hl std">bootcoefs</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">bootreg</span><span class="hl std">( pixels,</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span> <span class="hl std">)</span>
+
+        <span class="hl com"># Plot a scatterplot of the digits</span>
+        <span class="hl kwd">plot</span><span class="hl std">(</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">, pixels,</span>
+                <span class="hl kwc">pch</span><span class="hl std">=</span><span class="hl opt">-</span><span class="hl kwd">as.hexmode</span><span class="hl std">(languages[[language]]</span><span class="hl opt">$</span><span class="hl std">codes),</span>
+                <span class="hl kwc">xlab</span><span class="hl std">=</span><span class="hl str">&quot;Digit&quot;</span><span class="hl std">,</span>
+                <span class="hl kwc">ylab</span><span class="hl std">=</span><span class="hl str">&quot;pixels&quot;</span><span class="hl std">,</span>
+                <span class="hl kwc">xaxt</span><span class="hl std">=</span><span class="hl str">&quot;n&quot;</span><span class="hl std">,</span>
+                <span class="hl kwc">ylim</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span> <span class="hl num">.9</span><span class="hl opt">*</span><span class="hl kwd">min</span><span class="hl std">(pixels),</span> <span class="hl num">1.1</span><span class="hl opt">*</span><span class="hl kwd">max</span><span class="hl std">(pixels) ),</span>
+                <span class="hl kwc">main</span><span class="hl std">=</span><span class="hl kwd">paste0</span><span class="hl std">(language,</span> <span class="hl str">&quot;, r=&quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(bootcoefs</span><span class="hl opt">$</span><span class="hl std">pearson,</span><span class="hl num">2</span><span class="hl std">)),</span>
+                <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl kwd">ifelse</span><span class="hl std">(</span> <span class="hl opt">!</span><span class="hl std">(language</span> <span class="hl opt">%in%</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;Chinese&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;Arabic&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;Suzhou&quot;</span><span class="hl std">)),</span> <span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl num">1</span> <span class="hl std">)</span>
+        <span class="hl std">)</span>
+        <span class="hl kwd">axis</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">)</span>
+
+        <span class="hl com"># Add the regression line and CI to the plot</span>
+        <span class="hl kwd">ribbonplot</span><span class="hl std">( bootcoefs )</span>
+<span class="hl std">}</span>
+</pre></div>
+</div>
+<figure style="margin: auto; width: 50%">
+	<img src="{{site.url}}{{site.baseurl}}/assets/digit1.png" alt="Graphs of relationship between digit numerosity and size in 11 writing systems.">
+	<figcaption>Relationship between digit value and size in eleven writing systems.</figcaption>
+</figure>
+
+		<p>Here we see that there is substantial variation across numeral systems; some show fairly strong positive correlations like
+			Arabic numerals do, and some show little to no relationship. Only Burmese shows a significant correlation (i.e., with the 95% confidence
+			interval of the regression line always being upward-sloping), although non-significance for most systems is perhaps not surprising given that each system only had
+			9 digits to test the correlation over. Variation across writing systems, while it illustrates that the relationship between numerosity
+			and size is not universal, is not intrinsically very interesting, as languages and writing systems vary for many reasons, some historical,
+			some perhaps cognitive or environmental, and many purely arbitrary and random (e.g.
+			<a href="https://global.oup.com/academic/product/the-language-hoax-9780199361588?cc=gb&lang=en&">McWhorter, 2014</a>). What is more interesting
+			is whether, underneath all the variation, there is still a general trend across numeral systems. We can test this by using a mixed-effects
+			model, treating numeral system as a random effect and digit numerosity as a fixed effect. Once again we'll use bootstrapping (this code takes
+			a few minutes).</p>
+
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Combine the data from all the languages into one data frame</span>
+<span class="hl std">all</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">data.frame</span><span class="hl std">(</span>
+        <span class="hl kwd">do.call</span><span class="hl std">( rbind,</span>
+                <span class="hl kwd">lapply</span><span class="hl std">(</span> <span class="hl kwd">names</span><span class="hl std">(languages),</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">){</span>
+                        <span class="hl kwd">cbind</span><span class="hl std">( languages[[x]]</span><span class="hl opt">$</span><span class="hl std">pixels,</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">9</span><span class="hl std">,</span> <span class="hl kwd">rep</span><span class="hl std">(x,</span><span class="hl num">9</span><span class="hl std">), languages[[x]]</span><span class="hl opt">$</span><span class="hl std">codes )</span>
+                <span class="hl std">} )</span>
+        <span class="hl std">)</span>
+<span class="hl std">)</span>
+
+<span class="hl com"># Clean up the column names of this data frame</span>
+<span class="hl kwd">colnames</span><span class="hl std">(all)</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">c</span><span class="hl std">(</span> <span class="hl str">&quot;pixels&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;digit&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;lang&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;code&quot;</span> <span class="hl std">)</span>
+<span class="hl std">all</span><span class="hl opt">$</span><span class="hl std">pixels</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">as.numeric</span><span class="hl std">(</span> <span class="hl kwd">as.character</span><span class="hl std">( all</span><span class="hl opt">$</span><span class="hl std">pixels ) )</span>
+<span class="hl std">all</span><span class="hl opt">$</span><span class="hl std">digit</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">as.numeric</span><span class="hl std">(</span> <span class="hl kwd">as.character</span><span class="hl std">( all</span><span class="hl opt">$</span><span class="hl std">digit ) )</span>
+<span class="hl std">all</span><span class="hl opt">$</span><span class="hl std">code</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">as.character</span><span class="hl std">(all</span><span class="hl opt">$</span><span class="hl std">code)</span>
+
+<span class="hl com"># Load lme4 for mixed effect models</span>
+<span class="hl kwd">library</span><span class="hl std">(lme4)</span>
+
+<span class="hl com"># Make a model</span>
+<span class="hl std">model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( pixels</span> <span class="hl opt">~</span> <span class="hl std">digit</span> <span class="hl opt">+</span> <span class="hl std">(digit</span><span class="hl opt">||</span><span class="hl std">lang), all )</span>
+
+<span class="hl com"># A funtion that pulls out the fixed-effect estimates</span>
+<span class="hl std">mySumm</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">.</span><span class="hl std">) { beta</span> <span class="hl kwb">=</span><span class="hl kwd">getME</span><span class="hl std">(.,</span> <span class="hl str">&quot;beta&quot;</span><span class="hl std">) }</span>
+
+<span class="hl com"># The number of bootstrap samples to use</span>
+<span class="hl std">nsim</span> <span class="hl kwb">&lt;-</span> <span class="hl num">10000</span>
+
+<span class="hl com"># Bootstrap estimates. Takes several minutes</span>
+<span class="hl kwd">system.time</span><span class="hl std">( boo01</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">bootMer</span><span class="hl std">(model, mySumm,</span> <span class="hl kwc">nsim</span> <span class="hl std">= nsim) )</span>
+
+<span class="hl com"># Pull out the various bootstrap estimates and CIs</span>
+<span class="hl std">bootcoefs</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">list</span><span class="hl std">(</span>
+        <span class="hl kwc">intercept</span><span class="hl std">=</span><span class="hl kwd">mean</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">1</span><span class="hl std">]),</span>
+        <span class="hl kwc">intercept.ci</span><span class="hl std">=</span><span class="hl kwd">sort</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">1</span><span class="hl std">])[</span><span class="hl kwd">c</span><span class="hl std">((</span><span class="hl num">.025</span><span class="hl opt">*</span><span class="hl std">nsim)</span><span class="hl opt">+</span><span class="hl num">1</span><span class="hl std">,(</span><span class="hl num">.975</span><span class="hl opt">*</span><span class="hl std">nsim)</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">)],</span>
+        <span class="hl kwc">slope</span><span class="hl std">=</span><span class="hl kwd">mean</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">2</span><span class="hl std">]),</span>
+        <span class="hl kwc">slope.ci</span><span class="hl std">=</span><span class="hl kwd">sort</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">2</span><span class="hl std">])[</span><span class="hl kwd">c</span><span class="hl std">((</span><span class="hl num">.025</span><span class="hl opt">*</span><span class="hl std">nsim)</span><span class="hl opt">+</span><span class="hl num">1</span><span class="hl std">,(</span><span class="hl num">.975</span><span class="hl opt">*</span><span class="hl std">nsim)</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">)],</span>
+        <span class="hl kwc">slope.pval</span><span class="hl std">=</span><span class="hl kwd">ifelse</span><span class="hl std">(</span> <span class="hl kwd">fixef</span><span class="hl std">(model)[</span><span class="hl str">&quot;digit&quot;</span><span class="hl std">]</span> <span class="hl opt">&gt;</span> <span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(</span><span class="hl kwd">which</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">2</span><span class="hl std">]</span><span class="hl opt">&lt;=</span><span class="hl num">0</span><span class="hl std">))</span> <span class="hl opt">/</span> <span class="hl std">nsim,</span> <span class="hl kwd">length</span><span class="hl std">(</span><span class="hl kwd">which</span><span class="hl std">(boo01</span><span class="hl opt">$</span><span class="hl std">t[,</span><span class="hl num">2</span><span class="hl std">]</span><span class="hl opt">&gt;=</span><span class="hl num">0</span><span class="hl std">))</span> <span class="hl opt">/</span> <span class="hl std">nsim )</span> <span class="hl opt">*</span> <span class="hl num">2</span>
+<span class="hl std">)</span>
+
+<span class="hl com">### Get the model predictions, and then CIs, with bootstrapping.</span>
+<span class="hl com">### This code is adapted from https://biologyforfun.wordpress.com/2015/06/17/confidence-intervals-for-prediction-in-glmms/</span>
+<span class="hl std">digit</span> <span class="hl kwb">&lt;-</span> <span class="hl num">0</span><span class="hl opt">:</span><span class="hl num">10</span>
+<span class="hl std">mm</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">model.matrix</span><span class="hl std">(</span><span class="hl opt">~</span><span class="hl std">digit,</span> <span class="hl kwd">data.frame</span><span class="hl std">(digit) )</span>
+<span class="hl std">bootpred</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">.</span><span class="hl std">){ mm</span> <span class="hl opt">%*%</span> <span class="hl kwd">fixef</span><span class="hl std">(.) }</span>
+<span class="hl std">preds</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">bootMer</span><span class="hl std">( model, bootpred,</span> <span class="hl kwc">nsim</span><span class="hl std">=nsim )</span>
+<span class="hl std">lineCI</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">apply</span><span class="hl std">( preds</span><span class="hl opt">$</span><span class="hl std">t,</span> <span class="hl num">2</span><span class="hl std">,</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">){</span> <span class="hl kwd">sort</span><span class="hl std">(x)[</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl num">.025</span><span class="hl opt">*</span><span class="hl std">nsim</span><span class="hl opt">+</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl num">.975</span><span class="hl opt">*</span><span class="hl std">nsim</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">)] } )</span>
+
+<span class="hl com"># Load my custom function for pirate plot with confidence interval (see http://users.ox.ac.uk/~cpgl0080/CIpirateplot.html)</span>
+<span class="hl kwd">source</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/Steve_functions.txt&quot;</span><span class="hl std">) )</span>
+
+<span class="hl com"># Make a pirate plot, treating languages like Subjects</span>
+<span class="hl std">all</span><span class="hl opt">$</span><span class="hl std">digit.factor</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">factor</span><span class="hl std">( all</span><span class="hl opt">$</span><span class="hl std">digit )</span>
+<span class="hl kwd">CIpirateplot</span><span class="hl std">( pixels</span><span class="hl opt">~</span><span class="hl std">digit.factor, all,</span> <span class="hl kwc">grouping.var</span><span class="hl std">=</span><span class="hl str">&quot;lang&quot;</span><span class="hl std">,</span> <span class="hl kwc">CI.type</span><span class="hl std">=</span><span class="hl str">&quot;within&quot;</span><span class="hl std">,</span> <span class="hl kwc">ci.o</span><span class="hl std">=</span><span class="hl num">.25</span><span class="hl std">,</span> <span class="hl kwc">bar.o</span><span class="hl std">=</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">point.o</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">bean.o</span><span class="hl std">=</span><span class="hl num">.25</span><span class="hl std">,</span> <span class="hl kwc">pal</span><span class="hl std">=</span><span class="hl str">&quot;black&quot;</span><span class="hl std">,</span> <span class="hl kwc">line.o</span><span class="hl std">=</span><span class="hl num">.5</span> <span class="hl std">)</span>
+
+<span class="hl com"># Draw a regression line and confidence ribbon over the pirate plot</span>
+<span class="hl std">regline</span> <span class="hl kwb">&lt;-</span> <span class="hl std">bootcoefs</span><span class="hl opt">$</span><span class="hl std">intercept</span> <span class="hl opt">+</span> <span class="hl std">digit</span><span class="hl opt">*</span><span class="hl std">bootcoefs</span><span class="hl opt">$</span><span class="hl std">slope</span>
+<span class="hl kwd">polygon</span><span class="hl std">(</span> <span class="hl kwd">c</span><span class="hl std">(digit,</span> <span class="hl kwd">rev</span><span class="hl std">(digit)),</span> <span class="hl kwd">c</span><span class="hl std">(lineCI[</span><span class="hl num">2</span><span class="hl std">,],</span> <span class="hl kwd">rev</span><span class="hl std">(lineCI[</span><span class="hl num">1</span><span class="hl std">,])),</span> <span class="hl kwc">border</span><span class="hl std">=</span><span class="hl num">NA</span><span class="hl std">,</span> <span class="hl kwc">col</span><span class="hl std">=</span><span class="hl kwd">rgb</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">.5</span><span class="hl std">) )</span>
+<span class="hl kwd">lines</span><span class="hl std">( digit, regline,</span> <span class="hl kwc">col</span><span class="hl std">=</span><span class="hl kwd">rgb</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">0</span><span class="hl std">,</span><span class="hl num">.25</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl std">),</span> <span class="hl kwc">lwd</span><span class="hl std">=</span><span class="hl num">3</span> <span class="hl std">)</span>
+
+<span class="hl com"># Write out the regression formula</span>
+<span class="hl kwd">text</span><span class="hl std">(</span> <span class="hl num">7</span><span class="hl std">,</span> <span class="hl num">1400</span><span class="hl std">,</span> <span class="hl kwd">bquote</span><span class="hl std">(</span> <span class="hl kwd">hat</span><span class="hl std">(</span><span class="hl kwd">italic</span><span class="hl std">(y))</span><span class="hl opt">==</span><span class="hl kwd">.</span><span class="hl std">(</span> <span class="hl kwd">round</span><span class="hl std">( bootcoefs</span><span class="hl opt">$</span><span class="hl std">intercept,</span> <span class="hl num">2</span> <span class="hl std">) )</span><span class="hl opt">~+~</span><span class="hl kwd">.</span><span class="hl std">(</span> <span class="hl kwd">round</span><span class="hl std">( bootcoefs</span><span class="hl opt">$</span><span class="hl std">slope,</span> <span class="hl num">2</span> <span class="hl std">) )</span><span class="hl opt">*</span><span class="hl kwd">italic</span><span class="hl std">(x)[digit] ),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">1.5</span> <span class="hl std">)</span>
+</pre></div>
+</div>
+
+
+<figure style="margin: auto; width: 50%">
+	<img src="{{site.url}}{{site.baseurl}}/assets/digit2.png" alt="Graphs of relationship between digit numerosity and size across writing systems.">
+	<figcaption>Relationship between digit value and size, combined across our sample of writing systems.</figcaption>
+</figure>
+
+
+
+		<p>Here we see that the slope for the effect of numerosity on digit size is significantly greater than 0. So the data may in fact
+			be consistent with the presence of a general effect across numeral systems, even though the effect is quite variable from system to system. Of course,
+			statistical significance does not equal practical significance and certainly does not equal effect "realness"; a more rigorous test of whether these data "support" a hypothesis about
+			the relationship between numerosity and size would depend on the specifics of what the hypothesis is, and thinking about how big of an
+			effect would be expected under that hypothesis (see, e.g., <a href="http://pps.sagepub.com/content/9/6/641.full.pdf+html">Gelman & Carlin, 2014</a>,
+			for examples of the importance of relating observed data to plausible effect sizes).</p>
+
+		<p>If there is a general tendency for this trend to appear across languages, what might be causing it? One possibility, which I infer
+			to be what Gelman was suggesting, is information-theoretic. Gelman drew a connection with <a href="https://en.wikipedia.org/wiki/Benford%27s_law">Benford's law</a>,
+			the observation that numbers where the first digit is low in cardinality tend to be disproportionately frequent; since these low-numerosity digits are more common,
+			perhaps many numeral systems evolved over time to represent these numerals with fewer or shorter strokes in order to minimize effort. Another
+			possibility is iconicity: the earliest writing systems were strongly iconic (think tally marks: one stroke to represent 1, two strokes to
+			represent 2, etc.), and this iconicity may have been passed down in modern writing systems (and even remains in some of the systems I tested:
+			note that the numerals 1-3 in Arabic-Indic, Chinese, and Suzhou are all clearly iconic). Finally, there might be a cognitive bias
+			towards representing smaller (lower-cardinality) quantities with smaller (fewer pixels or less ink) digits. (These latter two suggestions come
+			from <a href="https://roryturnbull.github.io/">Rory Turnbull</a>; if any of them sound crazy it's possible that I just paraphrased too poorly.) It's interesting to note that
+			in the plot above, the relationship between numerosity and size looks strongest around 1-5 (although I haven't yet tried <a href="http://datacolada.org/27">regression with
+			breakpoints</a> to confirm that the slope really changes around 5), which corresponds to the number of fingers on
+			a typical hand and also corresponds roughly to the <a href="https://en.wikipedia.org/wiki/Subitizing">subitizing range</a>; this is also
+			the range at which many writing systems are most iconic (think <a href="https://en.wikipedia.org/wiki/Maya_numerals">Maya numerals</a>, which
+			represent 1-4 with one to four dots, and then switch over to a line to represent 5; these, Roman numerals, and many others assign a special
+			status to 5). This observation is perhaps less consistent with the information-theoretic, Benford's law story, under which we might
+			expect the effect to be continuous across the whole range of digits.</p>
+
+		<p>(Rory also points out that another potentially informative test would be to look at the phonological weight or complexity of words for
+			numerals&mdash;perhaps operationalized as the number of phones&mdash;where an information-theoretic story might predict a positive correlation
+			like what we see for written numerals, whereas an iconicity story might not make such a prediction. There is even a fairly massive dataset
+			available <a href="http://zompist.com/numbers.htm">here</a>.)</p>
+
+		<p>A limitation of this analysis is that my measure of digit "size" relied on pixel count, which is of course quite dependent
+			on the font being used. I am fairly confident that fileformat.info was using the same font style for digits within a given numeral
+			system, so this isn't necessarily a concern for the within-system effects (and in this analysis I did not care about between-system
+			main effects), but there is still a question whether the results will still show this pattern when using images of digits written in
+			other fonts or styles.</a>
+
+		<p>It should be quite straightforward to adapt this code to look at other numeral systems or other fonts, so if anyone out there can
+			think of a more nuanced hypothesis to test than what I have tested here, then we definitely should give it a try!</p>
+
+
+
+			 
+
