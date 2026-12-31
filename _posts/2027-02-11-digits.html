@@ -92,17 +92,12 @@ tags: Statistics Throwback-Thursday
 		<p>He only considers Arabic numerals, though. This is not necessarily a problem; it's possible that he only means to be pointing
 			out an interesting coincidence about Arabic numerals. But, based on the context in which he brings it up, I inferred (at the risk of putting words
 			in someone else's mouth) that he's meaning to imply some kind of cognitive or information-theoretic factors that actually cause this effect, and if that were the case, we might expect it to
-			generalize to other languages.<span class="footnote" title="The precise mechanism behind how this might work isn't spelled out. He attributes
-			this observation to Howard Wainer, and wherever Wainer observed this there might be more detail about what they think this correlation might mean; I
-			couldn't find whatever reference Gelman is referring to, though, so I can't be sure what they're actually claiming (if anything). If anyone can find
-			the original reference please pass it on!">*</span></p>
+			generalize to other languages.<span class="footnote" title="The precise mechanism behind how this might work isn't spelled out. He attributes this observation to Howard Wainer, and wherever Wainer observed this there might be more detail about what they think this correlation might mean; I couldn't find whatever reference Gelman is referring to, though, so I can't be sure what they're actually claiming (if anything). If anyone can find the original reference please pass it on!">*</span></p>
 
 		<p>This is actually not too hard to test. All we need is an objective way to quantify digit size. Gelman did this by counting the number
 			of segments in a calculator-style font. Since not all scripts have calculator-style fonts, I elected instead to directly count the number of black
 			pixels in a given character. <a href="{{site.url}}{{site.baseurl}}/assets/getpixels.m">Here is a MATLAB script</a> that, for a given language (which you can set on line 17), reads in the sample images of digits 1-9 from
-			<a href="http://www.fileformat.info">fileformat.info</a> and counts the black pixels for each digit.<span class="footnote" title="I did this in MATLAB rather than in R because
-			the png-reading function for R, coupled with my code for finding the black pixels, was returning different and somewhat less plausible results for
-			some of the numeral systems I tested&mdash;i.e., some digits that didn't look all that big or small to my eye were massive outliers in terms of pixel count.">**</span> I then picked a [small] sample of writing systems by going to
+			<a href="http://www.fileformat.info">fileformat.info</a> and counts the black pixels for each digit.<span class="footnote" title="I did this in MATLAB rather than in R because the png-reading function for R, coupled with my code for finding the black pixels, was returning different and somewhat less plausible results for some of the numeral systems I tested: i.e., some digits that didn't look all that big or small to my eye were massive outliers in terms of pixel count.">**</span> I then picked a [small] sample of writing systems by going to
 			<a href="https://en.wikipedia.org/wiki/Template:Numeral_systems">https://en.wikipedia.org/wiki/Template:Numeral_systems</a> and grabbing most of the
 			Hindu-Arabic and East Asian systems listed there. I did not use any of the "alphabetic systems" (which strictly speaking are arguably not numerical
 			systems per se, but are systems of representing digits using alphabetic characters&mdash;many of these appear to have phonological motivations, i.e.,
