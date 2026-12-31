@@ -1,0 +1,530 @@
+---
+title: "Nesting terms in an interaction model"
+date:   2026-12-31 00:00:00 -0600
+tags: Statistics Throwback-Thursday
+
+---
+
+
+
+<div style="width: 70%; margin-left: auto; margin-right: auto; text-align: left; border: 2px dotted; border-radius: 5px; padding: .5em; font-style: italic;"><small><strong>Throwback Thursday</strong>: This post is something I wrote in 2015 or 2016 but never got around to sharing. I have a few of these sitting around, and for the next few Thursdays I will be excavating them from an old hard drive and sharing them here for fun. Some will be wildly out-of date or be about analyses that I don't think are useful anymore, but it might still just be fun to see the thought process. (Although, for what it's worth, today's post is one that I think is still useful.)</small></div>
+
+
+
+
+		<p>We're all familiar with how to make regression model formulae in R. We all know that if we want to test the interaction of Var1 and Var2, we use the formula <code>Var1&nbsp;*&nbsp;Var2</code>, which is a shorthand for <code>Var1&nbsp;+&nbsp;Var2&nbsp;+&nbsp;Var1:Var2</code>. In other words,
+			it's the effect of Variable 1, the effect of Variable 2, and the Variable1-by-Variable2 interaction. This is called <em>factor crossing</em>.
+			But did you know there's another way you can put in these interactions, and it's super useful?</p>
+
+		<p>Instead of using <code>*</code> to <em>cross</em> the factors, you can use <code>/</code> to <em>nest</em> them. This trick is
+			little-known (it's not even documented in the R help page for <code>?formula</code>!). But it is very useful in some contexts, which we'll
+			demonstrate below. It has two main consequences:</p>
+		<ul class="center">
+			<li>First of all, whereas <code>*</code> gives you both main effects and the interaction, <code>/</code> suppresses one of the main
+				effects. So <code>Var1&nbsp;/&nbsp;Var2</code> is equivalent to <code>Var1&nbsp;+&nbsp;Var1:Var2</code>. Notice that there's no main effect of Var2 anymore.</li>
+			<li>Secondly, when used with a regression function like <code>lm()</code> or <code>lmer()</code>, <code>/</code> changes the way interaction
+				coefficients are shown. Imagine that you have four conditions: Aa, Ab, Ba, and Bb; and imagine that your factors are all dummy-coded.
+				When you use <code>*</code>, you'll get one coefficient
+				showing how much Aa-Ab differs from zero, and another coefficient showing how much Ba-Bb differs from Aa-Ab. On the other hand, when
+				you use <code>/</code>, you still get that coefficient showing how much Aa-Ab differs from zero, and another coefficient showing how much Ba-Bb
+				differs from <em>zero</em>. In other words, factor crossing (<code>*</code>) will give you one simple-effect term and one interaction
+				term, whereas factor nesting (<code>/</code>) will give you both simple-effect terms.</li>
+		</ul>
+
+		<p>Why might this be useful, and why should you be careful about it? Let's go through an example.<span class="footnote" title="This example uses a subset of the data from Politzer-Ahles & Zhang (in press). Several conditions have been removed to end up with a long-format data frame consisting of repeated-measures data from 25 subjects in a 2x2 factorial design comparing reaction times in a paradigm including the factors Condition (Unrelated vs. Homogeneous word sets) and Tone (Rising Tone vs. Low Tone sets).">*</span></p>
+
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">rm</span><span class="hl std">(</span><span class="hl kwc">list</span><span class="hl std">=</span><span class="hl kwd">ls</span><span class="hl std">())</span>
+
+<span class="hl com"># Load the libraries we will need</span>
+<span class="hl kwd">library</span><span class="hl std">(lme4)</span>
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## Loading required package: Matrix
+</pre></div>
+<div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Read the data</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/data.RData&quot;</span><span class="hl std">) )</span>
+
+<span class="hl com"># Load my custom function for pirate plot with confidence interval (see http://users.ox.ac.uk/~cpgl0080/CIpirateplot.html)</span>
+<span class="hl kwd">source</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/Steve_functions.txt&quot;</span><span class="hl std">) )</span>
+
+<span class="hl com"># Plot the data</span>
+<span class="hl kwd">CIpirateplot</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Condition</span><span class="hl opt">+</span><span class="hl std">Tone, data,</span> <span class="hl kwc">grouping.var</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;Subject&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;Item&quot;</span><span class="hl std">),</span> <span class="hl kwc">errbartype</span><span class="hl std">=</span><span class="hl str">&quot;CIlmer&quot;</span><span class="hl std">,</span> <span class="hl kwc">make.legend</span><span class="hl std">=T,</span> <span class="hl kwc">ci.o</span><span class="hl std">=</span><span class="hl num">.2</span><span class="hl std">,</span> <span class="hl kwc">bar.o</span><span class="hl std">=</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">point.o</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">bean.o</span><span class="hl std">=</span><span class="hl num">.25</span><span class="hl std">,</span> <span class="hl kwc">line.o</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">legend.bg</span><span class="hl std">=</span><span class="hl str">&quot;white&quot;</span> <span class="hl std">)</span>
+</pre></div>
+<div class="warning"><pre class="knitr r">## Warning: closing unused connection 6 (http://users.ox.ac.uk/~cpgl0080/
+## Steve_functions.txt)
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## Loading required package: boot
+</pre></div>
+</div><div class="rimage default"><center><img src="stuff/tone1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></center></div></div>
+
+		<p>We see that there's a big simple effect of Condition (i.e., a big Unrelated-Homogeneous difference) for Rising Tone, and a small simple
+			effect of condition for Low Tone. How does this translate into model coefficients? First let's try the usual model, with dummy-coding and a
+			crossed interaction term. (Notice that, unlike what I've shown here, in real applications you should always be <a href="http://www.mit.edu/~rplevy/papers/barr-etal-2013-jml.pdf">using random slopes</a>.
+			Here I just stick with random intercepts for expository purposes, because I want the code to run fast and not have to fight with convergence
+			errors.)</p>
+	
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">summary</span><span class="hl std">( crossed_model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">*</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data ) )</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">##                                Estimate Std. Error   t value
+## (Intercept)                   859.49323   33.14934 25.927917
+## ToneRisingTone                 68.07547   35.01643  1.944101
+## ConditionHomog                -61.12232   26.39940 -2.315292
+## ToneRisingTone:ConditionHomog -50.30979   36.79587 -1.367267
+</pre></div>
+</div></div>
+
+		<p><a href="https://youtu.be/OQSNhk5ICTI?t=1m16s">What does this mean?</a> Well, as we went over <a href="{{ site.url }}/coding_schemes.html">here</a>,
+			you're not seeing main effects (because the factors are dummy coded). Rather, the coefficient for <code>ConditionHomog</code> is telling you that, <em>for Low Tone</em> (the
+			baseline level of Tone), Homogeneous trials were responded to 61&nbsp;ms faster than Unrelated trials, and the <em>t</em> statistic for this difference is
+			-2.31. The interaction coefficient (the next row down) is telling you that the Homogeneous-Unrelated difference is even 50&nbsp;ms faster for Rising Tone
+			than it was for Low Tone, although the <em>t</em> statistic for this difference of differences is only -1.37. All in all, these are entirely reasonable: they
+			nicely reflect what we could see in that plot. But what if you care about both simple effects? What if you want to know whether the Homogeneous-Unrelated
+			difference is significant for Low Tones (which we see in this model summary already), <em>and</em> if it's significant for Rising Tones (which we
+			do not directly see)? This is where a nested interaction comes in handy.</p>
+
+		<h2>The benefit of nested interactions: Seeing simple effects</h3>
+
+		<p>How's about we re-run that model using a nested interaction rather than a crossed interaction, and see what happens:</p>
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">summary</span><span class="hl std">( nested_model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">/</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data ) )</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">##                                 Estimate Std. Error   t value
+## (Intercept)                    859.49323   33.14934 25.927917
+## ToneRisingTone                  68.07547   35.01643  1.944101
+## ToneLowTone:ConditionHomog     -61.12232   26.39940 -2.315292
+## ToneRisingTone:ConditionHomog -111.43211   25.65605 -4.343307
+</pre></div>
+</div></div>
+
+		<p>Well well well, what have we here! The coefficient for <code>ToneLowTone:ConditionHomog</code> is, once again, showing us the simple effect of
+			Condition (Homogeneous minus Unrelated) for Low Tone: notice that it's the exact same value as what we saw in the previous model, which also
+			showed this simple effect. But now in the row below that, instead of seeing an interaction term, we see the term <code>ToneRisingTone:ConditionHomog</code>,
+			which is that coveted simple effect of Condition for <em>Rising Tone</em>.</p>
+
+		<h3>Is a factor nesting valid?</h3>
+		<p>How can we be sure that simple effect we estimated with a nested interaction model is correct? Well, for starters, we can
+			use the t-test formula and directly compare this simple effect to the other coefficient, i.e., test the difference of differences, which
+			is the same as testing the interaction; if the coefficient from this nested model is trustworthy, then comparing these coefficients should
+			give us the exact same <em>t</em> statistic as what we got for the interaction coefficient in the crossed model. And you're darn tootin' it does:</p>
+
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># A cool function that compares two coefficients. You just put in the model name, and the indices of</span>
+<span class="hl com">#	the coefficients to compare</span>
+<span class="hl std">comparecoef</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">model</span><span class="hl std">,</span> <span class="hl kwc">refcoef</span><span class="hl std">,</span> <span class="hl kwc">comparecoef</span> <span class="hl std">){</span>
+        <span class="hl std">varcov</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">vcov</span><span class="hl std">(model)</span>
+        <span class="hl std">pooled</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">sqrt</span><span class="hl std">( varcov[comparecoef,comparecoef]</span> <span class="hl opt">+</span> <span class="hl std">varcov[refcoef,refcoef]</span> <span class="hl opt">-</span> <span class="hl num">2</span><span class="hl opt">*</span><span class="hl std">varcov[comparecoef,refcoef] )</span>
+        <span class="hl std">t</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">as.numeric</span><span class="hl std">( (</span><span class="hl kwd">fixef</span><span class="hl std">(model)[comparecoef]</span> <span class="hl opt">-</span> <span class="hl kwd">fixef</span><span class="hl std">(model)[refcoef])</span> <span class="hl opt">/</span> <span class="hl std">pooled )</span>
+        <span class="hl kwd">return</span><span class="hl std">( t )</span>
+<span class="hl std">}</span>
+
+<span class="hl com"># Compare the coefficients</span>
+<span class="hl kwd">comparecoef</span><span class="hl std">( nested_model,</span> <span class="hl num">3</span><span class="hl std">,</span> <span class="hl num">4</span> <span class="hl std">)</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## [1] -1.367267
+</pre></div>
+</div></div>
+
+		<p>Another thing you can try is redo the crossed model with Rising Tone, rather than Low Tone, as the reference level. Then it will
+			show us the simple effect of Condition for Rising Tone (remember that our other crossed model did indeed show the simple effect of Condition
+			for Low Tone). Again, we see that it's the same as the simple effect we saw in the fixed model:</p>
+
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Make a copy of the data and set RisingTone as the reference level for Tone</span>
+<span class="hl std">data2</span> <span class="hl kwb">&lt;-</span> <span class="hl std">data</span>
+<span class="hl std">data2</span><span class="hl opt">$</span><span class="hl std">Tone</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">relevel</span><span class="hl std">( data2</span><span class="hl opt">$</span><span class="hl std">Tone,</span> <span class="hl kwc">ref</span><span class="hl std">=</span><span class="hl str">&quot;RisingTone&quot;</span> <span class="hl std">)</span>
+
+<span class="hl com"># Make a crossed lmer model again and check out the coefficients</span>
+<span class="hl kwd">summary</span><span class="hl std">( crossed_model2</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">*</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data2 ) )</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">##                              Estimate Std. Error   t value
+## (Intercept)                 927.56870   33.24076 27.904554
+## ToneLowTone                 -68.07547   35.01643 -1.944101
+## ConditionHomog             -111.43211   25.65605 -4.343307
+## ToneLowTone:ConditionHomog   50.30979   36.79587  1.367267
+</pre></div>
+</div></div>
+
+		<p>Finally, we can do model comparison and see that the nested and crossed models have the same fit (in terms of log-likelihood,
+			deviance, whatever), indicating that they really are the same model, just showing different comparisons within their coefficients:</p>
+
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">anova</span><span class="hl std">( nested_model, crossed_model )</span>
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## refitting model(s) with ML (instead of REML)
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Data: data
+## Models:
+## nested_model: RT ~ Tone/Condition + (1 | Subject) + (1 | Item) + (1 | List)
+## crossed_model: RT ~ Tone * Condition + (1 | Subject) + (1 | Item) + (1 | List)
+##               Df    AIC    BIC  logLik deviance Chisq Chi Df Pr(&gt;Chisq)
+## nested_model   8 5951.6 5984.3 -2967.8   5935.6                        
+## crossed_model  8 5951.6 5984.3 -2967.8   5935.6     0      0          1
+</pre></div>
+</div></div>
+
+		<p>So all that is to say, I think using a nested model in this way is kosher. But why's it useful?</p>
+
+		<h3>Is factor nesting useful?</h3>
+		<p>In this particular example,
+			looking at the simple effect of Rising Tone doesn't tell us much that we didn't already know from looking at the interaction term. But
+			these things can get much more complicated when a model is more complex. For example, in the very experiment these data came from
+			(<a href="{{ site.url }}/pubs/Politzer-AhlesZhang_2014_JCL.pdf">Politzer-Ahles & Zhang, in press</a>), we were actually testing a 4\(\times\)2\(\times\)2
+			design and had specific predictions about certain simple effects, so we used nested interactions (you can see the model coefficients
+			in the tables within that paper). Another example will show how helpful this can be.</p>
+
+		<p>Let's look at the self-paced reading data from <a href="http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0063943">Politzer-Ahles & Fiorentino (2013)</a>.
+			These data follow a 10\(\times\)2\(\times\)2 design. The critical sentences were 10 regions long, and we manipulated the Quantifier appearing at a certain
+			part of the sentence (it could be either <em>only some</em> or <em>some</em>) and the Boundedness of the sentence context (I won't go into detail,
+			but essentially, the sentence could either be responding to a question about whether "all" of something was there, or whether "any" of something was
+			there). This sounds like a lot, but we had a pretty specific and limited prediction: we expected that for <em>some</em> sentences, there would be
+			a Boundedness effect (<em>any</em>&gt;<em>all</em>) at Region 8, whereas for <em>only some</em> sentences there would not be this Boundedness effect
+			at Region 8; likewise, we expected there not to be Boundedness effects at most other regions. So essentially, while this is a kind of three-way
+			interaction, we are most interested in two particular simple effects: the simple effect of Boundedness at Region 8 for <em>some</em> sentences, and
+			simple effect of Boundedness at Region 8 for <em>only some</em> sentences. Here's what the model looks like with a nasty crossed interaction:</p>
+
+<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Clear the workspace</span>
+<span class="hl kwd">rm</span><span class="hl std">(</span><span class="hl kwc">list</span><span class="hl std">=</span><span class="hl kwd">ls</span><span class="hl std">())</span>
+
+<span class="hl com"># Load self-paced reading data</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/UCL_Rworkshop/File S2.RData&quot;</span><span class="hl std">) )</span>
+
+<span class="hl com"># Pull out just the critical (non-filler) conditions from the critical regions</span>
+<span class="hl std">crit</span> <span class="hl kwb">&lt;-</span> <span class="hl std">RTdata[ RTdata</span><span class="hl opt">$</span><span class="hl std">RegionNum</span><span class="hl opt">&gt;</span><span class="hl num">2</span> <span class="hl opt">&amp;</span> <span class="hl std">RTdata</span><span class="hl opt">$</span><span class="hl std">Quantifier</span><span class="hl opt">!=</span><span class="hl str">&quot;filler&quot;</span><span class="hl std">, ]</span>
+
+<span class="hl com"># Clean up factors (remove empty levels, shorten level names)</span>
+<span class="hl std">crit</span><span class="hl opt">$</span><span class="hl std">Quant</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">factor</span><span class="hl std">( crit</span><span class="hl opt">$</span><span class="hl std">Quantifier )</span>
+<span class="hl kwd">levels</span><span class="hl std">(crit</span><span class="hl opt">$</span><span class="hl std">Quant)</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;onlysome&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;some&quot;</span><span class="hl std">)</span>
+<span class="hl std">crit</span><span class="hl opt">$</span><span class="hl std">Bound</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">factor</span><span class="hl std">( crit</span><span class="hl opt">$</span><span class="hl std">Boundedness )</span>
+<span class="hl kwd">levels</span><span class="hl std">(crit</span><span class="hl opt">$</span><span class="hl std">Bound)</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;all&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;any&quot;</span><span class="hl std">)</span>
+<span class="hl std">crit</span><span class="hl opt">$</span><span class="hl std">Item</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">factor</span><span class="hl std">( crit</span><span class="hl opt">$</span><span class="hl std">Item )</span>
+<span class="hl std">crit</span><span class="hl opt">$</span><span class="hl std">Region</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">factor</span><span class="hl std">( crit</span><span class="hl opt">$</span><span class="hl std">RegionNum )</span>
+
+<span class="hl com"># Do the crossed model</span>
+<span class="hl kwd">summary</span><span class="hl std">(</span> <span class="hl kwd">lmer</span><span class="hl std">(</span> <span class="hl kwd">log</span><span class="hl std">(RT)</span> <span class="hl opt">~</span> <span class="hl std">Region</span><span class="hl opt">*</span><span class="hl std">Quant</span><span class="hl opt">*</span><span class="hl std">Bound</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item), crit ) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Linear mixed model fit by REML ['lmerMod']
+## Formula: log(RT) ~ Region * Quant * Bound + (1 | Subject) + (1 | Item)
+##    Data: crit
+## 
+## REML criterion at convergence: 7612.4
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -5.6066 -0.6181 -0.1024  0.4722 13.3972 
+## 
+## Random effects:
+##  Groups   Name        Variance Std.Dev.
+##  Item     (Intercept) 0.001829 0.04276 
+##  Subject  (Intercept) 0.029264 0.17107 
+##  Residual             0.105039 0.32410 
+## Number of obs: 12320, groups:  Item, 48; Subject, 28
+## 
+## Fixed effects:
+##                               Estimate Std. Error t value
+## (Intercept)                  6.2937974  0.0373612  168.46
+## Region4                     -0.3309111  0.0250047  -13.23
+## Region5                     -0.4089905  0.0250047  -16.36
+## Region6                     -0.4992256  0.0250047  -19.97
+## Region7                     -0.5652513  0.0250047  -22.61
+## Region8                     -0.5822271  0.0250047  -23.28
+## Region9                     -0.6010977  0.0250047  -24.04
+## Region10                    -0.4764281  0.0250047  -19.05
+## Region11                    -0.2867366  0.0250047  -11.47
+## Region12                     0.0121693  0.0471896    0.26
+## Quantsome                   -0.0185443  0.0250047   -0.74
+## Boundany                    -0.0070758  0.0250047   -0.28
+## Region4:Quantsome           -0.1089560  0.0353619   -3.08
+## Region5:Quantsome           -0.0941612  0.0353619   -2.66
+## Region6:Quantsome            0.0061239  0.0353619    0.17
+## Region7:Quantsome           -0.0236284  0.0353619   -0.67
+## Region8:Quantsome           -0.0391738  0.0353619   -1.11
+## Region9:Quantsome            0.0007828  0.0353619    0.02
+## Region10:Quantsome          -0.0002883  0.0353619   -0.01
+## Region11:Quantsome           0.0534974  0.0353619    1.51
+## Region12:Quantsome          -0.1839578  0.0662362   -2.78
+## Region4:Boundany            -0.0046397  0.0353619   -0.13
+## Region5:Boundany            -0.0198805  0.0353619   -0.56
+## Region6:Boundany             0.0344590  0.0353619    0.97
+## Region7:Boundany            -0.0233765  0.0353619   -0.66
+## Region8:Boundany            -0.0312178  0.0353619   -0.88
+## Region9:Boundany             0.0122040  0.0353619    0.35
+## Region10:Boundany            0.0016170  0.0353619    0.05
+## Region11:Boundany            0.0438373  0.0353619    1.24
+## Region12:Boundany           -0.1599300  0.0662121   -2.42
+## Quantsome:Boundany           0.0431226  0.0353619    1.22
+## Region4:Quantsome:Boundany  -0.0076233  0.0500093   -0.15
+## Region5:Quantsome:Boundany   0.0138621  0.0500093    0.28
+## Region6:Quantsome:Boundany  -0.0581377  0.0500093   -1.16
+## Region7:Quantsome:Boundany  -0.0014766  0.0500093   -0.03
+## Region8:Quantsome:Boundany   0.0562667  0.0500093    1.13
+## Region9:Quantsome:Boundany  -0.0162222  0.0500093   -0.32
+## Region10:Quantsome:Boundany -0.0254729  0.0500093   -0.51
+## Region11:Quantsome:Boundany -0.0999498  0.0500093   -2.00
+## Region12:Quantsome:Boundany  0.2243597  0.0936721    2.40
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## 
+## Correlation matrix not shown by default, as p = 40 &gt; 12.
+## Use print(x, correlation=TRUE)  or
+## 	 vcov(x)	 if you need it
+</pre></div>
+</div></div>
+
+		<p>Now where is the effect that I care about in all this? Well, the baseline region is Region 3 (the first "critical" region in the sentence),
+			so we have to keep in mind that every coefficient we see for Region 8 is relative to the effects at Region 3; that's dummy coding for ya. And the baseline
+			Quantifier is <em>only some</em>, so the coefficient for <em>some</em> is relative to that. Now, there is a coefficient <code>Region8:Quantsome:Boundany</code>,
+			and its interpretation is... oh I dunno, I don't want to do all that math, just shoot me now. Let's look at it with the nested coefficients instead:</p>
+
+<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">summary</span><span class="hl std">(</span> <span class="hl kwd">lmer</span><span class="hl std">(</span> <span class="hl kwd">log</span><span class="hl std">(RT)</span> <span class="hl opt">~</span> <span class="hl std">Region</span><span class="hl opt">/</span><span class="hl std">(Quant</span><span class="hl opt">/</span><span class="hl std">Bound)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item), crit ) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Linear mixed model fit by REML ['lmerMod']
+## Formula: log(RT) ~ Region/(Quant/Bound) + (1 | Subject) + (1 | Item)
+##    Data: crit
+## 
+## REML criterion at convergence: 7612.4
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -5.6066 -0.6181 -0.1024  0.4722 13.3972 
+## 
+## Random effects:
+##  Groups   Name        Variance Std.Dev.
+##  Item     (Intercept) 0.001829 0.04276 
+##  Subject  (Intercept) 0.029264 0.17107 
+##  Residual             0.105039 0.32410 
+## Number of obs: 12320, groups:  Item, 48; Subject, 28
+## 
+## Fixed effects:
+##                                  Estimate Std. Error t value
+## (Intercept)                      6.293797   0.037361  168.46
+## Region4                         -0.330911   0.025005  -13.23
+## Region5                         -0.408991   0.025005  -16.36
+## Region6                         -0.499226   0.025005  -19.97
+## Region7                         -0.565251   0.025005  -22.61
+## Region8                         -0.582227   0.025005  -23.28
+## Region9                         -0.601098   0.025005  -24.04
+## Region10                        -0.476428   0.025005  -19.05
+## Region11                        -0.286737   0.025005  -11.47
+## Region12                         0.012169   0.047190    0.26
+## Region3:Quantsome               -0.018544   0.025005   -0.74
+## Region4:Quantsome               -0.127500   0.025005   -5.10
+## Region5:Quantsome               -0.112706   0.025005   -4.51
+## Region6:Quantsome               -0.012420   0.025005   -0.50
+## Region7:Quantsome               -0.042173   0.025005   -1.69
+## Region8:Quantsome               -0.057718   0.025005   -2.31
+## Region9:Quantsome               -0.017761   0.025005   -0.71
+## Region10:Quantsome              -0.018833   0.025005   -0.75
+## Region11:Quantsome               0.034953   0.025005    1.40
+## Region12:Quantsome              -0.202502   0.061335   -3.30
+## Region3:Quantonlysome:Boundany  -0.007076   0.025005   -0.28
+## Region4:Quantonlysome:Boundany  -0.011715   0.025005   -0.47
+## Region5:Quantonlysome:Boundany  -0.026956   0.025005   -1.08
+## Region6:Quantonlysome:Boundany   0.027383   0.025005    1.10
+## Region7:Quantonlysome:Boundany  -0.030452   0.025005   -1.22
+## Region8:Quantonlysome:Boundany  -0.038294   0.025005   -1.53
+## Region9:Quantonlysome:Boundany   0.005128   0.025005    0.21
+## Region10:Quantonlysome:Boundany -0.005459   0.025005   -0.22
+## Region11:Quantonlysome:Boundany  0.036761   0.025005    1.47
+## Region12:Quantonlysome:Boundany -0.167006   0.061309   -2.72
+## Region3:Quantsome:Boundany       0.036047   0.025005    1.44
+## Region4:Quantsome:Boundany       0.023784   0.025005    0.95
+## Region5:Quantsome:Boundany       0.030028   0.025005    1.20
+## Region6:Quantsome:Boundany       0.012368   0.025005    0.49
+## Region7:Quantsome:Boundany       0.011194   0.025005    0.45
+## Region8:Quantsome:Boundany       0.061096   0.025005    2.44
+## Region9:Quantsome:Boundany       0.032029   0.025005    1.28
+## Region10:Quantsome:Boundany      0.012191   0.025005    0.49
+## Region11:Quantsome:Boundany     -0.020066   0.025005   -0.80
+## Region12:Quantsome:Boundany      0.100477   0.061309    1.64
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## 
+## Correlation matrix not shown by default, as p = 40 &gt; 12.
+## Use print(x, correlation=TRUE)  or
+## 	 vcov(x)	 if you need it
+</pre></div>
+</div></div>
+
+		<p>Now we have very clearly interpretable coefficients. <code>Region8:Quantsome:Boundany</code> is the simple effect
+			of Boundedness for <em>some</em> at Region 8, and as expected, it is significant and positive. Now we also have <code>Region8:Quantonlysome:Boundany</code>, the
+			simple effect of Boundedness for <em>only some</em> at Region 8, which is non-significant, as expected. Not only are these coefficients in line with
+			our predictions (that alone would be a pretty underhanded way of judging which coefficients to like more!), but they also accurately reflect the patterns
+			we see in a plot of the data, which you can find at the paper, or can make yourself as a super fun exercise. The reason these coefficients are much
+			more interpretable is because they're showing things within Region 8 itself, rather than showing them compared to Region 3, which is arbitrary and meaningless.</p>
+
+		</\p>You can even mix factor nesting and factor crossing. Say I really like this whole nesting thing to look just at Region 8, but I also want to test the
+			difference-of-differences between the <em>only some</em> Boundedness effect and the <em>some</em> Boundedness effect, rather than testing each simple
+			effect. That can be done, no sweat:</p>
+<div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">summary</span><span class="hl std">(</span> <span class="hl kwd">lmer</span><span class="hl std">(</span> <span class="hl kwd">log</span><span class="hl std">(RT)</span> <span class="hl opt">~</span> <span class="hl std">Region</span><span class="hl opt">/</span><span class="hl std">(Quant</span><span class="hl opt">*</span><span class="hl std">Bound)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item), crit ) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Linear mixed model fit by REML ['lmerMod']
+## Formula: log(RT) ~ Region/(Quant * Bound) + (1 | Subject) + (1 | Item)
+##    Data: crit
+## 
+## REML criterion at convergence: 7612.4
+## 
+## Scaled residuals: 
+##     Min      1Q  Median      3Q     Max 
+## -5.6066 -0.6181 -0.1024  0.4722 13.3972 
+## 
+## Random effects:
+##  Groups   Name        Variance Std.Dev.
+##  Item     (Intercept) 0.001829 0.04276 
+##  Subject  (Intercept) 0.029264 0.17107 
+##  Residual             0.105039 0.32410 
+## Number of obs: 12320, groups:  Item, 48; Subject, 28
+## 
+## Fixed effects:
+##                              Estimate Std. Error t value
+## (Intercept)                  6.293797   0.037361  168.46
+## Region4                     -0.330911   0.025005  -13.23
+## Region5                     -0.408991   0.025005  -16.36
+## Region6                     -0.499226   0.025005  -19.97
+## Region7                     -0.565251   0.025005  -22.61
+## Region8                     -0.582227   0.025005  -23.28
+## Region9                     -0.601098   0.025005  -24.04
+## Region10                    -0.476428   0.025005  -19.05
+## Region11                    -0.286737   0.025005  -11.47
+## Region12                     0.012169   0.047190    0.26
+## Region3:Quantsome           -0.018544   0.025005   -0.74
+## Region4:Quantsome           -0.127500   0.025005   -5.10
+## Region5:Quantsome           -0.112706   0.025005   -4.51
+## Region6:Quantsome           -0.012420   0.025005   -0.50
+## Region7:Quantsome           -0.042173   0.025005   -1.69
+## Region8:Quantsome           -0.057718   0.025005   -2.31
+## Region9:Quantsome           -0.017761   0.025005   -0.71
+## Region10:Quantsome          -0.018833   0.025005   -0.75
+## Region11:Quantsome           0.034953   0.025005    1.40
+## Region12:Quantsome          -0.202502   0.061335   -3.30
+## Region3:Boundany            -0.007076   0.025005   -0.28
+## Region4:Boundany            -0.011715   0.025005   -0.47
+## Region5:Boundany            -0.026956   0.025005   -1.08
+## Region6:Boundany             0.027383   0.025005    1.10
+## Region7:Boundany            -0.030452   0.025005   -1.22
+## Region8:Boundany            -0.038294   0.025005   -1.53
+## Region9:Boundany             0.005128   0.025005    0.21
+## Region10:Boundany           -0.005459   0.025005   -0.22
+## Region11:Boundany            0.036761   0.025005    1.47
+## Region12:Boundany           -0.167006   0.061309   -2.72
+## Region3:Quantsome:Boundany   0.043123   0.035362    1.22
+## Region4:Quantsome:Boundany   0.035499   0.035362    1.00
+## Region5:Quantsome:Boundany   0.056985   0.035362    1.61
+## Region6:Quantsome:Boundany  -0.015015   0.035362   -0.42
+## Region7:Quantsome:Boundany   0.041646   0.035362    1.18
+## Region8:Quantsome:Boundany   0.099389   0.035362    2.81
+## Region9:Quantsome:Boundany   0.026900   0.035362    0.76
+## Region10:Quantsome:Boundany  0.017650   0.035362    0.50
+## Region11:Quantsome:Boundany -0.056827   0.035362   -1.61
+## Region12:Quantsome:Boundany  0.267482   0.086741    3.08
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## 
+## Correlation matrix not shown by default, as p = 40 &gt; 12.
+## Use print(x, correlation=TRUE)  or
+## 	 vcov(x)	 if you need it
+</pre></div>
+</div></div>
+
+		<p>So there you have it. Factor nesting, it's great, write home to your mom about it.</p>
+
+		<h2>The drawbacks of factor nesting</h2>
+		<p>It's not all lollipops and rainbow bunnies, though. There are some things you need to keep in mind when you want to use factor nesting.</p>
+
+		</p>First of all, looking at simple effects presupposes that there was an interaction. When you cross factors, you have a test of that interaction:
+		you have the interaction coefficient which shows the difference-of-differences (or, for an Nth-order interaction, that many "differences of"; if you're brave/foolhardy
+			enough to test a four-way interaction with crossed factors, you will be the proud owner of a difference-of-differences-of-differences-of-differences test, and
+			also probably sorely in need of a drink). But when you
+			nest factors you don't have that. So you need to do something to test the interaction before you go on to look at your nested terms; otherwise, you would
+			be committing the same sin as if you did ANOVA post-hoc tests without running an omnibus ANOVA first. Just finding that one simple effect was significant
+			and the other not is not enough to prove that you had a significant
+			interaction: <a href="http://www.stat.columbia.edu/~gelman/research/published/signif4.pdf">the difference between a significant effect and a non-significant
+			effect might not be significant in of itself</a>. So what can you do? You can run the model with crossed factors to directly test the interaction, and then
+			show it again with nested factors to zero in on the simple effects you care about. Or you can use model comparison (i.e. log-likelihood tests) to show that
+			the interaction is significant, and then go on to running the model with nested factors to show the simple effects once you've earned that privilege through
+			showing a significant interaction. This latter strategy is exactly what I did for the studies we talked about here. In practice, a combination of both
+			may be necessary. When you have factors with more than 2 levels, you always need log-likelihood tests, because there's no one coefficient that shows you
+			the interaction; nevertheless, an omnibus interaction with the log-likelihood test can be coming from anywhere, so you still might need a crossed interaction
+			coefficient to show that your two simple effects are actually different from one another. In fact, when I look back on that self-paced reading example
+			we just discussed, if I had more statistically astute reviewers they might have demanded that I show a crossed interaction to prove that not only was
+			the <em>some</em> simple effect significant and the <em>only some</em> effect not, but they also were different from one another, <em>and</em> that this difference-of-differences
+			is significantly bigger than the corresponding difference-of-differences at the preceding region.</p>
+
+		<p>Another serious problem comes from the fact that the nested model is, technically, kicking out some of the main effects. Therefore, if you're
+			not careful, it will screw up some model comparisons you might try. To see this in action, let's go back to our first data example, and let's use
+			<code>anova()</code> with the package <code>{lmerTest}</code> to get ANOVA-style summaries of the main effects and interactions. I don't use lmerTest,
+			but I know many of you crazy kids do.</p>
+
+<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">rm</span><span class="hl std">(</span><span class="hl kwc">list</span><span class="hl std">=</span><span class="hl kwd">ls</span><span class="hl std">())</span>
+
+<span class="hl com"># Load the libraries we will need</span>
+<span class="hl kwd">library</span><span class="hl std">(lmerTest)</span>
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## 
+## Attaching package: 'lmerTest'
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## The following object is masked from 'package:lme4':
+## 
+##     lmer
+</pre></div>
+<div class="message"><pre class="knitr r" style="background-color: #ffffff;">## The following object is masked from 'package:stats':
+## 
+##     step
+</pre></div>
+<div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Read the data</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/data.RData&quot;</span><span class="hl std">) )</span>
+
+<span class="hl com"># Nested and crossed models</span>
+<span class="hl kwd">anova</span><span class="hl std">( crossed_model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">*</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data ) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Analysis of Variance Table of type III  with  Satterthwaite 
+## approximation for degrees of freedom
+##                Sum Sq Mean Sq NumDF  DenDF F.value    Pr(&gt;F)    
+## Tone            73826   73826     1  20.05  2.0896    0.1638    
+## Condition      775545  775545     1 412.77 21.9517 3.802e-06 ***
+## Tone:Condition  66046   66046     1 413.53  1.8694    0.1723    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+</pre></div>
+<div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">anova</span><span class="hl std">( nested_model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">/</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data ) )</span>
+</pre></div>
+<div class="output"><pre class="knitr r" style="background-color: #ffffff;">## Analysis of Variance Table of type III  with  Satterthwaite 
+## approximation for degrees of freedom
+##                Sum Sq Mean Sq NumDF  DenDF F.value    Pr(&gt;F)    
+## Tone            73826   73826     1  20.05  2.0896    0.1638    
+## Tone:Condition 855213  427606     2 411.02 12.1034 7.808e-06 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+</pre></div>
+</div></div>
+
+		<p>See anything wrong with this picture? In the crossed model, the interaction looks non-significant, but in the nested model it looks
+			significant! What gives? Well, you need to remember how model comparison works: a model with something is being compared to a model without it.
+			With the crossed model, you're being shown what happens when you compare a model with the interaction and both main effects to a model with just
+			the main effects; it's not significant because the interaction doesn't improve the model enough. With the nested model, on the other hand, one
+			of the main effects is missing, but the interaction still has to handle that factor. So what you're actually seeing is what happens with you compare
+			the model with the interaction against a model with <em>only</em> Tone, and not Condition. You can tell this is going on because the interaction has
+			2 degrees of freedom here, whereas it should only have one degrere of freedom, like it does in the crossed model. So essentially, explainable variance that's really
+			due to the main effect of Condition, is instead getting erroneously credited to the interaction. Thus you get what looks like a huge interaction effect,
+			which is completely spurious. How can you avoid this? Well, one option is to just not use factor nesting when you do log-likelihood tests with <code>anova()</code>.
+			Alternatively, my personal recommendation is not to use lmerTest at all; I do all my log-likelihood tests by hand (i.e., I manually create both models that I want
+			to compare), so I always know what's going on, instead of trusting it to lmerTest and potentially missing important stuff like this.</p>
+
+		<p>A final drawback about factor nesting is that it's little-known. I've had at least two experienced R-using statisticians (who have
+			published papers <em>about</em> mixed-effects models) looking at my code be
+			like, "Whoa, what's that <code>/</code>?" and then, after I explained it to them, they would be like "Wow, cool, I didn't know you could do that!"
+			In one case the person expressed that they were not sure if it was ok. While I've never been challenged on this during peer review, a colleague of
+			mine has. So, while I have presented some arguments above for why I'm pretty sure this method is ok, I can't guarantee that you won't experience pushback.
+			Of course, if anyone reading this knows something more about factor nesting&mdash;either something I haven't thought of that proves it's actually
+			terrible, or some knock-down argument I haven't thought of that proves it's completely ok&mdash;I would love to hear it!</p>
+
+		<p>Anyway, long story short, I find this a very useful tool, as long as I keep in mind the [sometimes serious] caveats discussed above.
+			I hope you do too. So go nest away!</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			 
+
