@@ -19,7 +19,7 @@ tags: Statistics Throwback-Thursday
 		<p>Instead of using <code>*</code> to <em>cross</em> the factors, you can use <code>/</code> to <em>nest</em> them. This trick is
 			little-known (it's not even documented in the R help page for <code>?formula</code>!). But it is very useful in some contexts, which we'll
 			demonstrate below. It has two main consequences:</p>
-		<ul class="center">
+		<ul>
 			<li>First of all, whereas <code>*</code> gives you both main effects and the interaction, <code>/</code> suppresses one of the main
 				effects. So <code>Var1&nbsp;/&nbsp;Var2</code> is equivalent to <code>Var1&nbsp;+&nbsp;Var1:Var2</code>. Notice that there's no main effect of Var2 anymore.</li>
 			<li>Secondly, when used with a regression function like <code>lm()</code> or <code>lmer()</code>, <code>/</code> changes the way interaction
@@ -41,19 +41,25 @@ tags: Statistics Throwback-Thursday
 <div class="message"><pre class="knitr r" style="background-color: #ffffff;">## Loading required package: Matrix
 </pre></div>
 <div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Read the data</span>
-<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/data.RData&quot;</span><span class="hl std">) )</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;https://politzerahles.github.io/data.RData&quot;</span><span class="hl std">) )</span>
 
-<span class="hl com"># Load my custom function for pirate plot with confidence interval (see http://users.ox.ac.uk/~cpgl0080/CIpirateplot.html)</span>
-<span class="hl kwd">source</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/Steve_functions.txt&quot;</span><span class="hl std">) )</span>
+<span class="hl com"># Load my custom function for pirate plot with confidence interval (see https://politzerahles.github.io/CIpirateplot.html)</span>
+<span class="hl kwd">source</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;https://politzerahles.github.io/Steve_functions.txt&quot;</span><span class="hl std">) )</span>
 
 <span class="hl com"># Plot the data</span>
 <span class="hl kwd">CIpirateplot</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Condition</span><span class="hl opt">+</span><span class="hl std">Tone, data,</span> <span class="hl kwc">grouping.var</span><span class="hl std">=</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;Subject&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;Item&quot;</span><span class="hl std">),</span> <span class="hl kwc">errbartype</span><span class="hl std">=</span><span class="hl str">&quot;CIlmer&quot;</span><span class="hl std">,</span> <span class="hl kwc">make.legend</span><span class="hl std">=T,</span> <span class="hl kwc">ci.o</span><span class="hl std">=</span><span class="hl num">.2</span><span class="hl std">,</span> <span class="hl kwc">bar.o</span><span class="hl std">=</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">point.o</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">bean.o</span><span class="hl std">=</span><span class="hl num">.25</span><span class="hl std">,</span> <span class="hl kwc">line.o</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">legend.bg</span><span class="hl std">=</span><span class="hl str">&quot;white&quot;</span> <span class="hl std">)</span>
 </pre></div>
-<div class="warning"><pre class="knitr r">## Warning: closing unused connection 6 (http://users.ox.ac.uk/~cpgl0080/
+<div class="warning"><pre class="knitr r">## Warning: closing unused connection 6 (https://politzerahles.github.io/
 ## Steve_functions.txt)
 </pre></div>
 <div class="message"><pre class="knitr r" style="background-color: #ffffff;">## Loading required package: boot
 </pre></div>
+
+<figure style="margin: auto;">
+	<img src="{{site.url}}{{site.baseurl}}/assets/tone1.png" alt="Strip charts with means and CIs overlain">
+	<figcaption>Reaction times for all four conditions</figcaption>
+</figure>
+
 </div><div class="rimage default"><center><img src="stuff/tone1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></center></div></div>
 
 		<p>We see that there's a big simple effect of Condition (i.e., a big Unrelated-Homogeneous difference) for Rising Tone, and a small simple
