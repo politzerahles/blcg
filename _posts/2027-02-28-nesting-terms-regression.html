@@ -53,14 +53,13 @@ tags: Statistics Throwback-Thursday
 ## Steve_functions.txt)
 </pre></div>
 <div class="message"><pre class="knitr r" style="background-color: #ffffff;">## Loading required package: boot
-</pre></div>
+</pre></div></div>
 
 <figure style="margin: auto;">
 	<img src="{{site.url}}{{site.baseurl}}/assets/tone1.png" alt="Strip charts with means and CIs overlain">
 	<figcaption>Reaction times for all four conditions</figcaption>
 </figure>
 
-</div><div class="rimage default"><center><img src="stuff/tone1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></center></div></div>
 
 		<p>We see that there's a big simple effect of Condition (i.e., a big Unrelated-Homogeneous difference) for Rising Tone, and a small simple
 			effect of condition for Low Tone. How does this translate into model coefficients? First let's try the usual model, with dummy-coding and a
@@ -187,7 +186,7 @@ tags: Statistics Throwback-Thursday
 <span class="hl kwd">rm</span><span class="hl std">(</span><span class="hl kwc">list</span><span class="hl std">=</span><span class="hl kwd">ls</span><span class="hl std">())</span>
 
 <span class="hl com"># Load self-paced reading data</span>
-<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/UCL_Rworkshop/File S2.RData&quot;</span><span class="hl std">) )</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;https://politzerahles.github.io/UCL_Rworkshop/File S2.RData&quot;</span><span class="hl std">) )</span>
 
 <span class="hl com"># Pull out just the critical (non-filler) conditions from the critical regions</span>
 <span class="hl std">crit</span> <span class="hl kwb">&lt;-</span> <span class="hl std">RTdata[ RTdata</span><span class="hl opt">$</span><span class="hl std">RegionNum</span><span class="hl opt">&gt;</span><span class="hl num">2</span> <span class="hl opt">&amp;</span> <span class="hl std">RTdata</span><span class="hl opt">$</span><span class="hl std">Quantifier</span><span class="hl opt">!=</span><span class="hl str">&quot;filler&quot;</span><span class="hl std">, ]</span>
@@ -449,7 +448,7 @@ tags: Statistics Throwback-Thursday
 
 		<p>Another serious problem comes from the fact that the nested model is, technically, kicking out some of the main effects. Therefore, if you're
 			not careful, it will screw up some model comparisons you might try. To see this in action, let's go back to our first data example, and let's use
-			<code>anova()</code> with the package <code>{lmerTest}</code> to get ANOVA-style summaries of the main effects and interactions. I don't use lmerTest,
+			<code>anova()</code> with the package <code>{lmerTest}</code> to get ANOVA-style summaries of the main effects and interactions. I don't use lmerTest,<span class="footnote" title="Update from 2026: now I do. Thanks, Luke (2017)!">**</span>
 			but I know many of you crazy kids do.</p>
 
 <div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl kwd">rm</span><span class="hl std">(</span><span class="hl kwc">list</span><span class="hl std">=</span><span class="hl kwd">ls</span><span class="hl std">())</span>
@@ -469,7 +468,7 @@ tags: Statistics Throwback-Thursday
 ##     step
 </pre></div>
 <div class="source"><pre class="knitr r" style="background-color: #f5f5f5;"><span class="hl com"># Read the data</span>
-<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;http://users.ox.ac.uk/~cpgl0080/data.RData&quot;</span><span class="hl std">) )</span>
+<span class="hl kwd">load</span><span class="hl std">(</span> <span class="hl kwd">url</span><span class="hl std">(</span><span class="hl str">&quot;https://politzerahles.github.io/data.RData&quot;</span><span class="hl std">) )</span>
 
 <span class="hl com"># Nested and crossed models</span>
 <span class="hl kwd">anova</span><span class="hl std">( crossed_model</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">lmer</span><span class="hl std">( RT</span> <span class="hl opt">~</span> <span class="hl std">Tone</span><span class="hl opt">*</span><span class="hl std">Condition</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Subject)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">Item)</span> <span class="hl opt">+</span> <span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">|</span><span class="hl std">List), data ) )</span>
