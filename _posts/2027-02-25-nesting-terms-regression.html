@@ -1,6 +1,6 @@
 ---
 title: "Nesting terms in an interaction model"
-date:   2026-12-31 00:00:00 -0600
+date:   2027-02-25 00:00:00 -0600
 tags: Statistics Throwback-Thursday
 
 ---
@@ -503,7 +503,7 @@ tags: Statistics Throwback-Thursday
 			2 degrees of freedom here, whereas it should only have one degrere of freedom, like it does in the crossed model. So essentially, explainable variance that's really
 			due to the main effect of Condition, is instead getting erroneously credited to the interaction. Thus you get what looks like a huge interaction effect,
 			which is completely spurious. How can you avoid this? Well, one option is to just not use factor nesting when you do log-likelihood tests with <code>anova()</code>.
-			Alternatively, my personal recommendation is not to use lmerTest at all; I do all my log-likelihood tests by hand (i.e., I manually create both models that I want
+			Alternatively, my personal recommendation is not to use lmerTest at all;<span class="footnote" title="Specifically, lmerTest::anova to do model comparisons. Using lmerTest::summary to get p-values of model coefficients is actually ok, though. See Luke (2017).">***</span> I do all my log-likelihood tests by hand (i.e., I manually create both models that I want
 			to compare), so I always know what's going on, instead of trusting it to lmerTest and potentially missing important stuff like this.</p>
 
 		<p>A final drawback about factor nesting is that it's little-known. I've had at least two experienced R-using statisticians (who have
